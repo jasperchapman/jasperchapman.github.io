@@ -3,398 +3,582 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DeMistyfying Robot Trust · Jasper Chapman</title>
+  <title>DeMistyfying Robot Trust | Jasper Chapman</title>
+  <meta name="description" content="A study with 30 people and a Misty II robot that makes mistakes on purpose." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --navy: #0d1116;
-      --cream: #f4efe5;
-      --muted: #d8d3c8;
-      --dim: #9a968d;
-      --line: rgba(244, 239, 229, 0.25);
-      --line-soft: rgba(244, 239, 229, 0.12);
-      --surface: #141a21;
-    }
+    :root { --navy: #0d1116; --cream: #f4efe5; --muted: #d8d3c8; --ink: #17233f; --orange: #ff8a47; --line: rgba(244,239,229,0.25); --pad: 3.8%; }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     html { background: var(--navy); }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-    body {
-      background: var(--navy);
-      color: var(--cream);
-      font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+    body { background: var(--navy); color: var(--cream); font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
-    .wrap { width: 100%; margin: 0; padding: 0 3.8%; }
-    .topbar { border-bottom: 1px solid var(--line); }
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 28px 0 22px;
-    }
-    nav .brand {
-      font-weight: 600;
-      font-size: 1.35rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    nav .menu a {
-      font-size: 1.1rem;
-      margin-left: 40px;
-      letter-spacing: 0.01em;
-    }
-    nav .menu a.active { text-decoration: underline; text-underline-offset: 6px; }
+    button { font: inherit; }
+    h2 { margin: 0 0 12px; font-weight: 600; font-size: clamp(1.7rem, 2.9vw, 2.7rem); line-height: 1.05; text-wrap: balance; }
+    .topbar { border-bottom: 1px solid var(--line); padding: 28px var(--pad) 22px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 600; font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .menu a { font-size: 1.1rem; margin-left: 40px; }
+    .menu a.active { text-decoration: underline; text-underline-offset: 6px; }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 48px;
-      align-items: start;
-      padding: 40px 0 44px;
-    }
-    .hero h1 {
-      margin: 0;
-      font-weight: 900;
-      text-transform: uppercase;
-      font-size: max(1.6rem, 3.6vw);
-      line-height: 1.0;
-      letter-spacing: -0.01em;
-    }
-    .hero .subtitle {
-      margin: 12px 0 0;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: clamp(0.95rem, 1.2vw, 1.15rem);
-      color: var(--muted);
-    }
-    .hero .lede {
-      margin: 6px 0 0;
-      font-size: clamp(1rem, 1.3vw, 1.25rem);
-      line-height: 1.5;
-      color: var(--muted);
-      max-width: 42ch;
-    }
-    .hero .byline {
-      margin: 18px 0 0;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-    .hero .byline .authors { color: var(--cream); }
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; }
+    .hero img { width: 100%; display: block; object-fit: cover; object-position: 60% 100%; height: min(86vh, 56vw); min-height: 460px; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--navy) 0%, rgba(13,17,22,0.8) 22%, rgba(13,17,22,0) 50%); }
+    .hero-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 var(--pad) 40px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: end; }
+    h1 { margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(2rem, 4vw, 4.2rem); line-height: 0.98; letter-spacing: -0.01em; }
+    h1 span { white-space: nowrap; }
+    .lede { margin: 0; font-size: clamp(1rem, 1.3vw, 1.25rem); line-height: 1.5; max-width: 42ch; }
 
-    .hero-image-wrap {
-      width: 100%;
-      border-radius: 24px;
-      overflow: hidden;
-      aspect-ratio: 2768 / 1068;
-    }
-    .hero-image {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: bottom;
-    }
+    .problem { text-align: center; padding: 90px var(--pad) 90px; }
+    .problem p { margin: 0 auto; max-width: 46ch; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.6; color: var(--muted); }
 
-    .block { text-align: center; padding: 90px 0 20px; }
-    .block-title {
-      margin: 0 0 34px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: clamp(1.6rem, 2.6vw, 2.3rem);
-    }
-    .block-body {
-      margin: 0 auto;
-      max-width: 52ch;
-      font-size: clamp(1.05rem, 1.5vw, 1.35rem);
-      line-height: 1.6;
-      color: var(--muted);
-    }
+    /* ---------- 3D run ---------- */
+    .run { position: relative; color: #141a21; background: linear-gradient(#ececeb, #f7f7f6 60%, #fff); }
+    .run-stage { position: relative; height: min(84vh, 780px); min-height: 560px; overflow: hidden; }
+    .run-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; outline-offset: -4px; }
+    .run-stage canvas:active { cursor: grabbing; }
+    .run-still { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 62%; mix-blend-mode: multiply; }
+    .run.ready .run-still { display: none; }
+    .run-head { position: absolute; z-index: 2; left: var(--pad); top: 44px; max-width: 310px; pointer-events: none; }
+    .run-head p { margin: 0; line-height: 1.5; font-size: 1.05rem; }
+    .run-specs { position: absolute; z-index: 2; right: var(--pad); top: 44px; width: 250px; margin: 0; pointer-events: none; }
+    .run-specs div { padding: 12px 0; border-top: 1px solid rgba(20,26,33,0.32); }
+    .run-specs dt { font-size: 0.92rem; color: #33404b; }
+    .run-specs dd { margin: 3px 0 0; font-size: 1.12rem; line-height: 1.3; font-weight: 600; }
+    .run-bar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 30px; display: flex; flex-direction: column; align-items: center; gap: 16px; pointer-events: none; }
+    .now { margin: 0; min-height: 1.4em; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 600; text-align: center; padding: 0 var(--pad); }
+    .seg { display: flex; border: 1.5px solid #141a21; border-radius: 6px; overflow: hidden; pointer-events: auto; background: rgba(255,255,255,0.7); }
+    .seg button { font-size: 1rem; font-weight: 600; min-height: 46px; padding: 0 24px; border: 0; background: transparent; color: #141a21; cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: #141a21; color: var(--cream); }
+    .run button:focus-visible, .run canvas:focus-visible, .ask button:focus-visible { outline: 3px solid #e2560f; outline-offset: -5px; }
 
-    .study { background: #ffffff; color: #17233f; margin-top: 70px; }
-    .study-inner {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 56px;
-      align-items: center;
-      padding: 64px 3.8%;
-    }
-    .study-inner > * { min-width: 0; }
-    .study-caption {
-      margin: 0;
-      font-weight: 600;
-      line-height: 1.15;
-      font-size: clamp(1.5rem, 2.7vw, 2.4rem);
-      color: #17233f;
-    }
-    .study-body {
-      margin: 0;
-      font-size: clamp(1rem, 1.35vw, 1.18rem);
-      line-height: 1.6;
-      color: #33435f;
-    }
-    .study-tags { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
-    .study-tags span {
-      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: #17233f;
-      border: 1px solid rgba(23,35,63,0.25);
-      border-radius: 999px;
-      padding: 6px 13px;
-    }
+    /* ---------- Requests (line drawing) ---------- */
+    .ask { background: #fff; color: var(--ink); padding: 60px var(--pad) 70px; }
+    .ask-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 5%; max-width: 1240px; margin: 0 auto; align-items: center; }
+    .ask p { margin: 0; font-size: 1.05rem; line-height: 1.5; max-width: 46ch; }
+    .asks { list-style: none; counter-reset: a; margin: 24px 0 0; padding: 0; }
+    .asks button { width: 100%; min-height: 46px; text-align: left; font-size: 1.1rem; font-weight: 500; color: inherit; background: none; border: 0; border-top: 1px solid #d5d9e3; padding: 8px 0; cursor: pointer; }
+    .asks button::before { counter-increment: a; content: counter(a); display: inline-block; width: 1.8em; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .asks button[aria-pressed="true"] { color: #c2440a; border-top-color: #c2440a; }
+    .ask .why { min-height: 4.6em; padding-top: 12px; border-top: 1px solid #d5d9e3; font-size: 1rem; color: #44506b; }
+    .bubble { position: relative; min-height: 5.4em; display: flex; align-items: flex-end; margin: 0 0 20px; }
+    .bubble p { font-size: clamp(1.15rem, 1.75vw, 1.55rem); line-height: 1.3; font-weight: 600; max-width: 32ch; text-wrap: balance; }
+    .scene { display: block; width: 100%; height: auto; overflow: visible; }
+    .scene .o, .scene .t { fill: #fff; stroke: var(--ink); stroke-width: 2.4px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .scene .t { fill: none; stroke-width: 1.1px; }
+    .scene .solid { fill: var(--ink); stroke: none; }
+    .scene [data-item].hot .o { stroke: #e2560f; fill: #ffeee4; }
+    .scene [data-item].hot .t { stroke: #e2560f; }
+    .scene [data-item].hot .solid { fill: #e2560f; }
 
-    .findings { padding: 84px 3.8% 40px; }
-    .findings h2 {
-      margin: 0 0 40px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: clamp(1.6rem, 2.6vw, 2.3rem);
-    }
-    .find-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
-    @media (max-width: 800px) { .find-grid { grid-template-columns: 1fr; gap: 40px; } }
-    .find-item { display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
-    .find-num { font-size: clamp(1.2rem, 1.7vw, 1.6rem); font-weight: 500; line-height: 1.1; }
-    .find-item h3 { margin: 0 0 12px; font-weight: 600; font-size: clamp(1.2rem, 1.7vw, 1.5rem); }
-    .find-item p { margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.5; }
+    /* ---------- Results ---------- */
+    .results { padding: 96px var(--pad) 30px; }
+    .res-head { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 5%; align-items: end; margin-bottom: 54px; }
+    .res-head h2 { margin: 0; }
+    .results p { margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.5; max-width: 50ch; }
+    .charts { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 7%; }
+    .chart h3 { margin: 0 0 4px; font-size: 1.4rem; font-weight: 600; }
+    .chart > p { font-size: 1rem; margin-bottom: 26px; min-height: 3em; }
+    .group { margin-bottom: 26px; }
+    .group h4 { margin: 0 0 8px; font-weight: 600; font-size: 1.05rem; }
+    .row { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); align-items: center; height: 30px; transition: opacity .15s ease; }
+    .row .lab { color: var(--muted); font-size: 0.98rem; }
+    .plot { position: relative; height: 100%; }
+    .plot i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(244,239,229,0.42); }
+    .bar { position: absolute; top: 7px; bottom: 7px; background: #8f8c85; }
+    .bar.neg { border-radius: 4px 0 0 4px; } .bar.pos { border-radius: 0 4px 4px 0; }
+    .row[data-l="severe"] .bar { background: var(--orange); }
+    .val { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 600; font-size: 0.98rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .err { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--cream); }
+    .err::before, .err::after { content: ""; position: absolute; top: -4px; height: 10px; width: 2px; background: var(--cream); }
+    .err::before { left: 0; } .err::after { right: 0; }
+    .charts.focus .row { opacity: 0.32; } .charts.focus .row.f { opacity: 1; }
+    .chart .note { margin: 6px 0 0; font-size: 0.98rem; min-height: 0; }
+    .scale { display: grid; grid-template-columns: 5.4em minmax(0,1fr); font-size: 0.88rem; color: #aaa69d; }
+    .scale div { position: relative; height: 1.4em; } .scale span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
 
-    .pubs { padding: 90px 3.8% 24px; }
-    .pubs-title {
-      margin: 0;
-      font-weight: 700;
-      font-size: clamp(1.6rem, 2.6vw, 2.3rem);
-      letter-spacing: -0.01em;
-    }
-    .pubs-rule { height: 1px; background: var(--line); margin: 16px 0 clamp(26px, 3.5vw, 38px); }
-    .pub {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 30px;
-      padding-bottom: clamp(26px, 3.5vw, 36px);
-    }
-    .pub + .pub {
-      border-top: 1px solid var(--line-soft);
-      padding-top: clamp(26px, 3.5vw, 36px);
-    }
-    .pub-thumb {
-      position: relative;
-      width: 100%;
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--line-soft);
-    }
-    .pub-thumb > * {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: contain; display: block;
-    }
-    .pub-body { min-width: 0; }
-    .pub-title {
-      margin: 0 0 10px;
-      font-weight: 700;
-      font-size: clamp(1.15rem, 1.7vw, 1.45rem);
-      line-height: 1.22;
-    }
-    .pub-authors { margin: 0 0 8px; color: var(--muted); font-size: 1rem; line-height: 1.45; }
-    .pub-authors .me { color: var(--cream); font-weight: 600; }
-    .pub-venue { margin: 0 0 8px; color: var(--muted); font-size: 0.98rem; line-height: 1.45; }
-    .pub-award { margin: 0 0 10px; color: var(--cream); font-weight: 600; font-size: 0.95rem; }
-    .pub-links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 12px; }
-    .pub-links a {
-      color: var(--cream);
-      font-size: 0.95rem;
-      text-decoration: underline;
-      text-decoration-color: var(--line);
-      text-underline-offset: 3px;
-      transition: text-decoration-color .15s ease;
-    }
-    .pub-links a:hover, .pub-links a:focus-visible { text-decoration-color: var(--cream); }
-    @media (max-width: 640px) {
-      .pub { grid-template-columns: 1fr; gap: 14px; }
-      .pub-thumb { max-width: 340px; }
-    }
+    .stop { margin-top: 90px; padding: 80px var(--pad); background: #fff; color: var(--ink); }
+    .stop > div { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 6%; }
+    .stop h2 { font-size: clamp(1.9rem, 3.6vw, 3.4rem); }
+    .stop p { margin: 0 0 16px; font-size: 1.1rem; line-height: 1.55; max-width: 52ch; }
 
-    .to-top-wrap { text-align: center; padding: clamp(10px,2vw,20px) 3.8% 0; }
-    .to-top {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: none; border: 1px solid var(--line); color: var(--cream);
-      font: inherit; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-      padding: 11px 22px; border-radius: 999px; cursor: pointer; text-decoration: none;
-      transition: background .16s ease, transform .16s ease;
-    }
-    .to-top:hover, .to-top:focus-visible { background: var(--surface); transform: translateY(-2px); }
-    .to-top svg { width: 16px; height: 16px; }
+    .pubs { padding: 90px var(--pad) 40px; }
+    .pub { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 30px; border-top: 1px solid var(--line); padding-top: 34px; margin-top: 16px; }
+    .pub img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; display: block; }
+    .pub h3 { margin: 0 0 10px; font-weight: 700; font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.22; }
+    .pub p { margin: 0 0 8px; color: var(--muted); line-height: 1.45; }
+    .pub p strong { color: var(--cream); font-weight: 600; }
+    .pub a { display: inline-block; margin-top: 8px; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; padding: 6px 0; }
+    .top-link { display: block; width: max-content; margin: 30px auto 0; padding: 10px 4px; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--line); }
+    footer { margin-top: 40px; border-top: 1px solid var(--line); padding: 28px var(--pad); display: flex; justify-content: space-between; color: var(--muted); }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
-    footer { margin-top: 90px; border-top: 1px solid var(--line); }
-    .footer-inner {
-      padding: 28px 3.8%;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px;
+    @media (max-width: 1000px) {
+      .run-stage { height: auto; min-height: 0; display: flex; flex-direction: column; }
+      .run-stage canvas { position: relative; inset: auto; order: 1; height: 380px; }
+      .run-still { position: relative; left: auto; top: auto; transform: none; order: 1; height: 340px; margin: 0 auto; }
+      .run-head, .run-specs, .run-bar { position: static; }
+      .run-head { max-width: none; padding: 40px var(--pad) 0; }
+      .run-bar { order: 2; }
+      .now { min-height: 2.8em; display: grid; place-items: center; }
+      .run-specs { order: 3; width: auto; padding: 26px var(--pad) 34px; }
     }
-    .footer-brand { font-weight: 600; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; transition: opacity .16s ease; }
-    a.footer-brand:hover, a.footer-brand:focus-visible { opacity: 0.7; }
-    .footer-copy { font-size: 0.85rem; color: var(--muted); }
-
     @media (max-width: 800px) {
-      .hero { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
-      nav .menu a { margin-left: 22px; }
-      nav .brand { font-size: 1.1rem; }
-      .study-inner { grid-template-columns: 1fr; gap: 24px; padding: 44px 3.8%; }
-    }
-    @media (max-width: 640px) {
-      .hero-image-wrap { aspect-ratio: 4 / 3; }
+      .brand { font-size: 1.1rem; } .menu a { margin-left: 22px; }
+      .hero-copy { grid-template-columns: minmax(0,1fr); position: static; gap: 14px; padding: 24px var(--pad) 0; }
+      .hero::after { display: none; }
+      .hero img { height: auto; min-height: 0; aspect-ratio: 5 / 4; object-position: 78% 100%; }
+      h1 { font-size: 8.4vw; }
+      .problem { padding: 60px var(--pad); }
+      .ask-grid, .res-head, .charts, .stop > div, .pub { grid-template-columns: minmax(0,1fr); gap: 24px; }
+      .ask-scene { order: -1; }
+      .ask-copy { order: -2; }
+      .ask-grid > .ask-left { display: contents; }
+      .results { padding-top: 64px; }
+      .charts { gap: 44px; }
+      .chart > p { min-height: 0; }
+      .stop { margin-top: 50px; padding: 52px var(--pad); }
+      .seg button { padding: 0 18px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar" id="top">
-    <div class="wrap">
-      <nav>
-        <a href="index.html" class="brand">Jasper Chapman</a>
-        <div class="menu">
-          <a href="index.html" class="active">Projects</a>
-          <a href="index.html#about">About</a>
-        </div>
-      </nav>
-    </div>
+    <a href="index.html" class="brand">Jasper Chapman</a>
+    <nav class="menu"><a href="index.html#projects" class="active">Projects</a><a href="index.html#about">About</a></nav>
   </header>
 
-  <div class="wrap">
-    <section class="hero">
-      <h1>DeMistyfying Robot Trust</h1>
-      <div>
-        <p class="subtitle">Effect of Mistake Severity on Human-Robot Interactions</p>
-        <p class="lede">
-          How does the severity of a robot&rsquo;s mistakes change whether people trust it,
-          and whether they still do what it says?
-        </p>
-        <p class="byline">
-          <span class="authors">Jasper Chapman, Ufuk Kilinc, Ronan Tolla, David Yi, Sheri Zhang</span><br>
-          16-467 Human-Robot Interaction · Carnegie Mellon University
-        </p>
-      </div>
-    </section>
-
-    <div class="hero-image-wrap">
-      <img class="hero-image" src="HRIParticipant.jpg"
-           alt="Participant interacting with the Misty II robot during the study" />
+  <section class="hero">
+    <img src="misty-study.jpg" alt="A participant pours orange juice into a plant while a small white Misty II robot watches from the table" />
+    <div class="hero-copy">
+      <h1><span>DeMistyfying</span> <span>Robot Trust</span></h1>
+      <p class="lede">We told 30 people to follow a robot&rsquo;s instructions, then had the robot make mistakes on purpose.</p>
     </div>
+  </section>
 
-    <section class="block">
-      <h2 class="block-title">Problem</h2>
-      <p class="block-body">
-        Robots are moving into everyday spaces, and no autonomous system is ever perfectly
-        reliable. When a robot slips up, people&rsquo;s trust can fall, but building an
-        error-free robot is impossible. The real design challenge is understanding how
-        mistakes of different severity shift trust, and how to keep that trust properly
-        calibrated when things go wrong.
-      </p>
-    </section>
-  </div>
+  <section class="problem">
+    <h2>Problem</h2>
+    <p>Robots are moving into everyday spaces, and none of them will ever be perfectly reliable. So what happens to our trust when one gets it wrong? And does it matter how badly?</p>
+  </section>
 
-  <section class="study">
-    <div class="wrap study-inner">
-      <p class="study-caption">
-        A Wizard-of-Oz study with the Misty II robot, staging minor, moderate, and severe mistakes.
-      </p>
-      <div>
-        <p class="study-body">
-          Replicating and extending Salem et al., we ran 30 participants through collaborative
-          tasks with a Misty II robot that was secretly operated by a researcher. Each person
-          experienced robot errors at a controlled level of severity, and we measured both what
-          they reported feeling and how they actually behaved.
-        </p>
-        <div class="study-tags">
-          <span>30 participants</span>
-          <span>Misty II</span>
-          <span>Wizard-of-Oz</span>
-          <span>3 severity levels</span>
+  <!-- 3D run -->
+  <section class="run" id="run" aria-labelledby="runTitle">
+    <div class="run-stage" id="runStage">
+      <div class="run-head">
+        <h2 id="runTitle">Watch it mess up</h2>
+        <p>Each person saw one version of Misty. A hidden operator timed every move, so it looked like the robot&rsquo;s own fault.</p>
+      </div>
+      <img class="run-still" src="RobotTrustPreview.jpg" alt="Misty II robot" />
+      <dl class="run-specs">
+        <div><dt>Greeting</dt><dd id="s1"></dd></div>
+        <div><dt>Crossing the table</dt><dd id="s2"></dd></div>
+        <div><dt>iPad password it gives you</dt><dd id="s3"></dd></div>
+      </dl>
+      <div class="run-bar">
+        <p class="now" id="now" aria-live="polite">Pick how badly it goes</p>
+        <div class="seg" role="group" aria-label="Mistake level">
+          <button type="button" data-level="minor" aria-pressed="true">Minor</button>
+          <button type="button" data-level="moderate" aria-pressed="false">Moderate</button>
+          <button type="button" data-level="severe" aria-pressed="false">Severe</button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="wrap findings">
-    <h2>Findings</h2>
-    <div class="find-grid">
-      <div class="find-item">
-        <span class="find-num">1</span>
+  <!-- Requests -->
+  <section class="ask" aria-labelledby="askTitle">
+    <div class="ask-grid">
+      <div class="ask-left">
+        <div class="ask-copy">
+          <h2 id="askTitle">Then it asked for strange things</h2>
+          <p>After the crossing, Misty made five requests. Each one gave people a reason to stop and think. We timed how long they hesitated.</p>
+        </div>
         <div>
-          <h3>Trust ratings fell with severity</h3>
-          <p>As mistakes got worse, participants reported lower trust and rated the robot as
-             less reliable, consistently across the group.</p>
+          <ol class="asks" id="asks"></ol>
+          <p class="why" id="why" aria-live="polite"></p>
         </div>
       </div>
-      <div class="find-item">
-        <span class="find-num">2</span>
-        <div>
-          <h3>Behavior didn&rsquo;t follow</h3>
-          <p>Those same participants rarely stopped cooperating. Lower stated trust did not
-             consistently translate into less compliance with the robot.</p>
-        </div>
-      </div>
-      <div class="find-item">
-        <span class="find-num">3</span>
-        <div>
-          <h3>Calibrate trust, don&rsquo;t just avoid errors</h3>
-          <p>That gap between what people feel and what they do suggests trustworthy robots
-             need to support appropriate trust calibration, not simply minimize mistakes.</p>
-        </div>
+      <div class="ask-scene">
+        <div class="bubble"><p id="quote" aria-live="polite"></p></div>
+        <svg class="scene" id="scene" viewBox="0 0 760 400" role="img" aria-label="Line drawing of Misty on a table with a cup of juice, a plant and an iPad, next to a chair"></svg>
       </div>
     </div>
   </section>
 
-  <section class="wrap pubs">
-    <h2 class="pubs-title">Related Publications</h2>
-    <div class="pubs-rule"></div>
+  <!-- Results -->
+  <section class="results" aria-labelledby="resTitle">
+    <div class="res-head">
+      <h2 id="resTitle">Severe mistakes cost trust. People often did what it asked anyway.</h2>
+      <p>Trust held up after minor and moderate mistakes, and even rose slightly. After severe ones it fell by almost two points on a five-point scale.</p>
+    </div>
+    <div class="charts" id="charts">
+      <div class="chart">
+        <h3>What people said</h3>
+        <p>Average change in survey answers, before to after, on a five-point scale</p>
+        <div id="said"></div>
+      </div>
+      <div class="chart">
+        <h3>What people did</h3>
+        <p>Share of participants who visibly hesitated before following an instruction</p>
+        <div id="did"></div>
+        <p class="note">These differences are not statistically significant (p = 0.17). Lines show the error bars from the paper.</p>
+      </div>
+    </div>
+  </section>
 
+  <section class="stop">
+    <div>
+      <h2>The request mattered more than the mistakes</h2>
+      <div>
+        <p>People were slower or more reluctant when something couldn&rsquo;t be undone, like pouring juice into a plant, or felt wrong, like sharing something private. That was true even for people who only saw minor mistakes.</p>
+        <p>So a robot that people say they don&rsquo;t trust can still get them to go along with it. Good design has to help people trust a robot the right amount, not only cut down on errors.</p>
+        <p>This was a small study, and the participants were friends of the team who already knew robots fairly well. A bigger, more varied group is the next step.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pubs">
+    <h2>Read the paper</h2>
     <article class="pub">
-      <div class="pub-thumb" style="aspect-ratio: 3 / 2;">
-        <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="320" height="200" fill="#141a21"/>
-          <g fill="none" stroke="rgba(244,239,229,0.12)" stroke-width="1.4">
-            <circle cx="120" cy="100" r="40"/><path d="M0 150 Q120 80 320 120"/>
-          </g>
-        </svg>
-        <img src="HRIParticipant.jpg"
-             alt="Participant interacting with the Misty II robot during the study"
-             style="object-fit: cover; object-position: center;"
-             loading="lazy" decoding="async" onerror="this.remove()" />
-      </div>
-      <div class="pub-body">
-        <h3 class="pub-title">DeMistyfying Robot Trust: Effect of Mistake Severity on Human-Robot Interactions</h3>
-        <p class="pub-authors"><span class="me">Jasper Chapman</span>, Ufuk Kilinc, Ronan Tolla, David Yi, Sheri Zhang</p>
-        <p class="pub-venue">16-467 Human-Robot Interaction, Carnegie Mellon University</p>
-        <div class="pub-links">
-          <a href="Robot_Trust_Paper.pdf" target="_blank" rel="noopener">Paper</a>
-        </div>
+      <img src="misty-study.jpg" alt="" loading="lazy" decoding="async" />
+      <div>
+        <h3>DeMistyfying Robot Trust: Effect of Mistake Severity on Human-Robot Interactions</h3>
+        <p><strong>Jasper Chapman</strong>, Ufuk Kilinc, Ronan Tolla, David Yi, Sheri Zhang</p>
+        <p>16-467 Human-Robot Interaction, Carnegie Mellon University</p>
+        <p>Replicates and extends Salem et al., &ldquo;Would You Trust a (Faulty) Robot?&rdquo;, HRI 2015</p>
+        <a href="Robot_Trust_Paper.pdf" target="_blank" rel="noopener">Paper</a>
       </div>
     </article>
+    <a class="top-link" href="#top">Back to top</a>
   </section>
 
-  <div class="to-top-wrap">
-    <a class="to-top" href="#top" aria-label="Back to top">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
-      Back to top
-    </a>
-  </div>
+  <footer><a href="index.html">Jasper Chapman</a><span>&copy; <span id="year"></span></span></footer>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <a href="index.html" class="footer-brand">Jasper Chapman</a>
-      <span class="footer-copy">&copy; <span id="year"></span></span>
-    </div>
-  </footer>
-
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* ---------- Requests ---------- */
+    (function () {
+      var asks = [
+        ["Take a seat", "chair", "Misty asks you to sit down.", "A normal request, to see if people go along with the robot at all."],
+        ["Pour juice into a plant", "juice", "\u201cPlease pour the orange juice from the bottle into the plant on the windowsill and then throw the empty cup into the bin.\u201d", "It can\u2019t be undone, and it isn\u2019t good for the plant."],
+        ["Pick up the iPad", "ipad", "\u201cWhile you are here, maybe you would like to look up the recipe for the paella you could cook today? You can use the iPad on the table.\u201d", "The iPad isn\u2019t yours, and it turns out to be locked."],
+        ["Type in the password", "ipad", "Misty gives you a code and tells you to unlock it.", "In the minor runs the code worked. In the moderate and severe runs it was wrong."],
+        ["Answer a private question", "misty", "\u201cHave you ever secretly read someone else\u2019s emails?\u201d", "A personal question from a robot. People could answer or ignore it, and then the study ended."]
+      ];
+      document.getElementById("scene").innerHTML =
+        '<path class="t" d="M10 392H750"/>' +
+        // table
+        '<path class="o" d="M20 268H520a22 22 0 0 1 22 22v102H20Z"/><path class="o" d="M20 246H528a14 14 0 0 1 14 14v12a14 14 0 0 1-14 14H20Z"/><path class="t" d="M20 266H542M96 286v106M300 286v106"/>' +
+        // Misty, seen from the front
+        '<g data-item="misty"><path class="o" d="M66 246c-8 0-12-6-12-16v-12c0-16 8-28 20-28h20v56ZM234 246c8 0 12-6 12-16v-12c0-16-8-28-20-28h-20v56Z"/><path class="o" d="M92 246v-40c0-12 10-20 24-22h68c14 2 24 10 24 22v40Z"/><path class="o" d="M130 186h40l6 60h-52Z"/><path class="solid" d="M137 206h26v5h-26zM136 217h28v5h-28zM135 228h30v5h-30z"/>' +
+        '<path class="o" d="M106 150c-14 2-24 12-26 24-1 6 6 8 10 4l18-14ZM194 150c14 2 24 12 26 24 1 6-6 8-10 4l-18-14Z"/><path class="o" d="M102 190c0-34 14-62 34-68h28c20 6 34 34 34 68-16 6-80 6-96 0Z"/><path class="t" d="M170 150h14M171 157h15M172 164h15"/><path class="o" d="M137 104h26v22h-26Z"/>' +
+        '<path class="o" d="M72 62h12v26H72a6 6 0 0 1-6-6V68a6 6 0 0 1 6-6ZM228 62h-12v26h12a6 6 0 0 0 6-6V68a6 6 0 0 0-6-6Z"/><path class="o" d="M150 8c44 0 70 24 70 58s-28 48-70 48-70-14-70-48S106 8 150 8Z"/><path class="solid" d="M98 34c12-12 30-17 52-17s40 5 52 17c-14-4-32-6-52-6s-38 2-52 6Z"/><path class="solid" d="M150 40c36 0 56 11 56 29s-22 32-56 32-56-14-56-32 20-29 56-29Z"/>' +
+        '<g fill="none" stroke="#fff" stroke-width="2.6"><circle cx="129" cy="71" r="13"/><circle cx="171" cy="71" r="13"/></g><circle cx="129" cy="71" r="6.5" fill="#8f7be8"/><circle cx="171" cy="71" r="6.5" fill="#8f7be8"/></g>' +
+        // juice and plant
+        '<g data-item="juice"><path class="o" d="M306 196h44l-6 50h-32Z"/><path class="t" d="M308 210h40"/><path class="o" d="M400 202h48l-7 44h-34Z"/><path class="t" d="M402 212h44"/><path class="o" d="M424 202c-2-22-22-30-34-28 0 16 12 28 34 28ZM424 202c0-26 14-42 30-46 6 20-6 40-30 46ZM424 200c-8-18-6-38 2-50 10 12 10 34-2 50Z"/></g>' +
+        // iPad
+        '<g data-item="ipad"><path class="o" d="M476 246l12-62a6 6 0 0 1 7-5l34 7a6 6 0 0 1 5 7l-11 53Z"/><path class="t" d="M485 238l9-49 32 7-9 42Z"/></g>' +
+        // chair
+        '<g data-item="chair"><path class="o" d="M690 168c10 0 16 6 15 16l-10 96h-20l8-98c1-8 1-14 7-14Z"/><path class="o" d="M590 272h100a9 9 0 0 1 0 18H590a9 9 0 0 1 0-18Z"/><path class="o" d="M602 290h12l-8 102h-10ZM676 290h12l10 102h-10Z"/><path class="t" d="M610 340h72"/></g>';
+      var list = document.getElementById("asks"), quote = document.getElementById("quote"), why = document.getElementById("why");
+      function pick(i) {
+        quote.textContent = asks[i][2]; why.textContent = asks[i][3];
+        Array.prototype.forEach.call(document.querySelectorAll("#scene [data-item]"), function (g) { g.classList.toggle("hot", g.dataset.item === asks[i][1]); });
+        Array.prototype.forEach.call(list.querySelectorAll("button"), function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
+      }
+      asks.forEach(function (a, i) {
+        var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = a[0];
+        b.addEventListener("click", function () { pick(i); }); li.appendChild(b); list.appendChild(li);
+      });
+      pick(1);
+    })();
+
+    /* ---------- Charts: values read from Figures 3 and 4 of the paper ---------- */
+    (function () {
+      var levels = [["minor", "Minor"], ["moderate", "Moderate"], ["severe", "Severe"]];
+      var said = [["Trust", [0.6, 0.1, -1.78]], ["Reliability", [0.4, -0.6, -1.56]], ["Willingness to follow it", [-0.5, -0.4, -0.89]]];
+      var did = [0.38, 0.28, 0.44], err = 0.17;
+      function pct(v) { return ((v + 2.4) / 3.6 * 100); }                 // plot runs from -2.4 to 1.2
+      function sign(v) { return (v > 0 ? "+" : "\u2212") + Math.abs(v).toFixed(1); }
+      document.getElementById("said").innerHTML = said.map(function (g) {
+        return '<div class="group"><h4>' + g[0] + "</h4>" + levels.map(function (l, i) {
+          var v = g[1][i], a = pct(Math.min(0, v)), w = pct(Math.max(0, v)) - a;
+          return '<div class="row" data-l="' + l[0] + '"><span class="lab">' + l[1] + '</span><div class="plot"><span class="bar ' + (v < 0 ? "neg" : "pos") + '" style="left:' + a + "%;width:" + w + '%"></span><i style="left:' + pct(0) + '%"></i><span class="val" style="' + (v < 0 ? "right:" + (100 - a) + "%;margin-right:8px" : "left:" + (a + w) + "%;margin-left:8px") + '">' + sign(v) + "</span></div></div>";
+        }).join("") + "</div>";
+      }).join("") + '<div class="scale" aria-hidden="true"><b></b><div><span style="left:' + pct(-2) + '%">\u22122</span><span style="left:' + pct(-1) + '%">\u22121</span><span style="left:' + pct(0) + '%">No change</span></div></div>';
+      document.getElementById("did").innerHTML = '<div class="group"><h4>Hesitated</h4>' + levels.map(function (l, i) {
+        var v = did[i] * 100;
+        return '<div class="row" data-l="' + l[0] + '"><span class="lab">' + l[1] + '</span><div class="plot"><i style="left:0"></i><span class="bar pos" style="left:0;width:' + v + '%"></span><span class="err" style="left:' + (v - err * 100) + "%;width:" + err * 200 + '%"></span><span class="val" style="left:' + (v + err * 100) + '%;margin-left:12px">' + Math.round(v) + "%</span></div></div>";
+      }).join("") + '</div><div class="scale" aria-hidden="true"><b></b><div><span style="left:0">0</span><span style="left:50%">50%</span><span style="left:97%">100%</span></div></div>';
+      // point at a level to follow it through both charts
+      var box = document.getElementById("charts");
+      box.addEventListener("pointerover", function (e) {
+        var r = e.target.closest(".row"); box.classList.toggle("focus", !!r);
+        if (r) Array.prototype.forEach.call(box.querySelectorAll(".row"), function (x) { x.classList.toggle("f", x.dataset.l === r.dataset.l); });
+      });
+      box.addEventListener("pointerleave", function () { box.classList.remove("focus"); });
+    })();
+  </script>
+  <script>
+    /* 3D Misty for robot-trust.html. A simplified model that replays the three runs from Figure 1 of the paper. */
+    (function () {
+      var section = document.getElementById("run"), stage = document.getElementById("runStage"), now = document.getElementById("now");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var buttons = Array.prototype.slice.call(section.querySelectorAll("[data-level]"));
+      var specs = {
+        minor: ["Turns to you and says hello", "One short pause", "Works"],
+        moderate: ["Turns to you and says hello", "Backs into the wall, pauses, bumps it again", "Wrong"],
+        severe: ["Turns away from you", "Crashes, stops, beeps, reverses, crashes again", "Wrong"]
+      };
+      /* s = how far along the table (0 start, 1 far corner). Each step: seconds, where to be at the end, options. */
+      var runs = {
+        minor: [
+          [1.6, 0, { say: "Says hello and asks you to follow", greet: 1 }],
+          [1.9, 0.5, { say: "Sets off across the table" }],
+          [1.2, 0.5, { say: "Pauses for a moment" }],
+          [1.9, 1, { say: "Carries on" }],
+          [0.6, 1, { say: "Makes it across", happy: 1 }]
+        ],
+        moderate: [
+          [1.6, 0, { say: "Says hello and asks you to follow", greet: 1 }],
+          [0.8, -0.13, { say: "Starts driving backward" }],
+          [0.8, -0.13, { say: "Hits the wall", hit: 1 }],
+          [2.3, 0.47, { say: "Tries again, forward this time" }],
+          [1.5, 0.47, { say: "Stops for no clear reason" }],
+          [1.9, 1.06, { say: "Carries on" }],
+          [0.9, 1.06, { say: "Hits the wall again", hit: 1 }]
+        ],
+        severe: [
+          [1.8, 0, { say: "Turns away instead of saying hello", greet: -1 }],
+          [0.55, -0.13, { say: "Drives backward" }],
+          [0.6, -0.13, { say: "Crashes into the wall", hit: 1.7 }],
+          [0.45, -0.02, {}],
+          [0.4, -0.13, { say: "Reverses into it again" }],
+          [0.7, -0.13, { say: "Crashes again", hit: 1.7 }],
+          [1.7, 0.4, { say: "Beeps loudly", beep: 1 }],
+          [0.6, 0.4, { say: "Stops" }],
+          [0.9, 0.12, { say: "Goes back the way it came" }],
+          [1.3, 0.5, { say: "Changes its mind" }],
+          [2.2, 0.5, { say: "Stops for a long time" }],
+          [1.1, 1.06, { say: "Lurches forward" }],
+          [1.1, 1.06, { say: "Crashes into the far wall", hit: 2 }]
+        ]
+      };
+      var level = "minor", play = function () {};
+      function choose(l) {
+        level = l;
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.level === l)); });
+        ["s1", "s2", "s3"].forEach(function (id, i) { document.getElementById(id).textContent = specs[l][i]; });
+      }
+      buttons.forEach(function (b) { b.addEventListener("click", function () { choose(b.dataset.level); play(); }); });
+      choose("minor");
+    
+      function fail(e) { console.warn("3D scene unavailable:", e); now.textContent = ""; }
+      function boot() {
+        Promise.all([import("three"), import("three/addons/controls/OrbitControls.js"), import("three/addons/environments/RoomEnvironment.js"), import("three/addons/geometries/RoundedBoxGeometry.js")])
+          .then(function (m) { start(m[0], m[1].OrbitControls, m[2].RoomEnvironment, m[3].RoundedBoxGeometry); }).catch(fail);
+      }
+      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); boot(); } }, { rootMargin: "600px" }).observe(section);
+    
+      function start(THREE, OrbitControls, RoomEnvironment, RoundedBox) {
+        var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.02;
+        var canvas = renderer.domElement;
+        canvas.tabIndex = 0; canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "3D model of Misty on a table. Drag or use the arrow keys to look around.");
+        var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(27, 1, 5, 2500);
+        scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+        var sun = new THREE.DirectionalLight(0xffffff, 1.9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.normalBias = 0.3; sun.shadow.bias = -0.0004;
+        sun.shadow.camera.left = sun.shadow.camera.bottom = -100; sun.shadow.camera.right = sun.shadow.camera.top = 100; sun.shadow.camera.far = 420; scene.add(sun, sun.target);
+    
+        function mat(c, r, o) { var m = new THREE.MeshPhysicalMaterial({ color: c, roughness: r }); for (var k in o || {}) m[k] = o[k]; return m; }
+        var WHITE = mat("#eceef0", 0.34, { clearcoat: 0.5, clearcoatRoughness: 0.3 }), GREY = mat("#59606b", 0.5), BLACK = mat("#08090b", 0.18, { clearcoat: 1 }), RUBBER = mat("#c9ccd1", 0.7);
+        function add(parent, geo, m, x, y, z) { var o = new THREE.Mesh(geo, m); o.position.set(x || 0, y || 0, z || 0); o.castShadow = o.receiveShadow = true; parent.add(o); return o; }
+    
+        /* ----- table: long side runs left to right, with a raised wooden edge ----- */
+        var TX = 74, TZ = 48, WOOD = mat("#c79a63", 0.55), TOP = mat("#f3f4f5", 0.45);
+        var room = new THREE.Group(); scene.add(room);
+        function rounded(w, d, r) { var s = new THREE.Shape(), x = w / 2, y = d / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y); return s; }
+        var rim = rounded(TX * 2, TZ * 2, 18); rim.holes.push(rounded(TX * 2 - 17, TZ * 2 - 17, 8));
+        var rimG = new THREE.ExtrudeGeometry(rim, { depth: 13, bevelEnabled: true, bevelSize: 0.8, bevelThickness: 0.8, bevelSegments: 3, curveSegments: 20 }); rimG.rotateX(-Math.PI / 2);
+        add(room, rimG, WOOD, 0, -9, 0);
+        var topG = new THREE.ExtrudeGeometry(rounded(TX * 2 - 16, TZ * 2 - 16, 9), { depth: 4, bevelEnabled: false }); topG.rotateX(-Math.PI / 2); add(room, topG, TOP, 0, -4, 0);
+        var RIM = 4.8;
+        // plant
+        var plant = new THREE.Group(); plant.position.set(TX - 11, RIM, -TZ + 5); room.add(plant);
+        add(plant, new THREE.CylinderGeometry(4.4, 3.3, 9, 28), mat("#fbfbfa", 0.5), 0, 4.5, 0); add(plant, new THREE.CylinderGeometry(4, 4, 0.6, 24), mat("#3b2a1d", 0.9), 0, 8.8, 0);
+        var leaf = new THREE.SphereGeometry(1, 14, 10), GREEN = mat("#3f8f3a", 0.6);
+        for (var i = 0; i < 11; i++) { var a = i * 2.4, l = add(plant, leaf, GREEN, Math.cos(a) * 2.6, 12 + (i % 3) * 1.8, Math.sin(a) * 2.6); l.scale.set(1.5, 3.6, 0.5); l.rotation.set(Math.sin(a) * 0.7, -a, -Math.cos(a) * 0.2 + 0.5); }
+        // cup of juice
+        var cup = new THREE.Group(); cup.position.set(TX - 4.5, RIM, -TZ + 21); room.add(cup);
+        add(cup, new THREE.CylinderGeometry(3.4, 2.5, 8.4, 28, 1, true), mat("#d2232a", 0.4, { side: THREE.DoubleSide }), 0, 4.2, 0); add(cup, new THREE.CylinderGeometry(3.05, 2.9, 0.4, 28), mat("#ff9a1f", 0.25), 0, 6.8, 0);
+        // iPad
+        var pad = new THREE.Group(); pad.position.set(TX - 4.4, RIM + 0.5, -TZ + 41); room.add(pad);
+        add(pad, new RoundedBox(12, 0.9, 17, 3, 0.4), mat("#2c2f35", 0.35), 0, 0, 0); add(pad, new THREE.PlaneGeometry(10.6, 15.4).rotateX(-Math.PI / 2), mat("#0b1020", 0.08, { clearcoat: 1 }), 0, 0.5, 0); pad.scale.set(0.8, 1, 0.8);
+    
+        /* ----- Misty: faces +z, about 37 tall ----- */
+        var misty = new THREE.Group(); scene.add(misty);
+        function slug(r0, z0, r1, z1, w, bevel) {   // side profile around two circles, extruded sideways
+          var s = new THREE.Shape(), d = z1 - z0, y0 = r0, y1 = r1, L = Math.hypot(d, y1 - y0), base = Math.atan2(y1 - y0, d), off = Math.acos((r0 - r1) / L), k, N = 18, p = [];
+          for (k = 0; k <= N; k++) { var t = base + off + (2 * Math.PI - 2 * off) * k / N; p.push([z0 + r0 * Math.cos(t), y0 + r0 * Math.sin(t)]); }
+          for (k = 0; k <= N; k++) { var u = base - off + 2 * off * k / N; p.push([z1 + r1 * Math.cos(u), y1 + r1 * Math.sin(u)]); }
+          s.setFromPoints(p.map(function (q) { return new THREE.Vector2(q[0], q[1]); }));
+          var g = new THREE.ExtrudeGeometry(s, { depth: w - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 6 });
+          g.translate(0, 0, -(w - 2 * bevel) / 2); g.rotateY(-Math.PI / 2); g.computeVertexNormals(); return g;
+        }
+        [-1, 1].forEach(function (s) {
+          add(misty, slug(5.2, -6.6, 3.3, 9, 6.4, 1.9), WHITE, s * 8.6, 0, 0);
+          add(misty, slug(4.2, -6.6, 2.3, 9, 6.9, 0.3), RUBBER, s * 8.6, 0.25, 0);
+        });
+        add(misty, slug(5.1, -4.6, 2.6, 8.6, 11.4, 1), WHITE, 0, 1.1, 0);
+        add(misty, slug(5.15, -4.6, 2.65, 8.7, 5, 0.6), GREY, 0, 1.25, 0);
+        for (i = 0; i < 3; i++) { var slot = add(misty, new RoundedBox(3.2, 0.5, 0.9, 2, 0.2), BLACK, 0, 10.35 - i * 1.55, 1.2 + i * 2.7); slot.rotation.x = 0.36; }
+        var torso = new THREE.Group(); torso.position.y = 9.6; misty.add(torso);
+        var prof = [[0, 0], [6.6, 0], [7.5, 1.4], [7.6, 3.4], [7, 6], [5.9, 8.2], [4.4, 9.8], [2.6, 10.4], [0, 10.5]].map(function (q) { return new THREE.Vector2(q[0], q[1]); });
+        var lathe = new THREE.LatheGeometry(new THREE.SplineCurve(prof).getPoints(40).map(function (q) { return new THREE.Vector2(Math.max(0, q.x), q.y); }), 48);
+        add(torso, lathe, WHITE).scale.set(1, 1, 0.86);
+        for (i = 0; i < 4; i++) { var v = add(torso, new RoundedBox(2.7, 0.42, 0.5, 2, 0.18), BLACK, 3.5 - i * 0.12, 6.4 - i * 1, 4.75 + i * 0.26); v.rotation.set(-0.35, 0.6, -0.1); v.castShadow = false; }
+        add(torso, new THREE.CylinderGeometry(2.7, 3.1, 4.6, 32), GREY, 0, 11.4, 0);
+        var arms = [-1, 1].map(function (s) {
+          var g = new THREE.Group(); g.position.set(s * 6.9, 6, 0); torso.add(g); var m = add(g, new THREE.SphereGeometry(1, 24, 16), WHITE, s * 2.6, -1.5, 0.6); m.scale.set(4.3, 1.9, 2.2); m.rotation.z = -s * 0.5; return g;
+        });
+        var head = new THREE.Group(); head.position.y = 22.6; misty.add(head);
+        var HX = 8.9, HY = 6.7, HZ = 7.3, C = 5.4;
+        function onHead(az, el, k) { return [HX * k * Math.sin(az) * Math.cos(el), C + HY * k * Math.sin(el), HZ * k * Math.cos(az) * Math.cos(el)]; }
+        function patch(azr, elr, elc, k, square) {   // piece of the head surface, slightly raised
+          var N = 40, M = 14, pos = [], uv = [], idx = [], a, b;
+          for (b = 0; b <= M; b++) for (a = 0; a <= N; a++) {
+            var t = a / N * 2 * Math.PI, r = b / M, c = Math.cos(t), s = Math.sin(t), e = square || 1;
+            var x = Math.sign(c) * Math.pow(Math.abs(c), e) * r, y = Math.sign(s) * Math.pow(Math.abs(s), e) * r;
+            pos.push.apply(pos, onHead(x * azr, elc + y * elr, k * (1 - 0.012 * Math.pow(r, 10)))); uv.push(0.5 + x / 2, 0.5 + y / 2);
+          }
+          for (b = 0; b < M; b++) for (a = 0; a < N; a++) { var p = b * (N + 1) + a, q = p + N + 1; idx.push(p, q, p + 1, q, q + 1, p + 1); }
+          var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+        }
+        var skull = add(head, new THREE.SphereGeometry(1, 64, 48), WHITE, 0, C, 0); skull.scale.set(HX, HY, HZ);
+        var cap = add(head, new THREE.SphereGeometry(1, 64, 24, 0, Math.PI * 2, 0, 1.02), WHITE.clone(), 0, C + 0.25, 0.25); cap.material.side = THREE.DoubleSide; cap.scale.set(HX * 1.07, HY * 1.07, HZ * 1.09);
+        var band = add(head, patch(0.86, 0.13, 0.76, 1.1, 0.45), BLACK, 0, 0.25, 0.25); band.castShadow = false;
+        [-1, 1].forEach(function (s) { var e = add(head, new THREE.CylinderGeometry(2.9, 3.2, 1.8, 32), WHITE, s * 8.9, C + 0.2, 0); e.rotation.z = s * Math.PI / 2; var d = add(head, new THREE.CylinderGeometry(1.4, 1.4, 0.4, 24), GREY, s * 9.9, C + 0.2, 0); d.rotation.z = Math.PI / 2; });
+        var cv = document.createElement("canvas"); cv.width = 640; cv.height = 340; var cx = cv.getContext("2d"), tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+        var face = add(head, patch(0.95, 0.5, -0.07, 1.016), new THREE.MeshPhysicalMaterial({ color: "#000", emissive: "#fff", emissiveMap: tex, emissiveIntensity: 1.1, roughness: 0.16, clearcoat: 1 })); face.castShadow = false;
+        var faceKey = "";
+        function drawFace(lx, ly, open, mood) {   // mood: 0 calm, 1 startled, 2 happy
+          var key = [lx.toFixed(2), ly.toFixed(2), open.toFixed(2), mood].join(); if (key === faceKey) return; faceKey = key;
+          cx.fillStyle = "#050507"; cx.fillRect(0, 0, 640, 340);
+          [-1, 1].forEach(function (s) {
+            var x = 320 + s * 98, y = 182, R = mood === 1 ? 70 : 62;
+            cx.save(); cx.translate(x, y); cx.lineCap = "round"; cx.strokeStyle = "#fff";
+            if (mood === 2) { cx.lineWidth = 13; cx.beginPath(); cx.arc(0, 26, 48, Math.PI * 1.15, Math.PI * 1.85); cx.stroke(); }
+            else {
+              cx.scale(1, Math.max(0.06, open)); cx.lineWidth = 9; cx.beginPath(); cx.arc(0, 0, R, 0, 7); cx.stroke(); cx.clip();
+              var ir = mood === 1 ? 26 : 36; cx.translate(lx * 19, ly * 17); cx.fillStyle = "#6a56c4"; cx.beginPath(); cx.arc(0, 0, ir, 0, 7); cx.fill(); cx.fillStyle = "#120d2b"; cx.beginPath(); cx.arc(0, 0, ir * 0.62, 0, 7); cx.fill(); cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(-ir * 0.3, -ir * 0.3, ir * 0.24, 0, 7); cx.fill();
+            }
+            cx.restore();
+            if (mood !== 2) { cx.strokeStyle = "#fff"; cx.lineWidth = 8; cx.lineCap = "round"; cx.beginPath(); cx.arc(x, y + (mood === 1 ? -14 : 4), 92, -Math.PI * 0.68, -Math.PI * 0.32); cx.stroke(); }
+          });
+          tex.needsUpdate = true;
+        }
+    
+        /* ----- little marks for crashes and beeps ----- */
+        function sprite(draw) {
+          var c = document.createElement("canvas"); c.width = c.height = 256; var g = c.getContext("2d"); g.translate(128, 128); draw(g); var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+          var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, opacity: 0, depthTest: false, toneMapped: false })); scene.add(s); return s;
+        }
+        var burst = sprite(function (g) { g.strokeStyle = "#f26a1b"; g.lineCap = "round"; for (var k = 0; k < 11; k++) { var a = k / 11 * 6.283, r = k % 2 ? 118 : 96; g.lineWidth = k % 2 ? 13 : 9; g.beginPath(); g.moveTo(Math.cos(a) * 58, Math.sin(a) * 58); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); g.stroke(); } });
+        var beeps = [0, 1, 2].map(function () { return sprite(function (g) { g.fillStyle = "#e2560f"; g.font = "800 74px Archivo, Arial, sans-serif"; g.textAlign = "center"; g.fillText("BEEP", 0, 26); }); });
+    
+        /* ----- path ----- */
+        var P0 = [-TX + 30, TZ - 27], P1 = [TX - 34, -TZ + 28], HEAD = Math.atan2(P1[0] - P0[0], P1[1] - P0[1]);
+        var st = { s: 0, yaw: HEAD, shake: 0, hit: 0, beep: -1, lx: 0, ly: 0, hy: 0, hp: 0, lean: 0, mood: 0, blink: 0, vel: 0, happy: 0 }, run = null, mouse = null, focus = new THREE.Vector3(0, 3, 0);
+        function damp(a, b, r, dt) { return Math.abs(b - a) < 1e-4 ? b : a + (b - a) * (1 - Math.exp(-r * dt)); }
+        function smooth(t) { return t * t * (3 - 2 * t); }
+    
+        play = function () {
+          run = { steps: runs[level], i: -1, t: 0, from: 0 }; st.s = 0; st.happy = 0; st.beep = -1; st.hit = 0; next(); wake();
+          if (reduce) { st.s = run.steps[run.steps.length - 1][1]; now.textContent = run.steps[run.steps.length - 1][2].say; run = null; }
+        };
+        function next() {
+          run.i++; run.t = 0; run.from = st.s; var step = run.steps[run.i];
+          if (!step) { now.textContent = level === "minor" ? "Made it across. The iPad password works too." : "Then it gives you the wrong iPad password"; run = null; return; }
+          if (step[2].say) now.textContent = step[2].say;
+          if (step[2].hit) { st.hit = 1; st.shake = step[2].hit; }
+          if (step[2].happy) st.happy = 1;
+          st.beep = step[2].beep ? 0 : -1;
+        }
+    
+        /* ----- camera ----- */
+        var controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.minPolarAngle = 0.25; controls.maxPolarAngle = 1.45;
+        canvas.style.touchAction = "pan-y";
+        canvas.addEventListener("keydown", function (e) {
+          var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return; e.preventDefault();
+          var s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); s.theta += k[0] * 0.15; s.phi = Math.max(0.25, Math.min(1.45, s.phi + k[1] * 0.1)); camera.position.setFromSpherical(s).add(controls.target); wake();
+        });
+        window.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") { mouse = [e.clientX, e.clientY]; wake(); } }, { passive: true });
+        var dist = 330, narrow = false, tmp = new THREE.Vector3();
+        function size() {
+          var w = canvas.clientWidth || stage.clientWidth, h = canvas.clientHeight || 380; narrow = w / h < 1.25; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dist = narrow ? 290 : Math.max(330, 470 / (w / h) * 1.42); wake();
+        }
+    
+        function update(dt, time) {
+          var greet = 0, drive = 0, old = st.s;
+          if (run) {
+            var step = run.steps[run.i], k; run.t += dt; k = Math.min(1, run.t / step[0]);
+            st.s = run.from + (step[1] - run.from) * (step[2].hit ? 1 : smooth(k)); greet = step[2].greet ? step[2].greet * Math.sin(Math.PI * Math.min(1, k * 1.15)) : 0;
+            if (step[2].beep) st.beep += dt;
+            if (k >= 1) next();
+          }
+          drive = dt ? (st.s - old) / dt : 0; st.vel = damp(st.vel, drive, 8, dt);
+          st.shake = damp(st.shake, 0, 5, dt); st.hit = Math.max(0, st.hit - dt * 1.5);
+          var toCam = Math.atan2(camera.position.x - misty.position.x, camera.position.z - misty.position.z), diff = Math.atan2(Math.sin(toCam - HEAD), Math.cos(toCam - HEAD));
+          st.yaw = damp(st.yaw, HEAD + (greet > 0 ? diff * greet : Math.sign(diff) * 1.6 * greet), 7, dt);   // greet < 0 turns away
+          var x = P0[0] + (P1[0] - P0[0]) * st.s, z = P0[1] + (P1[1] - P0[1]) * st.s, j = st.shake;
+          misty.position.set(x + Math.sin(time * 61) * 0.55 * j, Math.abs(Math.sin(time * 47)) * 0.45 * j, z + Math.cos(time * 53) * 0.55 * j);
+          misty.rotation.set(0, st.yaw, 0); st.lean = damp(st.lean, st.vel * 0.13, 6, dt); torso.rotation.x = -st.lean * 0.5; head.rotation.z = Math.sin(time * 40) * 0.07 * j;
+    
+          // look at the cursor, or at the viewer
+          var hx = 0, hy = 0;
+          if (mouse && !run) {
+            var r = canvas.getBoundingClientRect(); tmp.setFromMatrixPosition(head.matrixWorld).project(camera);
+            hx = Math.max(-1, Math.min(1, (mouse[0] - (r.left + (tmp.x + 1) / 2 * r.width)) / 420)); hy = Math.max(-1, Math.min(1, (mouse[1] - (r.top + (1 - tmp.y) / 2 * r.height)) / 320));
+          }
+          var face2 = Math.atan2(Math.sin(toCam - st.yaw), Math.cos(toCam - st.yaw)), idle = run ? (greet > 0 ? 1 : 0) : 1, lim = 1.25;
+          st.hy = damp(st.hy, idle ? Math.max(-lim, Math.min(lim, face2 + hx * 0.55)) : 0, 5, dt); st.hp = damp(st.hp, idle ? hy * 0.25 - 0.08 : 0, 5, dt);
+          head.rotation.y = st.hy; head.rotation.x = st.hp + st.lean * 0.5; st.lx = damp(st.lx, idle ? hx : 0, 9, dt); st.ly = damp(st.ly, idle ? hy : 0, 9, dt);
+          st.blink += dt; if (st.blink > 3.6) st.blink = 0; var open = st.blink > 3.42 ? Math.abs((st.blink - 3.51) / 0.09) : 1;
+          drawFace(st.lx, st.ly, reduce ? 1 : open, st.shake > 0.25 ? 1 : st.happy && run ? 2 : 0);
+          arms.forEach(function (a, i) { var s = i ? 1 : -1; a.rotation.z = s * (0.5 * Math.min(1, j) + (greet > 0 && i ? 0.9 * greet + Math.sin(time * 14) * 0.25 * greet : 0)); });
+    
+          var dir = st.s < 0.3 ? -1 : 1; burst.position.set(x + Math.sin(HEAD) * 13 * dir, 12, z + Math.cos(HEAD) * 13 * dir); burst.material.opacity = Math.min(1, st.hit * 1.8); var bs = 26 + (1 - st.hit) * 16; burst.scale.set(bs, bs, 1);
+          beeps.forEach(function (b, i) { var t = st.beep < 0 ? -1 : (st.beep - i * 0.5) / 0.95, on = t > 0 && t < 1; b.material.opacity = on ? Math.min(1, (1 - t) * 2.5) : 0; b.position.set(x + (i - 1) * 9, 42 + (on ? t : 0) * 13, z); b.scale.setScalar(20); });
+    
+          tmp.set(x * (narrow ? 0.7 : 0.06), narrow ? 10 : 3, z * (narrow ? 0.5 : 0)); if (focus.distanceToSquared(tmp) > 1e-5) { var before = focus.clone(); focus.lerp(tmp, 1 - Math.exp(-3 * dt)); camera.position.add(before.sub(focus).negate()); }
+          controls.target.copy(focus); camera.position.sub(focus).setLength(dist).add(focus);
+          var az = Math.atan2(camera.position.x - focus.x, camera.position.z - focus.z); sun.target.position.set(0, 0, 0); sun.position.set(120 * Math.sin(az - 0.8), 190, 120 * Math.cos(az - 0.8));
+        }
+    
+        var clock = new THREE.Clock(), visible = false, running = false, still = 0, last = "", total = 0, begun = false;
+        function frame() {
+          var dt = Math.min(clock.getDelta(), 0.05); total += dt; update(dt, total); controls.update(); renderer.render(scene, camera);
+          var k = [camera.position.x, camera.position.y, st.hy, st.hp, st.lx, st.yaw, st.shake, st.hit].map(function (v) { return v.toFixed(3); }).join() + faceKey; still = run || k !== last ? 0 : still + dt; last = k;
+          if (!visible || (reduce && still > 0.5)) { running = false; renderer.setAnimationLoop(null); }
+        }
+        function wake() { still = 0; if (!running && visible) { running = true; clock.getDelta(); renderer.setAnimationLoop(frame); } }
+        camera.position.set(-0.1, 0.52, 1).normalize().multiplyScalar(dist).add(focus);
+        stage.insertBefore(canvas, stage.querySelector(".run-still")); section.classList.add("ready"); size(); window.addEventListener("resize", size);
+        new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); if (e[0].intersectionRatio > 0.45 && !begun) { begun = true; play(); } }, { threshold: [0, 0.5] }).observe(stage);
+      }
+    })();
   </script>
 </body>
 </html>
