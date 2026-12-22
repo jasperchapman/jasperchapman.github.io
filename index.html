@@ -4,431 +4,332 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jasper Chapman</title>
+  <meta name="description" content="Jasper Chapman builds robots that change shape. Mechanical engineering and robotics at Carnegie Mellon." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0d1116;
       --cream: #f4efe5;
       --muted: #d8d3c8;
-      --dim: #9a968d;
+      --ink: #17233f;
+      --orange: #f26a1b;
       --line: rgba(244, 239, 229, 0.25);
-      --line-soft: rgba(244, 239, 229, 0.12);
-      --surface: #141a21;
-      --font: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --pad: 3.8%;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     html { background: var(--navy); }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
     body {
-      background: var(--navy);
-      color: var(--cream);
-      font-family: var(--font);
+      background: var(--navy); color: var(--cream);
+      font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overscroll-behavior-y: none;
     }
     a { color: inherit; text-decoration: none; }
-    .wrap { width: 100%; margin: 0; padding: 0 3.8%; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
-    /* ---------- Profile header ---------- */
-    .profile { padding: clamp(44px, 7vw, 88px) 0 clamp(30px, 4vw, 48px); }
-    .profile-inner {
-      display: flex;
-      align-items: center;
-      gap: clamp(28px, 4.5vw, 56px);
+    /* ---------- Hero: the name changes width with the robot ---------- */
+    .hero { height: 210vh; background: #f1f1ef; color: var(--ink); position: relative; }
+    .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+    .stage nav {
+      position: absolute; z-index: 3; top: 0; left: 0; right: 0; padding: 26px var(--pad);
+      display: flex; justify-content: flex-end; gap: 34px; font-size: 1.1rem; font-weight: 500;
     }
-    .avatar {
-      flex: 0 0 auto;
-      width: clamp(200px, 26vw, 300px);
-      aspect-ratio: 1 / 1.08;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      overflow: hidden;
-      box-shadow: 0 20px 46px -24px rgba(0,0,0,0.85);
-      position: relative;
-    }
-    .avatar > * {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover; display: block;
-    }
-
-    .id { min-width: 0; }
+    .stage nav a, .links a { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .15s ease; }
+    .stage nav a:hover, .links a:hover { text-decoration-color: currentColor; }
     .name {
-      margin: 0;
-      font-weight: 800;
-      font-size: clamp(2.4rem, 5.8vw, 3.9rem);
-      line-height: 1.0;
-      letter-spacing: -0.015em;
-      text-wrap: balance;
+      position: absolute; left: 0; right: 0; top: calc(50% - 12vh); transform: translateY(-50%); margin: 0; text-align: center;
+      font-weight: 900; text-transform: uppercase; color: var(--orange);
+      font-size: min(13.9vw, 34vh); line-height: 0.8; letter-spacing: -0.015em; white-space: nowrap;
+      font-stretch: 62%; font-variation-settings: "wdth" var(--w, 62);
     }
-    .role {
-      margin: clamp(16px, 2.4vw, 24px) 0 0;
-      font-size: clamp(1.02rem, 1.5vw, 1.2rem);
-      line-height: 1.4;
-      color: var(--muted);
-    }
-    .role strong { color: var(--cream); font-weight: 600; }
-    .tagline {
-      margin: 14px 0 0;
-      font-style: italic;
-      color: var(--dim);
-      font-size: clamp(0.95rem, 1.3vw, 1.08rem);
-      line-height: 1.5;
-      max-width: 58ch;
-    }
-
-    .socials { margin-top: clamp(20px, 2.5vw, 26px); display: flex; gap: 14px; }
-    .socials a {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--line-soft);
-      color: var(--muted);
-      transition: color .16s ease, border-color .16s ease, background .16s ease, transform .16s ease;
-    }
-    .socials a:hover, .socials a:focus-visible {
-      color: var(--cream); border-color: var(--line);
-      background: var(--surface); transform: translateY(-2px);
-    }
-    .socials svg { width: 19px; height: 19px; display: block; flex: 0 0 auto; }
-    .socials a.resume-btn {
-      width: auto; gap: 9px; padding: 0 16px;
-      font-weight: 600; font-size: 0.92rem; letter-spacing: 0.01em;
-    }
+    .name span { display: block; }
+    #robot { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+    .robot-still { position: absolute; z-index: 2; left: 50%; bottom: 9vh; width: min(56vh, 74vw); transform: translateX(-50%); display: none; }
+    .hero.still { height: auto; }
+    .hero.still .stage { position: relative; }
+    .hero.still .robot-still { display: block; }
+    .hero.still .cue { display: none; }
+    .intro { position: absolute; z-index: 3; left: var(--pad); bottom: 34px; margin: 0; max-width: 25ch; font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.35; font-weight: 500; }
+    .cue { position: absolute; z-index: 3; right: var(--pad); bottom: 34px; margin: 0; font-size: 1.05rem; font-weight: 500; transition: opacity .3s ease; }
 
     /* ---------- Projects ---------- */
-    .divider { height: 1px; background: var(--line-soft); margin: clamp(6px,1.5vw,16px) 3.8% clamp(36px,4.5vw,56px); }
+    .project { position: relative; display: block; overflow: hidden; }
+    .project h2 { margin: 0 0 14px; font-weight: 700; font-size: clamp(2rem, 4.3vw, 4.2rem); line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
+    .project p { margin: 0; font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.5; max-width: 44ch; }
+    .project .go { display: inline-block; margin-top: 24px; font-weight: 600; font-size: 1.1rem; border-bottom: 2px solid var(--orange); padding-bottom: 4px; }
+    .project:focus-visible { outline-offset: -6px; }
 
-    .projects { padding-bottom: clamp(40px, 6vw, 80px); }
+    .p-drone { height: min(94vh, 62vw); min-height: 560px; background: #1b1f22; }
+    .p-drone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+    .p-drone::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 105% at 100% 100%, rgba(13,17,22,0.95) 0%, rgba(13,17,22,0.86) 52%, rgba(13,17,22,0) 100%); }
+    .p-drone .copy { position: absolute; z-index: 1; right: var(--pad); bottom: 44px; width: 36%; }
+    .p-drone h2 { font-size: clamp(1.9rem, 3.1vw, 3.2rem); }
+    .awards { list-style: none; margin: 16px 0 0; padding: 0; font-size: 1.02rem; line-height: 1.6; color: var(--muted); }
+    .pause {
+      position: absolute; z-index: 2; right: var(--pad); top: 24px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px;
+      background: rgba(13,17,22,0.72); color: var(--cream); cursor: pointer; display: grid; place-items: center;
+    }
+    .pause svg { width: 18px; height: 18px; fill: currentColor; }
+    .pause .i-play, .pause.off .i-pause { display: none; }
+    .pause.off .i-play { display: block; }
+    .drone-wrap { position: relative; }
 
-    .more-soon {
-      margin-top: clamp(30px, 4vw, 46px);
-      text-align: center;
-      color: var(--dim);
-      font-size: 0.98rem;
-      letter-spacing: 0.03em;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity .6s ease, transform .6s ease;
-    }
-    .more-soon.in { opacity: 1; transform: none; }
-    .more-soon .dot {
-      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-      background: var(--muted); margin-right: 9px; vertical-align: middle;
-    }
+    .p-trust { background: #fff; color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4%; padding: 50px var(--pad); }
+    .p-trust svg { display: block; width: 100%; height: min(78vh, 620px); }
 
-    .projects-head {
-      margin-bottom: clamp(22px, 3vw, 32px);
-      text-align: center;
-    }
-    .projects-head h2 {
-      margin: 0;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: clamp(1.6rem, 2.6vw, 2.3rem);
-    }
+    /* ---------- Other work ---------- */
+    .more { padding: 100px var(--pad) 40px; }
+    .more h2, .about h2 { margin: 0 0 30px; font-weight: 600; font-size: clamp(1.7rem, 2.9vw, 2.7rem); line-height: 1.05; }
+    .more ul { list-style: none; margin: 0; padding: 0; }
+    .more li { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.5fr) 8.5em; gap: 8px 4%; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line); }
+    .more h3 { margin: 0; font-weight: 600; font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.15; }
+    .more p { margin: 0; color: var(--muted); line-height: 1.5; font-size: 1.08rem; max-width: 56ch; }
+    .more time { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(16px, 2vw, 26px);
-      width: 100%;
-    }
-    @media (max-width: 760px) {
-      .project-grid { grid-template-columns: 1fr; }
-    }
-    .project-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--line-soft);
-      background: var(--surface);
-      transition: border-color .2s ease, transform .2s ease;
-    }
-    .project-card:hover, .project-card:focus-visible {
-      border-color: var(--line);
-      transform: translateY(-3px);
-    }
+    /* ---------- About ---------- */
+    .about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 6%; align-items: end; padding: 90px var(--pad) 70px; }
+    .about img { width: 100%; max-width: 480px; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 8px; }
+    .about .lead { margin: 0 0 16px; font-size: clamp(1.35rem, 2.2vw, 2.05rem); line-height: 1.3; font-weight: 500; max-width: 30ch; text-wrap: pretty; }
+    .about .facts { margin: 0; color: var(--muted); line-height: 1.55; font-size: 1.1rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 34px; margin-top: 34px; font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 600; }
+    .links a { text-decoration-color: var(--orange); padding: 6px 0; }
 
-    .project-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #10161d;
-    }
-    .project-media > img, .project-media > svg {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover; display: block;
-      transition: transform .5s cubic-bezier(.2,.7,.2,1);
-    }
-    .project-card:hover .project-media > img,
-    .project-card:hover .project-media > svg,
-    .project-card:focus-visible .project-media > img,
-    .project-card:focus-visible .project-media > svg { transform: scale(1.045); }
+    footer { border-top: 1px solid var(--line); padding: 26px var(--pad); display: flex; justify-content: space-between; color: var(--muted); font-size: 0.95rem; }
 
-    .project-info {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      padding: clamp(20px, 2.2vw, 28px) clamp(22px, 2.4vw, 30px) clamp(20px, 2.4vw, 26px);
-    }
-    .project-text { min-width: 0; }
-    .project-eyebrow {
-      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em;
-      color: var(--dim); font-weight: 600; margin: 0 0 10px;
-    }
-    .project-title {
-      margin: 0;
-      font-weight: 800;
-      text-transform: uppercase;
-      line-height: 1.02;
-      letter-spacing: -0.01em;
-      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
-    }
-    .project-desc {
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size: clamp(1rem, 1.3vw, 1.12rem);
-      line-height: 1.5;
-    }
-
-    /* award chips overlaid on the project image (keeps card bodies equal height) */
-    .media-awards {
-      position: absolute; top: 12px; left: 12px; z-index: 2;
-      display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-      max-width: calc(100% - 24px);
-    }
-    .award-chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.74rem; font-weight: 600; color: var(--cream);
-      background: rgba(13,17,22,0.82);
-      border: 1px solid rgba(244,239,229,0.22);
-      border-radius: 999px; padding: 5px 11px;
-      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-      white-space: nowrap;
-    }
-
-    .project-cta {
-      align-self: flex-start;
-      margin-top: auto;
-      padding-top: 18px;
-      display: inline-flex; align-items: center; gap: 8px;
-      font-weight: 600; font-size: 1rem;
-      color: var(--cream);
-      white-space: nowrap;
-    }
-    .project-cta .arrow { transition: transform .2s ease; }
-    .project-card:hover .project-cta .arrow,
-    .project-card:focus-visible .project-cta .arrow { transform: translateX(4px); }
-
-    /* ---------- footer ---------- */
-    footer { margin-top: auto; border-top: 1px solid var(--line); }
-    .footer-brand { font-weight: 600; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; transition: opacity .16s ease; }
-    a.footer-brand:hover, a.footer-brand:focus-visible { opacity: 0.7; }
-    .footer-inner {
-      padding: 26px 3.8%;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 14px;
-    }
-    .footer-copy { font-size: 0.85rem; color: var(--muted); }
-
-    :focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; border-radius: 6px; }
-
-    @media (max-width: 640px) {
-      .profile-inner { flex-direction: column; align-items: stretch; gap: 26px; }
-      .avatar {
-        width: 100%;
-        max-width: none;
-        aspect-ratio: 4 / 5;
-      }
-      .avatar > * { object-position: center 30%; }
-      .project-info { flex-direction: column; align-items: flex-start; }
-      /* On phones, drop the award chips into the black body so they never block the image */
-      .media-awards { position: static; margin: 16px 0 0; max-width: none; }
-      .media-awards .award-chip {
-        background: rgba(244,239,229,0.08);
-        border-color: var(--line-soft);
-        -webkit-backdrop-filter: none; backdrop-filter: none;
-        font-size: 0.78rem;
-      }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .reveal { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
-      .d1 { animation-delay: .04s; } .d2 { animation-delay: .12s; }
-      .d3 { animation-delay: .2s; } .d4 { animation-delay: .28s; }
-      @keyframes rise { to { opacity: 1; transform: none; } }
-      .more-soon .dot { animation: soonpulse 1.7s ease-in-out infinite; }
-      @keyframes soonpulse { 0%,100%{opacity:.3;transform:scale(.8);} 50%{opacity:1;transform:scale(1);} }
+    @media (max-width: 800px) {
+      .stage nav { gap: 24px; padding-top: 20px; font-size: 1.05rem; }
+      .name { font-size: 13.7vw; top: 30%; line-height: 0.84; }
+      .intro { bottom: 64px; font-size: 1.12rem; max-width: 30ch; }
+      .cue { right: auto; left: var(--pad); bottom: 26px; }
+      .p-drone { height: auto; min-height: 0; }
+      .p-drone video { position: relative; inset: auto; height: auto; aspect-ratio: 16 / 9; display: block; }
+      .p-drone::after { display: none; }
+      .p-drone .copy { position: static; width: auto; padding: 28px var(--pad) 44px; }
+      .p-trust { grid-template-columns: minmax(0, 1fr); padding: 44px var(--pad) 24px; }
+      .p-trust svg { height: 400px; }
+      .more { padding-top: 64px; }
+      .more li { grid-template-columns: minmax(0, 1fr); }
+      .more time { text-align: left; }
+      .about { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 50px var(--pad); }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- ============ PROFILE ============ -->
-    <header class="profile">
-      <div class="profile-inner">
-        <div class="avatar reveal d1">
-          <svg viewBox="0 0 214 231" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Profile photo placeholder">
-            <defs>
-              <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#1c242e"/>
-                <stop offset="1" stop-color="#0e1218"/>
-              </linearGradient>
-            </defs>
-            <rect width="214" height="231" fill="url(#pg)"/>
-            <g fill="none" stroke="rgba(244,239,229,0.35)" stroke-width="2.4">
-              <circle cx="107" cy="94" r="35"/>
-              <path d="M55 200c0-33 23-54 52-54s52 21 52 54"/>
-            </g>
-          </svg>
-          <img src="Profile.jpg" alt="Jasper Chapman" decoding="async" fetchpriority="high" onerror="this.remove()" />
-        </div>
-
-        <div class="id">
-          <h1 class="name reveal d1">Jasper Chapman</h1>
-          <p class="role reveal d2">
-            <strong>B.S. Mechanical Engineering</strong> · Additional Major in Robotics<br>
-            Carnegie Mellon University · Class of 2029
-          </p>
-          <p class="tagline reveal d2">Undergraduate engineer building things that move, and things that matter, from self-transforming robots to a nonprofit that funded classrooms in Sierra Leone.</p>
-
-          <div class="socials reveal d3">
-            <a href="mailto:jmchapma@andrew.cmu.edu" aria-label="Email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/jasper-chapman" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C21.4 8.75 22 11 22 14v7h-4v-6.2c0-1.48-.03-3.38-2.06-3.38-2.06 0-2.38 1.6-2.38 3.27V21h-4V9Z"/></svg>
-            </a>
-            <a class="resume-btn" href="Jasper_Chapman_Resume.pdf" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
-              <span>Résumé</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </header>
-  </div>
-
-  <div class="divider"></div>
-
-  <div class="wrap">
-    <!-- ============ PROJECTS ============ -->
-    <section id="projects" class="projects" aria-labelledby="projects-h">
-      <div class="projects-head">
-        <h2 id="projects-h">Projects</h2>
-      </div>
-
-      <div class="project-grid">
-        <!-- Project 1: drone (cover card with award chips) -->
-        <a class="project-card reveal d2" href="morphing-drone.html">
-          <div class="project-media">
-            <svg class="ph" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Project preview placeholder">
-              <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#1b2530"/><stop offset="1" stop-color="#0e131a"/>
-              </linearGradient></defs>
-              <rect width="320" height="180" fill="url(#mg)"/>
-              <g fill="none" stroke="rgba(244,239,229,0.16)" stroke-width="1.6">
-                <circle cx="120" cy="90" r="46"/><circle cx="120" cy="90" r="70"/>
-                <path d="M40 128 Q160 60 300 106"/>
-              </g>
-            </svg>
-            <img src="DronePreview.jpg"
-                 alt="Passively morphing aerial-ground robot on pavement"
-                 loading="lazy" decoding="async"
-                 onerror="this.remove()" />
-          </div>
-          <div class="project-info">
-            <div class="project-text">
-              <p class="project-eyebrow">Robotics · 2026</p>
-              <h3 class="project-title">Passively Morphing Aerial-Ground Robot</h3>
-              <p class="project-desc">
-                A palm-sized robot that flies over obstacles and rolls through tight
-                spaces, switching between flight and driving using only its own thrust.
-              </p>
-              <div class="media-awards">
-                <span class="award-chip">&#127942; IROS Nominated Workshop Paper</span>
-                <span class="award-chip">&#127942; Best Poster Prize</span>
-                <span class="award-chip">&#127942; SURF Nominee</span>
-              </div>
-            </div>
-            <span class="project-cta">View project <span class="arrow">&rarr;</span></span>
-          </div>
-        </a>
-
-        <!-- Project 2: HRI robot-trust study -->
-        <a class="project-card reveal d3" href="robot-trust.html">
-          <div class="project-media">
-            <svg class="ph" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Project preview placeholder">
-              <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#20222e"/><stop offset="1" stop-color="#101018"/>
-              </linearGradient></defs>
-              <rect width="320" height="180" fill="url(#rg)"/>
-              <g fill="none" stroke="rgba(244,239,229,0.16)" stroke-width="1.6">
-                <path d="M50 130 L110 92 L170 108 L230 60 L285 84"/>
-                <circle cx="50" cy="130" r="5" fill="rgba(244,239,229,0.3)" stroke="none"/>
-                <circle cx="110" cy="92" r="5" fill="rgba(244,239,229,0.3)" stroke="none"/>
-                <circle cx="170" cy="108" r="5" fill="rgba(244,239,229,0.3)" stroke="none"/>
-                <circle cx="230" cy="60" r="5" fill="rgba(244,239,229,0.3)" stroke="none"/>
-                <circle cx="285" cy="84" r="5" fill="rgba(244,239,229,0.3)" stroke="none"/>
-              </g>
-            </svg>
-            <img src="RobotTrustPreview.jpg"
-                 alt="Human-robot trust study with the Misty II robot"
-                 loading="lazy" decoding="async"
-                 onerror="this.remove()" />
-          </div>
-          <div class="project-info">
-            <div class="project-text">
-              <p class="project-eyebrow">Research · Human-Robot Interaction · 2025</p>
-              <h3 class="project-title">DeMistyfying Robot Trust</h3>
-              <p class="project-desc">
-                A Wizard-of-Oz study with the Misty II robot testing how the severity of a
-                robot&rsquo;s mistakes shapes the trust people place in it.
-              </p>
-            </div>
-            <span class="project-cta">View project <span class="arrow">&rarr;</span></span>
-          </div>
-        </a>
-      </div>
-
-      <p class="more-soon" id="moreSoon"><span class="dot"></span>More coming soon</p>
-    </section>
-  </div>
-
-  <footer>
-    <div class="footer-inner">
-      <a href="index.html" class="footer-brand">Jasper Chapman</a>
-      <span class="footer-copy">&copy; <span id="year"></span></span>
+  <header class="hero" id="hero">
+    <div class="stage" id="stage">
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="Jasper_Chapman_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </nav>
+      <h1 class="name" id="name" aria-label="Jasper Chapman"><span aria-hidden="true">Jasper</span><span aria-hidden="true">Chapman</span></h1>
+      <canvas id="robot" aria-hidden="true"></canvas>
+      <img class="robot-still" src="robot-still.webp" alt="A palm-sized robot with tank tracks and four folding propellers" />
+      <p class="intro">I build robots that change shape. Mechanical engineering and robotics at Carnegie Mellon.</p>
+      <p class="cue">Scroll to take off</p>
     </div>
-  </footer>
+  </header>
 
+  <main>
+    <section id="projects" aria-label="Projects">
+      <div class="drone-wrap">
+        <a class="project p-drone" href="morphing-drone.html">
+          <video id="reel" src="ledge-flight.mp4" poster="ledge-flight.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <div class="copy">
+            <h2>Passively Morphing Aerial-Ground Robot</h2>
+            <p>Palm-sized. Drives on tracks, then opens its own arms with thrust and flies. No motor does the folding.</p>
+            <ul class="awards">
+              <li>Best Poster Prize, IROS 2026 workshop</li>
+              <li>IROS Nominated Workshop Paper</li>
+              <li>SURF Nominee</li>
+            </ul>
+            <span class="go">See how it works</span>
+          </div>
+        </a>
+        <button type="button" class="pause" id="pause" aria-label="Pause video">
+          <svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>
+          <svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg>
+        </button>
+      </div>
+
+      <a class="project p-trust" href="robot-trust.html" id="trust">
+        <div>
+          <h2>DeMistyfying Robot Trust</h2>
+          <p>Would you still trust a robot after it messes up? 30 people worked with a Misty robot that made minor, moderate or severe mistakes.</p>
+          <span class="go">See what happened</span>
+        </div>
+        <svg viewBox="440 60 530 640" role="img" aria-label="Misty II, a small white robot whose eyes follow your cursor">
+          <image href="RobotTrustPreview.jpg" width="1400" height="740" />
+          <g id="eyes">
+            <g transform="translate(622.7 224)"><circle r="18.5" fill="#050507"/><g class="iris"><circle r="10.6" fill="#120d2b" stroke="#6a56c4" stroke-width="4.6"/><circle cx="-4.2" cy="-3" r="2.8" fill="#fff"/></g></g>
+            <g transform="translate(692.3 212.4)"><circle r="18.5" fill="#050507"/><g class="iris"><circle r="10.6" fill="#120d2b" stroke="#6a56c4" stroke-width="4.6"/><circle cx="-4.2" cy="-3" r="2.8" fill="#fff"/></g></g>
+          </g>
+        </svg>
+      </a>
+    </section>
+
+    <section class="more" aria-labelledby="moreTitle">
+      <h2 id="moreTitle">Other things I&rsquo;ve worked on</h2>
+      <ul>
+        <li><h3>Carnegie Mellon Racing</h3><p>I lead strength testing of the carbon-fiber panels for CMU&rsquo;s Formula SAE car, and lay up the prepreg by hand.</p><time>2025 to now</time></li>
+        <li><h3>MIT AgeLab</h3><p>Built AI-assisted reminiscence therapy tools for people with early-onset Alzheimer&rsquo;s.</p><time>Summer 2024</time></li>
+        <li><h3>Solar-powered aquaculture</h3><p>An off-grid fish farm designed for a mining community in Sierra Leone. First place at the PA Junior Academy of Science.</p><time>2023 to 2024</time></li>
+        <li><h3>Koi For Good</h3><p>A nonprofit I founded. We sold over 300 koi and raised $8,600 to furnish classrooms for 400 students in Sierra Leone.</p><time>2019 to 2024</time></li>
+      </ul>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <img src="Profile.jpg" alt="Jasper Chapman" loading="lazy" decoding="async" />
+      <div>
+        <h2 id="aboutTitle">About</h2>
+        <p class="lead">I&rsquo;m an engineer building things that move, and things that matter.</p>
+        <p class="facts">B.S. Mechanical Engineering, additional major in Robotics<br />Carnegie Mellon University, Class of 2029</p>
+        <div class="links">
+          <a href="mailto:jmchapma@andrew.cmu.edu">Email</a>
+          <a href="https://www.linkedin.com/in/jasper-chapman" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="Jasper_Chapman_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Jasper Chapman</span><span>&copy; <span id="year"></span></span></footer>
+
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    /* ---------- Drone video: plays on screen, with a pause button ---------- */
     (function () {
-      var ms = document.getElementById("moreSoon");
-      if (!ms) return;
-      if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { ms.classList.add("in"); io.unobserve(ms); }
-          });
-        }, { threshold: 0.4 });
-        io.observe(ms);
-      } else {
-        ms.classList.add("in");
+      var v = document.getElementById("reel"), b = document.getElementById("pause"), off = calm, seen = false;
+      function sync() {
+        if (seen && !off) { v.play().catch(function () {}); } else { v.pause(); }
+        b.classList.toggle("off", off); b.setAttribute("aria-label", off ? "Play video" : "Pause video");
+      }
+      b.addEventListener("click", function () { off = !off; sync(); });
+      new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(v);
+      sync();
+    })();
+
+    /* ---------- Misty's eyes follow the cursor ---------- */
+    (function () {
+      var svg = document.querySelector("#trust svg"), iris = svg.querySelectorAll(".iris");
+      window.addEventListener("pointermove", function (e) {
+        var r = svg.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.25), d = Math.hypot(dx, dy) || 1, k = 6 * Math.min(1, d / 220);
+        Array.prototype.forEach.call(iris, function (g) { g.setAttribute("transform", "translate(" + (dx / d * k).toFixed(2) + " " + (dy / d * k).toFixed(2) + ")"); });
+      }, { passive: true });
+    })();
+
+    /* ---------- Hero robot: same model as the project page ---------- */
+    (function () {
+      var hero = document.getElementById("hero"), stage = document.getElementById("stage"), name = document.getElementById("name"), canvas = document.getElementById("robot"), cue = hero.querySelector(".cue");
+      function still(err) { if (err) console.warn("3D hero unavailable:", err); hero.classList.add("still"); canvas.style.display = "none"; name.style.setProperty("--w", 100); }
+      if (calm) { still(); return; }
+
+      Promise.all([
+        import("three"), import("three/addons/loaders/GLTFLoader.js"),
+        import("three/addons/libs/meshopt_decoder.module.js"), import("three/addons/environments/RoomEnvironment.js")
+      ]).then(function (m) {
+        var loader = new m[1].GLTFLoader(); loader.setMeshoptDecoder(m[2].MeshoptDecoder);
+        return loader.loadAsync("morphing-drone.glb").then(function (g) { start(m[0], m[3].RoomEnvironment, g.scene); });
+      }).catch(still);
+
+      function start(THREE, RoomEnvironment, robot) {
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+        var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 10, 4000);
+        scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+        var sun = new THREE.DirectionalLight(0xffffff, 2.8); sun.position.set(-150, 320, 190); sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 4; sun.shadow.normalBias = 0.5; sun.shadow.camera.far = 1200;
+        sun.shadow.camera.left = sun.shadow.camera.bottom = -230; sun.shadow.camera.right = sun.shadow.camera.top = 230;
+        var floor = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShadowMaterial({ opacity: 0.3 }));
+        floor.rotation.x = -Math.PI / 2; floor.position.y = -0.3; floor.receiveShadow = true;
+        var body = new THREE.Group(); body.rotation.order = "YXZ"; body.add(robot); scene.add(sun, sun.target, floor, body);
+
+        function part(n) { return robot.getObjectByName(n); }
+        var back = new THREE.Group(); back.rotation.y = Math.PI; robot.add(back); back.add(part("bolts_R").clone());
+        var pivots = [part("pivot_L"), part("pivot_R")], props = [1, 2, 3, 4].map(function (n) { return part("prop_" + n); });
+        var A = [-20.5, 56.5], B = [-2.5, 56.5], ROD = 18, levers = [];
+        [robot, back].forEach(function (parent, i) {
+          var g = new THREE.Group(), l = i ? levers[0].children[0].clone() : part("lever_L");
+          if (!i) { l.position.x -= A[0]; l.position.y -= A[1]; }
+          g.add(l); parent.add(g); levers.push(g);
+        });
+        var springBox = new THREE.Group(), spring = part("spring_L"); springBox.position.x = 4.64; spring.position.x -= 4.64; springBox.add(spring); robot.add(springBox);
+        var disc = new THREE.MeshBasicMaterial({ color: "#f26a1b", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+        props.forEach(function (p) { var d = new THREE.Mesh(new THREE.CircleGeometry(38, 40), disc); d.rotation.x = -Math.PI / 2; d.position.y = 10.5; p.add(d); });
+        robot.traverse(function (o) { if (o.isMesh && o.material !== disc) o.castShadow = o.receiveShadow = true; });
+
+        var HEADING = 1.02;   // which way it drives, seen from the camera
+        var v = { drive: -1, theta: Math.PI / 2, spin: 0, turn: 0, up: 0, look: 0, tip: 0 }, want = { look: 0, tip: 0 }, narrow = false;
+        function damp(a, b, rate, dt) { return Math.abs(b - a) < 1e-4 ? b : a + (b - a) * (1 - Math.exp(-rate * dt)); }
+        function progress() { return Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - stage.offsetHeight))); }
+
+        function size() {
+          var w = stage.clientWidth, h = stage.clientHeight; narrow = w / h < 0.9;
+          renderer.setSize(w, h, false); camera.aspect = w / h;
+          var d = narrow ? 480 / Math.max(w / h, 0.42) * 0.93 : 610;
+          camera.position.set(0, d * 0.25, d); camera.lookAt(0, narrow ? 92 : 96, 0); camera.updateProjectionMatrix(); wake();
+        }
+
+        function update(dt) {
+          var p = progress();
+          v.drive = Math.min(1, v.drive + dt / 1.5);                             // -1 off screen, then rolls to a stop at 1
+          var s = Math.max(0, (v.drive + 1) / 2), roll = 1 - Math.pow(1 - s, 3);
+          var open = p > 0.2;
+          v.spin = damp(v.spin, p > 0.08 ? 1 : 0, 4, dt);
+          v.theta = damp(v.theta, open ? 0 : Math.PI / 2, 9, dt);
+          v.up = damp(v.up, open ? Math.pow(Math.max(0, (p - 0.34) / 0.66), 1.7) : 0, 9, dt);
+          v.look = damp(v.look, want.look, 5, dt); v.tip = damp(v.tip, want.tip, 5, dt);
+          v.turn += v.spin * 34 * dt;
+          if (v.spin < 0.12) v.turn = damp(v.turn, Math.round(v.turn / Math.PI) * Math.PI, 7, dt);
+
+          var f = 1 - v.theta / (Math.PI / 2);                                   // 0 folded, 1 open
+          name.style.setProperty("--w", (62 + 63 * f).toFixed(1));               // the letters open with the arms
+
+          var yaw = HEADING * (1 - 0.55 * f) + v.look * 0.35, far = (narrow ? 330 : 640) * (1 - roll);
+          body.rotation.set(0.32 * v.up + v.tip * 0.05, yaw, -0.1 * v.up);
+          body.position.set(-far * Math.sin(HEADING), v.up * (narrow ? 520 : 310) + (v.theta < 0.3 ? 7 * Math.min(1, v.spin) : 0), -far * Math.cos(HEADING) + v.up * 130);
+          pivots[0].rotation.z = v.theta; pivots[1].rotation.z = -v.theta;
+          props.forEach(function (q, i) { q.rotation.y = (i % 2 ? -1 : 1) * v.turn; });
+          floor.material.opacity = 0.3 * Math.max(0, 1 - 1.7 * v.up);           // shadow fades with height
+          cue.style.opacity = open ? 0 : 1;
+          disc.opacity = 0.22 * Math.max(0, v.spin - 0.3);
+          var hx = pivots[0].position.x, hy = pivots[0].position.y, dx = A[0] - hx, dy = A[1] - hy, c = Math.cos(v.theta), n = Math.sin(v.theta);
+          var ax = hx + dx * c - dy * n, ay = hy + dx * n + dy * c, bx = ax + Math.sqrt(ROD * ROD - (ay - B[1]) * (ay - B[1]));
+          levers.forEach(function (l) { l.position.set(ax, ay, 0); l.rotation.z = Math.atan2(B[1] - ay, bx - ax); });
+          springBox.scale.x = Math.min(1, (0.84 - bx) / 16.5);
+        }
+
+        var clock = new THREE.Clock(), running = false, visible = true, idle = 0, last = "";
+        function frame() {
+          update(Math.min(clock.getDelta(), 0.05)); renderer.render(scene, camera);
+          var now = [v.drive, v.theta, v.spin, v.turn, v.up, v.look, v.tip].map(function (x) { return x.toFixed(4); }).join();
+          idle = now === last ? idle + 1 : 0; last = now;
+          if (idle > 10 || !visible) { running = false; renderer.setAnimationLoop(null); }
+        }
+        function wake() { idle = 0; if (!running && visible) { running = true; clock.getDelta(); renderer.setAnimationLoop(frame); } }
+        window.addEventListener("scroll", wake, { passive: true });
+        window.addEventListener("resize", size);
+        window.addEventListener("pointermove", function (e) {
+          if (e.pointerType !== "mouse") return;
+          want.look = e.clientX / window.innerWidth * 2 - 1; want.tip = e.clientY / window.innerHeight * 2 - 1; wake();
+        }, { passive: true });
+        new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(stage);
+        size();
       }
     })();
   </script>
