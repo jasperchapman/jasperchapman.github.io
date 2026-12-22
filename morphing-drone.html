@@ -1163,13 +1163,14 @@
       var state = { fly: false, explode: false }, wake = function () {};
 
       function setMode(fly) {
-        state.fly = fly; wake();
+        state.fly = fly; setExplode(false); wake();   // Drive and Fly always put the robot back together
         bDrive.setAttribute("aria-pressed", String(!fly)); bFly.setAttribute("aria-pressed", String(fly));
         Array.prototype.forEach.call(section.querySelectorAll("dd[data-drive]"), function (d) { d.textContent = d.getAttribute(fly ? "data-fly" : "data-drive"); });
       }
       bDrive.addEventListener("click", function () { setMode(false); });
       bFly.addEventListener("click", function () { setMode(true); });
-      bExp.addEventListener("click", function () { state.explode = !state.explode; wake(); bExp.setAttribute("aria-pressed", String(state.explode)); });
+      function setExplode(on) { state.explode = on; bExp.setAttribute("aria-pressed", String(on)); wake(); }
+      bExp.addEventListener("click", function () { setExplode(!state.explode); });
 
       function fail(err) {   // no WebGL, or a file did not load: the CAD render stays up
         console.warn("3D viewer unavailable:", err);
@@ -1295,6 +1296,13 @@
         }
         function lift(m) { m.o.position.y = m.base.y + m.y * v.boom; }   // along the arm's own up axis
 
+        /* The lights turn with the viewpoint, so the shadow stays in one place while the robot turns. */
+        function placeLights() {
+          var a = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
+          sun.position.set(206 * Math.sin(a - 0.7), 300, 206 * Math.cos(a - 0.7));
+          under.position.set(150 * Math.sin(a + 0.6), -260, 150 * Math.cos(a + 0.6));
+        }
+
         function size() {
           var w = canvas.clientWidth || stage.clientWidth, h = canvas.clientHeight || 400, aspect = w / h;
           renderer.setSize(w, h, false); camera.aspect = aspect; camera.updateProjectionMatrix();
@@ -1307,7 +1315,7 @@
         var last = new THREE.Vector3();
         function frame() {
           var before = v.theta + v.lift + v.spin + v.boom + v.turn;
-          update(Math.min(clock.getDelta(), 0.05)); controls.update(); renderer.render(scene, camera);
+          update(Math.min(clock.getDelta(), 0.05)); controls.update(); placeLights(); renderer.render(scene, camera);
           var moved = Math.abs(before - (v.theta + v.lift + v.spin + v.boom + v.turn)) > 1e-5 || last.distanceToSquared(camera.position) > 1e-6;
           last.copy(camera.position);
           still = moved ? 0 : still + 1;
