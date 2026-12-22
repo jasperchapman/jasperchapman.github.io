@@ -89,6 +89,19 @@
     .p-trust h2 { font-size: clamp(1.9rem, 3.4vw, 3.6rem); }
     .p-trust .go { border-color: currentColor; }
 
+    /* Laptops and up: shorter windows, with the robot smaller and more space around it */
+    @media (min-width: 801px) {
+      #projects { --h: max(430px, 36vw, min(74vh, 43vw)); }
+      .p-drone, .p-trust { height: var(--h); min-height: 0; }
+      .p-drone:not(.p-sub) video, .p-sub video {
+        left: 4vw; right: auto; width: auto; height: 100%; max-width: none; aspect-ratio: 16 / 9;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 76%, transparent 98%); mask-image: linear-gradient(to right, transparent, #000 4%, #000 76%, transparent 98%);
+      }
+      .p-sub video { aspect-ratio: 1280 / 712; -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 74%, transparent 98%); mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 74%, transparent 98%); }
+      .p-sub { background: #02303f url("submarine-water.jpg") calc(4vw - 0.901 * var(--h)) 0 / auto 100% no-repeat; }   /* open water, lined up with the video */
+      .p-drone:not(.p-sub) .copy, .p-sub .copy { right: 5.5%; width: 28%; }
+    }
+
     /* ---------- Other work ---------- */
     .more { padding: 100px var(--pad) 40px; }
     .more h2, .about h2 { margin: 0 0 30px; font-weight: 600; font-size: clamp(1.7rem, 2.9vw, 2.7rem); line-height: 1.05; }
