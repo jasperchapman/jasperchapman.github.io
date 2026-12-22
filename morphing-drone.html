@@ -128,103 +128,6 @@
       color: #17233f;
     }
 
-    /* ---------- Solution breakdown (numbered list + carousel figure) ---------- */
-    .sol { padding: 84px 3.8% 40px; }
-    .sol-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      grid-template-areas:
-        "title  title"
-        "intro  figure"
-        "list   figure";
-      column-gap: 56px;
-      align-items: start;
-    }
-    .sol-title {
-      grid-area: title;
-      margin: 0 0 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: clamp(1.6rem, 2.6vw, 2.3rem);
-    }
-    .sol-intro {
-      grid-area: intro;
-      margin: 4px 0 44px;
-      font-size: clamp(1.05rem, 1.4vw, 1.3rem);
-      line-height: 1.5;
-      color: var(--cream);
-      max-width: 54ch;
-    }
-    .sol-list { grid-area: list; min-width: 0; }
-    .sol-fig {
-      grid-area: figure;
-      margin: 0;
-      min-width: 0;
-      width: 100%;
-      max-width: 780px;
-      align-self: center;
-      justify-self: end;
-    }
-    .sol-item {
-      display: grid;
-      grid-template-columns: 34px 1fr;
-      gap: 14px;
-      margin-bottom: 54px;
-    }
-    .sol-item:last-child { margin-bottom: 0; }
-    .sol-num { font-size: clamp(1.2rem, 1.7vw, 1.6rem); font-weight: 500; line-height: 1.1; }
-    .sol-item h3 {
-      margin: 0 0 14px;
-      font-weight: 600;
-      font-size: clamp(1.3rem, 1.9vw, 1.7rem);
-    }
-    .sol-item p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.5;
-      max-width: 52ch;
-    }
-
-    /* ---------- Carousel (lives in the Solution figure, on dark bg) ---------- */
-    .carousel { position: relative; width: 100%; }
-    .car-stage { display: flex; align-items: center; gap: 8px; }
-    /* Fixed-height frame: height stays constant, each image keeps its own width. */
-    .car-frame { position: relative; flex: 1 1 auto; min-width: 0; height: 390px; }
-    .slide {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; transform: translateX(22px); pointer-events: none;
-      transition: opacity .45s ease, transform .45s ease;
-    }
-    .slide.active { opacity: 1; transform: none; pointer-events: auto; }
-    .slide img, .slide video {
-      max-width: 100%; max-height: 100%; width: auto; height: auto;
-      display: block; border-radius: 12px;
-    }
-    .car-arrow {
-      flex: 0 0 auto;
-      background: none; border: none; padding: 0;
-      color: var(--cream);
-      width: 30px; height: 46px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; opacity: 0.75;
-      transition: opacity .15s ease, transform .15s ease;
-    }
-    .car-arrow:hover, .car-arrow:focus-visible { opacity: 1; transform: scale(1.15); }
-    .car-arrow svg { width: 26px; height: 26px; }
-    .car-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
-    .car-dots button {
-      width: 8px; height: 8px; border-radius: 50%; border: none; padding: 0;
-      background: rgba(244,239,229,0.3); cursor: pointer;
-      transition: background .2s ease, transform .2s ease;
-    }
-    .car-dots button.active { background: var(--cream); transform: scale(1.3); }
-    @media (max-width: 800px) { .car-frame { height: 300px; } }
-    @media (max-width: 480px) { .car-frame { height: 240px; } }
-    @media (prefers-reduced-motion: reduce) { .slide { transition: opacity .01s linear; transform: none; } }
-
     @media (max-width: 800px) {
       .solution-inner {
         grid-template-columns: 1fr;
@@ -234,14 +137,6 @@
       .hero { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
       nav .menu a { margin-left: 22px; }
       nav .brand { font-size: 1.1rem; }
-      .sol-grid {
-        grid-template-columns: 1fr;
-        grid-template-areas: "title" "intro" "list" "figure";
-        row-gap: 8px;
-      }
-      .sol-title { margin-bottom: 8px; }
-      .sol-intro { margin-bottom: 28px; }
-      .sol-fig { justify-self: center; margin: 36px auto 0; }
     }
     @media (max-width: 640px) {
       .hero-image { aspect-ratio: 4 / 3; object-position: center; }
@@ -249,7 +144,6 @@
       .exploded-media video,
       .exploded-media img { width: 100%; height: auto; max-height: none; border-radius: 0; }
       .exploded-caption { padding: 0 5%; }
-      .car-arrow { width: 36px; height: 36px; }
     }
 
     /* ---------- Related publications ---------- */
@@ -456,6 +350,81 @@
       .ln-thin { stroke-width: 0.6px; }
       .dim-t { font-size: 12px; }
     }
+
+    /* ---------- Lower half: slopes, ledge flight, size, photos ---------- */
+    .tail { padding: 96px 3.8% 0; }
+    .tail h2 { margin: 0 0 12px; font-weight: 600; font-size: clamp(1.7rem, 2.9vw, 2.7rem); line-height: 1.05; text-wrap: balance; }
+    .tail p { margin: 0; font-size: 1.08rem; line-height: 1.5; color: var(--muted); max-width: 46ch; }
+    .clip { position: relative; margin: 0; background: var(--surface); border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; }
+    .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .clip-toggle {
+      position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px;
+      background: rgba(13, 17, 22, 0.72); color: var(--cream); cursor: pointer; display: grid; place-items: center;
+    }
+    .clip-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+    .clip-toggle .i-play, .clip-toggle.paused .i-pause { display: none; }
+    .clip-toggle.paused .i-play { display: block; }
+    .tail button:focus-visible { outline: 3px solid #ff8a47; outline-offset: 2px; }
+
+    .slopes { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 4%; align-items: center; }
+    .slopes video { opacity: 0; }
+    .slopes video.on { opacity: 1; }
+    .gauge { display: block; width: 100%; max-width: 420px; height: auto; margin: 26px 0 18px; overflow: visible; }
+    .gauge line { stroke: rgba(244, 239, 229, 0.3); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .gauge .base { stroke: var(--cream); stroke-width: 2; }
+    .gauge #gaugeRay { stroke: #ff8a47; stroke-width: 3; }
+    .gauge path { fill: rgba(255, 138, 71, 0.2); }
+    .gauge text { fill: var(--cream); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .angles { display: flex; border: 1.5px solid var(--cream); border-radius: 6px; overflow: hidden; max-width: 420px; }
+    .angles button {
+      flex: 1; min-height: 46px; padding: 0; border: 0; background: none; color: var(--cream); cursor: pointer;
+      font: inherit; font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums;
+    }
+    .angles button[aria-pressed="true"] { background: var(--cream); color: var(--navy); }
+    .tail .angles button:focus-visible { outline-offset: -5px; }
+
+    .proof-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4%; align-items: end; margin-bottom: 28px; }
+    .proof { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3%; align-items: start; }
+    .steps { list-style: none; display: grid; grid-template-columns: 5.6fr 4fr 4.7fr; gap: 6px; margin: 14px 0 0; padding: 0; }
+    .steps li { color: #a9a69e; font-size: 1.02rem; line-height: 1.35; }
+    .steps li::before { content: ""; display: block; height: 4px; margin-bottom: 9px; background: linear-gradient(#ff8a47, #ff8a47) no-repeat rgba(244, 239, 229, 0.22); background-size: var(--p, 0%) 100%; }
+    .steps li.on { color: var(--cream); }
+    .proof .cap { margin-top: 27px; font-size: 1.02rem; }
+
+    .scale { margin-top: 96px; padding: 60px 3.8%; background: var(--cream); color: #17233f; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 6%; align-items: end; }
+    .scale p { color: #44506b; }
+    .scale-fig { display: block; width: 100%; height: auto; overflow: visible; }
+    .scale-fig rect { fill: none; stroke: #17233f; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+    .scale-fig .ln-fill { fill: var(--cream); }
+    .scale-fig .ln-heavy { stroke-width: 2px; }
+    .scale-fig .ln-thin { stroke-width: 0.5px; }
+    .scale-names { display: grid; grid-template-columns: 194fr 500fr 700fr; column-gap: calc(100% * 60 / 1514); margin: 16px 0 0; }
+    .scale-names dt { font-weight: 600; font-size: 1.15rem; }
+    .scale-names dd { margin: 2px 0 0; color: #44506b; line-height: 1.4; font-size: 0.98rem; white-space: nowrap; }
+
+    .photos { display: grid; grid-template-columns: 1.333fr 1fr 1.028fr; gap: 12px; padding: 12px 0 0; }
+    .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pubs .pub { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+    .pubs .pubs-title { font-weight: 600; font-size: clamp(1.7rem, 2.9vw, 2.7rem); }
+
+    @media (max-width: 800px) {
+      .tail { padding-top: 60px; }
+      .slopes, .proof, .proof-head { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .slopes > div:not(.clip) { display: contents; }
+      .slopes h2 { order: -3; margin: 0; } .slopes p { order: -2; } .slopes .clip { order: -1; }
+      .gauge { max-width: 300px; margin: 6px 0 0; }
+      .angles { max-width: none; }
+      .proof .cap { margin-top: 12px; }
+      .proof .clip-small { margin-top: 18px; }
+      .scale { margin-top: 64px; padding-top: 48px; padding-bottom: 44px; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .scale-names br { display: none; }
+      .scale-names { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 22px; }
+      .scale-names div { display: grid; grid-template-columns: 7.5em 1fr; }
+      .scale-names dd { margin: 0; }
+      .photos { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .photos img:first-child { grid-column: 1 / 3; }
+      .pubs .pub { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -564,63 +533,83 @@
     </div>
   </section>
 
-  <section class="wrap sol">
-    <div class="sol-grid">
-      <h2 class="sol-title">Solution</h2>
-      <p class="sol-intro">
-        A palm-sized robot that flies to clear obstacles and drives to cover
-        ground, switching between the two on its own.
-      </p>
-      <div class="sol-list">
-        <div class="sol-item">
-          <span class="sol-num">1</span>
-          <div class="sol-text">
-            <h3>The bistable hinge</h3>
-            <p>No motor does the transforming: propeller thrust snaps it up into
-               flight, and the jolt of landing folds it back down to drive.</p>
-          </div>
-        </div>
-        <div class="sol-item">
-          <span class="sol-num">2</span>
-          <div class="sol-text">
-            <h3>Two ways to move</h3>
-            <p>It flies like a quadrotor to jump obstacles, then rolls on tank
-               tracks to cover ground without draining the battery.</p>
-          </div>
-        </div>
-        <div class="sol-item">
-          <span class="sol-num">3</span>
-          <div class="sol-text">
-            <h3>A fraction of the size</h3>
-            <p>At just 200 grams it fits in your palm, making it 3 to 30 times
-               lighter than other robots that both fly and drive.</p>
-          </div>
-        </div>
-      </div>
-      <figure class="sol-fig">
-        <div class="carousel" id="solCarousel" aria-roledescription="carousel" aria-label="Robot gallery">
-          <div class="car-stage">
-            <button class="car-arrow car-prev" type="button" aria-label="Previous slide">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <div class="car-frame" id="carFrame">
-              <div class="slide"><img src="carousel-cad.jpg" alt="CAD render of the morphing aerial-ground robot" loading="lazy" decoding="async"></div>
-              <div class="slide"><img src="carousel-stairs.jpg" alt="Robot driving, transitioning, and flying up a set of stairs" loading="lazy" decoding="async"></div>
-              <div class="slide"><img src="carousel-angle.jpg" alt="Three-quarter view of the assembled robot" loading="lazy" decoding="async"></div>
-              <div class="slide"><img src="carousel-top.jpg" alt="Top-down view of the robot" loading="lazy" decoding="async"></div>
-              <div class="slide"><img src="carousel-front.jpg" alt="Front view of the robot" loading="lazy" decoding="async"></div>
-              <div class="slide"><video src="carousel-clip1.mp4" muted loop playsinline preload="metadata"></video></div>
-              <div class="slide"><video src="carousel-clip2.mp4" muted loop playsinline preload="metadata"></video></div>
-            </div>
-            <button class="car-arrow car-next" type="button" aria-label="Next slide">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-          <div class="car-dots" id="carDots" role="tablist" aria-label="Choose slide"></div>
-        </div>
-      </figure>
+  <!-- Slopes -->
+  <section class="tail slopes" id="slopes" aria-labelledby="slopesTitle">
+    <div class="clip" id="slopeClip">
+      <video data-deg="15" src="slope-15.mp4" poster="slope-15.jpg" muted playsinline preload="metadata" class="on" aria-label="Robot climbing a 15 degree ramp"></video>
+      <video data-deg="20" src="slope-20.mp4" muted playsinline preload="none" aria-label="Robot climbing a 20 degree ramp"></video>
+      <video data-deg="25" src="slope-25.mp4" muted playsinline preload="none" aria-label="Robot climbing a 25 degree ramp"></video>
+      <video data-deg="30" src="slope-30.mp4" muted playsinline preload="none" aria-label="Robot climbing a 30 degree ramp"></video>
+      <video data-deg="35" src="slope-35.mp4" muted playsinline preload="none" aria-label="Robot climbing a 35 degree ramp"></video>
+      <button type="button" class="clip-toggle" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
+    </div>
+    <div>
+      <h2 id="slopesTitle">Climbs slopes up to 35&deg;</h2>
+      <p>Using only its tracks. Pick an angle to watch that run.</p>
+      <svg class="gauge" id="gauge" viewBox="0 0 230 128" aria-hidden="true">
+        <path id="gaugeFill" />
+        <g id="gaugeTicks"></g>
+        <line class="base" x1="2" y1="124" x2="202" y2="124" />
+        <line id="gaugeRay" x1="2" y1="124" x2="202" y2="124" />
+        <text id="gaugeText"></text>
+      </svg>
+      <div class="angles" id="angles" role="group" aria-label="Slope angle"></div>
     </div>
   </section>
+
+  <!-- Ledge flight and pipe -->
+  <section class="tail" aria-labelledby="proofTitle">
+    <div class="proof-head">
+      <h2 id="proofTitle">Flies over what it can&rsquo;t climb</h2>
+      <p>One take: it drives up to a ledge taller than itself, opens its arms with its own thrust, and flies up into the grass.</p>
+    </div>
+    <div class="proof">
+      <div>
+        <div class="clip">
+          <video id="ledgeVideo" class="loop" src="ledge-flight.mp4" poster="ledge-flight.jpg" muted loop playsinline preload="metadata" aria-label="Robot driving on concrete, opening its arms and flying over a ledge"></video>
+          <button type="button" class="clip-toggle" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
+        </div>
+        <ol class="steps" id="steps">
+          <li data-from="0" data-to="5.6">Drives to the ledge</li>
+          <li data-from="5.6" data-to="9.6">Thrust opens the arms</li>
+          <li data-from="9.6" data-to="14.3">Flies over it</li>
+        </ol>
+      </div>
+      <div class="clip-small">
+        <div class="clip">
+          <video class="loop" src="pipe-exit.mp4" poster="pipe-exit.jpg" muted loop playsinline preload="metadata" aria-label="Robot driving out of a pipe, hopping, and landing with its arms folded"></video>
+          <button type="button" class="clip-toggle" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
+        </div>
+        <p class="cap">Folded, it fits through a pipe. Here it drives out, hops, and the landing folds the arms back down.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Size comparison -->
+  <section class="tail scale" aria-labelledby="scaleTitle">
+    <div>
+    <h2 id="scaleTitle">5 to 30 times lighter than other robots that fly and drive</h2>
+    <p>Compared with HyTAQ and M4, two other robots that do both. Seen from above, drawn to the same scale.</p>
+    </div>
+    <div>
+    <svg class="scale-fig" viewBox="0 0 1514 502" role="img" aria-label="This robot is 194 by 85.8 millimetres, HyTAQ is 500 by 500, and M4 is 700 by 350">
+      <g id="scaleRobot" transform="translate(97 457) rotate(90)"></g>
+      <rect x="254" y="1" width="500" height="500" />
+      <rect x="814" y="151" width="700" height="350" />
+    </svg>
+    <dl class="scale-names">
+      <div><dt>This robot</dt><dd>200 g, <br />194 &times; 85.8 mm</dd></div>
+      <div><dt>HyTAQ</dt><dd>1,010 g, <br />500 &times; 500 mm</dd></div>
+      <div><dt>M4</dt><dd>6,000 g, <br />700 &times; 350 mm</dd></div>
+    </dl>
+    </div>
+  </section>
+
+  <div class="photos">
+    <img src="carousel-angle.jpg" alt="The assembled robot with its arms open, three-quarter view" loading="lazy" decoding="async" />
+    <img src="carousel-front.jpg" alt="Front view of the robot with its arms folded" loading="lazy" decoding="async" />
+    <img src="carousel-top.jpg" alt="Top view of the robot with its arms folded" loading="lazy" decoding="async" />
+  </div>
 
   <section class="wrap pubs">
     <h2 class="pubs-title">Related Publications</h2>
@@ -711,68 +700,86 @@
       });
     })();
 
-    // Photo/clip carousel.
+    // Video clips: play while on screen, with a pause button on each.
     (function () {
-      var car = document.getElementById("solCarousel");
-      if (!car) return;
-      var frame = document.getElementById("carFrame");
-      var slides = Array.prototype.slice.call(frame.children);
-      var dotsWrap = document.getElementById("carDots");
-      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var index = 0, timer = null, paused = false;
-      var IMG_MS = 4500, VIDEO_MS = 11000;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      var dots = slides.map(function (s, i) {
-        var b = document.createElement("button");
-        b.type = "button"; b.setAttribute("role", "tab");
-        b.setAttribute("aria-label", "Slide " + (i + 1));
-        b.addEventListener("click", function () { activate(i); });
-        dotsWrap.appendChild(b);
+      function setup(clip, current) {
+        var btn = clip.querySelector(".clip-toggle"), c = { paused: reduce, seen: false };
+        c.sync = function () {
+          var v = current();
+          if (c.seen && !c.paused) { v.play().catch(function () {}); } else { v.pause(); }
+          btn.classList.toggle("paused", c.paused);
+          btn.setAttribute("aria-label", c.paused ? "Play video" : "Pause video");
+        };
+        btn.addEventListener("click", function () { c.paused = !c.paused; c.sync(); });
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (e) { c.seen = e[0].isIntersecting; c.sync(); }, { threshold: 0.35 }).observe(clip);
+        } else { c.seen = true; }
+        c.sync();
+        return c;
+      }
+      Array.prototype.forEach.call(document.querySelectorAll("video.loop"), function (v) {
+        setup(v.parentNode, function () { return v; });
+      });
+
+      // Steps under the ledge video follow its playback.
+      var ledge = document.getElementById("ledgeVideo"), steps = Array.prototype.slice.call(document.getElementById("steps").children);
+      function mark() {
+        var t = ledge.currentTime;
+        steps.forEach(function (s) {
+          var a = +s.dataset.from, b = +s.dataset.to;
+          s.classList.toggle("on", t >= a && t < b);
+          s.style.setProperty("--p", Math.max(0, Math.min(1, (t - a) / (b - a))) * 100 + "%");
+        });
+        if (!ledge.paused) requestAnimationFrame(mark);
+      }
+      ledge.addEventListener("play", mark); ledge.addEventListener("seeked", mark); mark();
+
+      // Slopes: runs from 15 to 35 degrees in turn until someone picks an angle, then repeats that one.
+      var clip = document.getElementById("slopeClip"), videos = Array.prototype.slice.call(clip.querySelectorAll("video"));
+      var row = document.getElementById("angles"), at = 0, picked = false, wait = 0, shown = 0, raf = 0;
+      var ray = document.getElementById("gaugeRay"), fill = document.getElementById("gaugeFill"), text = document.getElementById("gaugeText");
+      function end(deg, r) { var a = deg * Math.PI / 180; return [2 + r * Math.cos(a), 124 - r * Math.sin(a)]; }
+      function gauge(deg) {
+        var p = end(deg, 200), q = end(deg, 60), l = end(deg / 2, 72);
+        shown = deg;
+        ray.setAttribute("x2", p[0]); ray.setAttribute("y2", p[1]);
+        fill.setAttribute("d", "M2 124H62A60 60 0 0 0 " + q[0] + " " + q[1] + "Z");
+        text.setAttribute("x", l[0]); text.setAttribute("y", l[1] + 6); text.textContent = Math.round(deg) + "\u00b0";
+      }
+      function sweep(to) {
+        cancelAnimationFrame(raf);
+        if (reduce) { gauge(to); return; }
+        var from = shown, t0 = performance.now();
+        (function step(now) {
+          var k = Math.max(0, Math.min(1, (now - t0) / 350));
+          gauge(from + (to - from) * k * (2 - k));
+          if (k < 1) raf = requestAnimationFrame(step);
+        })(t0);
+      }
+      var player = setup(clip, function () { return videos[at]; });
+      var buttons = videos.map(function (v, i) {
+        var d = end(+v.dataset.deg, 200), line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", 2); line.setAttribute("y1", 124); line.setAttribute("x2", d[0]); line.setAttribute("y2", d[1]);
+        document.getElementById("gaugeTicks").appendChild(line);
+        var b = document.createElement("button"); b.type = "button"; b.textContent = v.dataset.deg + "\u00b0";
+        b.addEventListener("click", function () { picked = true; player.paused = false; show(i); });
+        row.appendChild(b);
+        v.addEventListener("ended", function () {
+          wait = setTimeout(function () { if (i === at) show(picked ? i : (i + 1) % videos.length); }, 900);
+        });
         return b;
       });
-
-      function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
-      function schedule(ms) { if (reduce || paused) return; clearTimer(); timer = setTimeout(next, ms); }
-
-      function activate(i) {
-        index = (i + slides.length) % slides.length;
-        slides.forEach(function (s, k) {
-          s.classList.toggle("active", k === index);
-          var vv = s.querySelector("video");
-          if (vv && k !== index) { try { vv.pause(); vv.currentTime = 0; } catch (e) {} }
-        });
-        dots.forEach(function (d, k) {
-          d.classList.toggle("active", k === index);
-          d.setAttribute("aria-selected", k === index ? "true" : "false");
-        });
-        clearTimer();
-        var v = slides[index].querySelector("video");
-        if (v) {
-          v.play().catch(function () {});   // video has loop, so it keeps playing
-          schedule(VIDEO_MS);
-        } else {
-          schedule(IMG_MS);
-        }
+      function show(i) {
+        clearTimeout(wait); videos[at].pause(); at = i;
+        videos.forEach(function (v, k) { v.classList.toggle("on", k === i); });
+        buttons.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
+        try { videos[i].currentTime = 0; } catch (e) {}
+        videos[(i + 1) % videos.length].preload = "auto";
+        sweep(+videos[i].dataset.deg); player.sync();
       }
-      function next() { activate(index + 1); }
-      function prev() { activate(index - 1); }
-
-      car.querySelector(".car-next").addEventListener("click", next);
-      car.querySelector(".car-prev").addEventListener("click", prev);
-
-      // Pause only the auto-advance on hover; the clip keeps looping.
-      car.addEventListener("mouseenter", function () { paused = true; clearTimer(); });
-      car.addEventListener("mouseleave", function () {
-        paused = false;
-        var v = slides[index].querySelector("video");
-        if (v) { v.play().catch(function () {}); schedule(VIDEO_MS); }
-        else { schedule(IMG_MS); }
-      });
-      car.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowLeft") { prev(); } else if (e.key === "ArrowRight") { next(); }
-      });
-
-      activate(0);
+      show(0);
     })();
   </script>
   <script type="importmap">
@@ -1118,6 +1125,9 @@
       /* Open the arms once when the drawing first scrolls into view. */
       var touched = false;
       render();
+      var small = document.getElementById("scaleRobot");   // same drawing, folded, for the size comparison
+      small.innerHTML = views.top.el.innerHTML;
+      Array.prototype.forEach.call(small.querySelectorAll(".dim, .dim-t"), function (n) { n.remove(); });
       if (!reduce && "IntersectionObserver" in window) {
         var io = new IntersectionObserver(function (en) {
           if (!en[0].isIntersecting) return;
