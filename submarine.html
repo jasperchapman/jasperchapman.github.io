@@ -147,8 +147,9 @@
       .ver-show { order: 1; position: sticky; top: 0; z-index: 1; background: #fff; padding-bottom: 8px; } .ver-why { margin-top: 8px; min-height: 6.2em; font-size: 1.05rem; } .plate { margin-top: 64px; }
       .seg button { padding: 0 13px; } .move { max-width: 92%; } .move button { flex: 1 0 30%; }
       .team { padding-top: 64px; }
-      .pool { height: 74vw; } .pool figure { width: 32vw; } #big { left: 19%; } #small { left: 80%; }
+      .pool { height: 74vw; } .pool figure { width: 29vw; } #big { left: 19%; } #small { left: 80%; }
     }
+    @media (max-width: 370px) { .seg button { padding: 0 7px; font-size: 0.92rem; } }
   </style>
 </head>
 <body>
@@ -306,6 +307,7 @@
     (function () {
       var pool = document.getElementById("pool"), svg = pool.querySelector("svg"), big = document.getElementById("big"), small = document.getElementById("small"), body = small.firstElementChild, cap = small.querySelector("figcaption"), said = document.getElementById("said"), busy = false, x = 0, turn = 0;
       function at(el) { var p = pool.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - p.left + r.width / 2, r.top - p.top + r.height / 2]; }
+      function near() { return -(small.offsetLeft - big.offsetLeft - big.offsetWidth * 1.32); }     // stops beside Osprey, with room to turn around
       function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
       function ping(from, to, color) {     // rings spread out from one sub until they reach the other
         var a = at(from), b = at(to), far = Math.hypot(a[0] - b[0], a[1] - b[1]) + 40, T = calm ? 1 : 1100;
@@ -324,12 +326,12 @@
           said.textContent = "Osprey: " + orders[o][0];
           ping(big, body, "#fff").then(function () {
             said.textContent = "Osprey 2.0: " + orders[o][1]; ping(body, big, "#ff8a47");
-            if (o === "near") x = -pool.clientWidth * 0.33; if (o === "home") { x = 0; turn = 0; } if (o === "spin") turn += 180;
+            if (o === "near") x = near(); if (o === "home") { x = 0; turn = 0; } if (o === "spin") turn += 180;
             return move();
           }).then(function () { busy = false; });
         });
       });
-      window.addEventListener("resize", function () { if (x) { x = -pool.clientWidth * 0.33; body.style.transform = "translateX(" + x + "px) rotate(" + turn + "deg)"; cap.style.transform = "translateX(" + x + "px)"; } });
+      window.addEventListener("resize", function () { if (x) { x = near(); body.style.transform = "translateX(" + x + "px) rotate(" + turn + "deg)"; cap.style.transform = "translateX(" + x + "px)"; } });
     })();
 
     /* ---------- Tank clip ---------- */
