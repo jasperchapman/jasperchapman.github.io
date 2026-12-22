@@ -482,7 +482,93 @@
           if (!i) springBox.scale.x = Math.min(1, (0.84 - bx) / 16.5);
         }
         setArm(1, FOLD);
-        robot.traverse(function (o) { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+
+        /* Tracks: each belt runs round three pulleys. Its lettering and teeth are laid along that loop, so they can travel with it. */
+        robot.updateMatrixWorld(true);
+        function makeTrack(side, topZ) {
+          var R = 10.5, P = [[-45.75, 10.5], [topZ, 26.11], [45.75, 10.5]], legs = [], total = 0;    // pulley centers as (z, y), in the direction the belt runs
+          P.forEach(function (a, i) {                                               // a straight run, then the arc over the next pulley
+            var b = P[(i + 1) % 3], c = P[(i + 2) % 3], L = Math.hypot(b[0] - a[0], b[1] - a[1]), h = Math.atan2(b[1] - a[1], b[0] - a[0]), h2 = Math.atan2(c[1] - b[1], c[0] - b[0]), turn = h - h2;
+            while (turn < 0) turn += 2 * Math.PI;
+            legs.push({ at: total, L: L, a: a, h: h }); total += L;
+            legs.push({ at: total, L: R * turn, c: b, h: h }); total += R * turn;
+          });
+          var o = { z: 0, y: 0, h: 0 };
+          function on(s, lift) {                                                    // point at distance s round the loop, lifted off its surface
+            s = ((s % total) + total) % total; var g = legs[0]; for (var i = 1; i < legs.length && legs[i].at <= s; i++) g = legs[i];
+            var k = s - g.at, h = g.c ? g.h - k / R : g.h, r = R + lift, z = g.c ? g.c[0] : g.a[0] + Math.cos(h) * k, y = g.c ? g.c[1] : g.a[1] + Math.sin(h) * k;
+            o.h = h; o.z = z - Math.sin(h) * r; o.y = y + Math.cos(h) * r; return o;
+          }
+          function locate(z, y) {                                                   // the reverse, for lettering that starts on a straight run
+            for (var i = 0; i < legs.length; i += 2) {
+              var g = legs[i], dz = z - g.a[0], dy = y - g.a[1], k = dz * Math.cos(g.h) + dy * Math.sin(g.h), n = -dz * Math.sin(g.h) + dy * Math.cos(g.h) - R;
+              if (Math.abs(n) < 0.8 && k > -1 && k < g.L + 1) return [g.at + k, n];
+            }
+            return [0, 0];
+          }
+
+          /* belt body */
+          var meshes = [], old = part("belt_" + side); old.traverse(function (m) { if (m.isMesh) meshes.push(m); });
+          var ink = meshes.filter(function (m) { return m.material.name === "paint"; })[0], rubber = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.011, 0.011, 0.012), roughness: 0.85 });
+          var mid = side === "L" ? -26.114 : 26.114, x0 = mid - 3, x1 = mid + 3, N = 260, pos = [], nor = [], idx = [];
+          [[0, x0, x1, 1], [-1, x1, x0, -1]].forEach(function (f) {                  // outer and inner faces
+            for (var i = 0; i <= N; i++) { var q = on(i / N * total, f[0]), nz = -Math.sin(q.h) * f[3], ny = Math.cos(q.h) * f[3]; pos.push(f[1], q.y, q.z, f[2], q.y, q.z); nor.push(0, ny, nz, 0, ny, nz); }
+          });
+          [[x0, -1], [x1, 1]].forEach(function (f) {                                 // edges
+            for (var i = 0; i <= N; i++) { var q = on(i / N * total, 0); pos.push(f[0], q.y, q.z); q = on(i / N * total, -1); pos.push(f[0], q.y, q.z); nor.push(f[1], 0, 0, f[1], 0, 0); }
+          });
+          for (var s = 0; s < 4; s++) for (var i = 0; i < N; i++) { var b = (s * (N + 1) + i) * 2; idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); }
+          var geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); geo.setIndex(idx);
+          rubber.side = THREE.DoubleSide; robot.add(new THREE.Mesh(geo, rubber));
+
+          /* teeth, 3 mm apart */
+          var TEETH = Math.round(total / 3), teeth = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.95, 5.9, 4, 1).rotateY(Math.PI / 4).rotateZ(Math.PI / 2), rubber, TEETH), dummy = new THREE.Object3D();
+          teeth.frustumCulled = false; robot.add(teeth);
+
+          /* lettering, three times round the loop */
+          var src = ink.geometry, count = src.attributes.position.count, base = [], v = new THREE.Vector3(), COPIES = 3;
+          for (i = 0; i < count; i++) { v.fromBufferAttribute(src.attributes.position, i).applyMatrix4(ink.matrixWorld); var w = locate(v.z, v.y); base.push([v.x, w[0], Math.max(0.3, w[1])]); }
+          var tp = new Float32Array(count * COPIES * 3), tn = new Float32Array(count * COPIES * 3), ti = [], si = src.index.array;
+          for (var c = 0; c < COPIES; c++) for (i = 0; i < si.length; i += 3) {
+            var a = base[si[i]], b1 = base[si[i + 1]], c1 = base[si[i + 2]], cw = (b1[0] - a[0]) * (c1[1] - a[1]) - (b1[1] - a[1]) * (c1[0] - a[0]) > 0, o3 = c * count;   // keep every letter facing outward
+            ti.push(si[i] + o3, (cw ? si[i + 2] : si[i + 1]) + o3, (cw ? si[i + 1] : si[i + 2]) + o3);
+          }
+          var tg = new THREE.BufferGeometry(); tg.setAttribute("position", new THREE.BufferAttribute(tp, 3)); tg.setAttribute("normal", new THREE.BufferAttribute(tn, 3)); tg.setIndex(ti);
+          var paint = new THREE.MeshStandardMaterial({ color: 0xdedede, roughness: 0.6 }), text = new THREE.Mesh(tg, paint); text.frustumCulled = false; text.userData.ink = true; robot.add(text);
+          old.visible = false;
+
+          /* pulleys: one mesh in the model, split into three so each can turn */
+          var wheels = [], pm = part("pulley_" + side), pmesh = []; pm.traverse(function (m) { if (m.isMesh) pmesh.push(m); });
+          P.forEach(function (q) { var g = new THREE.Group(); g.position.set(0, q[1], q[0]); robot.add(g); wheels.push(g); });
+          pmesh.forEach(function (m) {
+            var flat = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry, names = Object.keys(flat.attributes), p = flat.attributes.position, sc = m.matrixWorld.elements[0], ox = m.matrixWorld.elements[12], oy = m.matrixWorld.elements[13], oz = m.matrixWorld.elements[14], out = P.map(function () { var o = {}; names.forEach(function (n) { o[n] = []; }); return o; });
+            for (var i = 0; i < p.count; i += 3) {
+              var z = (p.getZ(i) + p.getZ(i + 1) + p.getZ(i + 2)) / 3 * sc + oz, y = (p.getY(i) + p.getY(i + 1) + p.getY(i + 2)) / 3 * sc + oy, best = 0, d = 1e9;
+              P.forEach(function (q, k) { var e = Math.hypot(z - q[0], y - q[1]); if (e < d) { d = e; best = k; } });
+              for (var j = i; j < i + 3; j++) names.forEach(function (n) { var a = flat.attributes[n]; out[best][n].push(a.getX(j), a.getY(j), a.getZ(j)); });
+            }
+            P.forEach(function (q, k) {
+              var g = new THREE.BufferGeometry(); names.forEach(function (n) { g.setAttribute(n, new THREE.Float32BufferAttribute(out[k][n], 3)); });
+              g.scale(sc, sc, sc); g.translate(ox, oy - q[1], oz - q[0]); wheels[k].add(new THREE.Mesh(g, m.material));
+            });
+          });
+          pm.visible = false;
+
+          var last = null;
+          return function (dist) {                                                  // how far this track has rolled forward, in mm
+            if (dist === last) return; last = dist;
+            wheels.forEach(function (g) { g.rotation.x = dist / (R - 0.7); });
+            for (var i = 0; i < TEETH; i++) { var q = on(i / TEETH * total + dist, -1.25); dummy.position.set(mid, q.y, q.z); dummy.rotation.x = -q.h; dummy.updateMatrix(); teeth.setMatrixAt(i, dummy.matrix); }
+            teeth.instanceMatrix.needsUpdate = true;
+            for (var c = 0, k = 0; c < COPIES; c++) for (i = 0; i < count; i++, k += 3) {
+              var b = base[i], e = on(b[1] + c / COPIES * total + dist, b[2]);
+              tp[k] = b[0]; tp[k + 1] = e.y; tp[k + 2] = e.z; tn[k] = 0; tn[k + 1] = Math.cos(e.h); tn[k + 2] = -Math.sin(e.h);
+            }
+            tg.attributes.position.needsUpdate = tg.attributes.normal.needsUpdate = true;
+          };
+        }
+        var trackL = makeTrack("L", -6), trackR = makeTrack("R", 6);
+        robot.traverse(function (o) { if (o.isMesh) o.castShadow = o.receiveShadow = !o.userData.ink; });
 
         var HEADING = 1.02, FACING = 0.42, END = 7.4, narrow = false, reach = 700;
         function ramp(t, a, b) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
@@ -501,6 +587,9 @@
           var along = -reach * Math.pow(1 - Math.min(1, t / 1.7), 2.4);
           body.rotation.y = HEADING + (FACING - HEADING) * ramp(t, 2.0, 2.8);       // stops, then turns on the spot like any tracked robot
           body.position.set(along * Math.sin(HEADING), 0, along * Math.cos(HEADING));
+
+          var spin = 26.1 * (body.rotation.y - FACING);                             // turning on the spot runs the two tracks opposite ways
+          trackL(along + spin); trackR(along - spin);
 
           var up = ramp(t, 2.95, 3.4) - Math.pow(ramp(t, 6.05, 6.4), 1.5), go = ramp(t, 3.35, 3.65) - ramp(t, 5.75, 6.1), swing = Math.sin((t - 3.4) * 8.6) * go;
           setArm(0, Math.max(0, Math.min(FOLD, FOLD - 1.17 * up + 0.38 * swing - 0.1 * Math.abs(ring(t, 6.4, 14, 7)))));   // drops shut with a small bounce
