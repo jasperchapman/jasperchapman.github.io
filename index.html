@@ -31,7 +31,7 @@
     :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
     /* ---------- Hero: the name changes width with the robot ---------- */
-    .hero { height: 210vh; background: #f1f1ef; color: var(--ink); position: relative; }
+    .hero { height: 170vh; background: #f1f1ef; color: var(--ink); position: relative; }
     .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
     .stage nav {
       position: absolute; z-index: 3; top: 0; left: 0; right: 0; padding: 26px var(--pad);
@@ -40,10 +40,10 @@
     .stage nav a, .links a { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .15s ease; }
     .stage nav a:hover, .links a:hover { text-decoration-color: currentColor; }
     .name {
-      position: absolute; left: 0; right: 0; top: calc(50% - 12vh); transform: translateY(-50%); margin: 0; text-align: center;
-      font-weight: 900; text-transform: uppercase; color: var(--orange);
-      font-size: min(13.9vw, 34vh); line-height: 0.8; letter-spacing: -0.015em; white-space: nowrap;
-      font-stretch: 62%; font-variation-settings: "wdth" var(--w, 62);
+      position: absolute; left: 0; right: 0; top: calc(50% - 14vh); transform: translateY(-50%); margin: 0; text-align: center;
+      font-weight: 900; text-transform: uppercase; color: var(--ink);
+      font-size: min(10.4vw, 26vh); line-height: 0.84; letter-spacing: -0.01em; white-space: nowrap;
+      font-stretch: 75%; font-variation-settings: "wdth" var(--w, 75);
     }
     .name span { display: block; }
     #robot { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
@@ -62,11 +62,11 @@
     .project .go { display: inline-block; margin-top: 24px; font-weight: 600; font-size: 1.1rem; border-bottom: 2px solid var(--orange); padding-bottom: 4px; }
     .project:focus-visible { outline-offset: -6px; }
 
-    .p-drone { height: min(94vh, 62vw); min-height: 560px; background: #1b1f22; }
-    .p-drone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
-    .p-drone::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 105% at 100% 100%, rgba(13,17,22,0.95) 0%, rgba(13,17,22,0.86) 52%, rgba(13,17,22,0) 100%); }
-    .p-drone .copy { position: absolute; z-index: 1; right: var(--pad); bottom: 44px; width: 36%; }
-    .p-drone h2 { font-size: clamp(1.9rem, 3.1vw, 3.2rem); }
+    .p-drone { height: min(86vh, 54vw); min-height: 520px; background: #020305; }
+    .p-drone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+    .p-drone::after { content: ""; position: absolute; inset: 0; background: none; }
+    .p-drone .copy { position: absolute; z-index: 1; right: var(--pad); top: 50%; transform: translateY(-50%); width: 28.5%; }
+    .p-drone h2 { font-size: clamp(1.7rem, 2.6vw, 2.9rem); }
     .awards { list-style: none; margin: 16px 0 0; padding: 0; font-size: 1.02rem; line-height: 1.6; color: var(--muted); }
     .pause {
       position: absolute; z-index: 2; right: var(--pad); top: 24px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px;
@@ -101,13 +101,13 @@
 
     @media (max-width: 800px) {
       .stage nav { gap: 24px; padding-top: 20px; font-size: 1.05rem; }
-      .name { font-size: 13.7vw; top: 30%; line-height: 0.84; }
+      .name { font-size: 12.4vw; top: 30%; line-height: 0.84; }
       .intro { bottom: 64px; font-size: 1.12rem; max-width: 30ch; }
       .cue { right: auto; left: var(--pad); bottom: 26px; }
       .p-drone { height: auto; min-height: 0; }
       .p-drone video { position: relative; inset: auto; height: auto; aspect-ratio: 16 / 9; display: block; }
       .p-drone::after { display: none; }
-      .p-drone .copy { position: static; width: auto; padding: 28px var(--pad) 44px; }
+      .p-drone .copy { position: static; transform: none; width: auto; padding: 28px var(--pad) 44px; }
       .p-trust { grid-template-columns: minmax(0, 1fr); padding: 44px var(--pad) 24px; }
       .p-trust svg { height: 400px; }
       .more { padding-top: 64px; }
@@ -137,7 +137,7 @@
     <section id="projects" aria-label="Projects">
       <div class="drone-wrap">
         <a class="project p-drone" href="morphing-drone.html">
-          <video id="reel" src="ledge-flight.mp4" poster="ledge-flight.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <video id="reel" src="drone-preview.mp4" poster="drone-preview.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
           <div class="copy">
             <h2>Passively Morphing Aerial-Ground Robot</h2>
             <p>Palm-sized. Drives on tracks, then opens its own arms with thrust and flies. No motor does the folding.</p>
@@ -226,7 +226,7 @@
       window.addEventListener("pointermove", function (e) {
         var r = svg.getBoundingClientRect();
         if (r.bottom < 0 || r.top > window.innerHeight) return;
-        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.25), d = Math.hypot(dx, dy) || 1, k = 6 * Math.min(1, d / 220);
+        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.25), d = Math.hypot(dx, dy) || 1, k = 4 * Math.min(1, d / 220);
         Array.prototype.forEach.call(iris, function (g) { g.setAttribute("transform", "translate(" + (dx / d * k).toFixed(2) + " " + (dy / d * k).toFixed(2) + ")"); });
       }, { passive: true });
     })();
@@ -274,14 +274,14 @@
         robot.traverse(function (o) { if (o.isMesh && o.material !== disc) o.castShadow = o.receiveShadow = true; });
 
         var HEADING = 1.02;   // which way it drives, seen from the camera
-        var v = { drive: -1, theta: Math.PI / 2, spin: 0, turn: 0, up: 0, look: 0, tip: 0 }, want = { look: 0, tip: 0 }, narrow = false;
+        var v = { drive: -1, theta: Math.PI / 2, spin: 0, turn: 0, up: 0 }, narrow = false;
         function damp(a, b, rate, dt) { return Math.abs(b - a) < 1e-4 ? b : a + (b - a) * (1 - Math.exp(-rate * dt)); }
         function progress() { return Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - stage.offsetHeight))); }
 
         function size() {
           var w = stage.clientWidth, h = stage.clientHeight; narrow = w / h < 0.9;
           renderer.setSize(w, h, false); camera.aspect = w / h;
-          var d = narrow ? 480 / Math.max(w / h, 0.42) * 0.93 : 610;
+          var d = narrow ? 480 / Math.max(w / h, 0.42) * 0.93 : 690;
           camera.position.set(0, d * 0.25, d); camera.lookAt(0, narrow ? 92 : 96, 0); camera.updateProjectionMatrix(); wake();
         }
 
@@ -293,15 +293,14 @@
           v.spin = damp(v.spin, p > 0.08 ? 1 : 0, 4, dt);
           v.theta = damp(v.theta, open ? 0 : Math.PI / 2, 9, dt);
           v.up = damp(v.up, open ? Math.pow(Math.max(0, (p - 0.34) / 0.66), 1.7) : 0, 9, dt);
-          v.look = damp(v.look, want.look, 5, dt); v.tip = damp(v.tip, want.tip, 5, dt);
           v.turn += v.spin * 34 * dt;
           if (v.spin < 0.12) v.turn = damp(v.turn, Math.round(v.turn / Math.PI) * Math.PI, 7, dt);
 
           var f = 1 - v.theta / (Math.PI / 2);                                   // 0 folded, 1 open
-          name.style.setProperty("--w", (62 + 63 * f).toFixed(1));               // the letters open with the arms
+          name.style.setProperty("--w", (75 + 37 * f).toFixed(1));               // the letters open with the arms
 
-          var yaw = HEADING * (1 - 0.55 * f) + v.look * 0.35, far = (narrow ? 330 : 640) * (1 - roll);
-          body.rotation.set(0.32 * v.up + v.tip * 0.05, yaw, -0.1 * v.up);
+          var yaw = HEADING * (1 - 0.55 * f), far = (narrow ? 330 : 640) * (1 - roll);
+          body.rotation.set(0.32 * v.up, yaw, -0.1 * v.up);
           body.position.set(-far * Math.sin(HEADING), v.up * (narrow ? 520 : 310) + (v.theta < 0.3 ? 7 * Math.min(1, v.spin) : 0), -far * Math.cos(HEADING) + v.up * 130);
           pivots[0].rotation.z = v.theta; pivots[1].rotation.z = -v.theta;
           props.forEach(function (q, i) { q.rotation.y = (i % 2 ? -1 : 1) * v.turn; });
@@ -317,17 +316,13 @@
         var clock = new THREE.Clock(), running = false, visible = true, idle = 0, last = "";
         function frame() {
           update(Math.min(clock.getDelta(), 0.05)); renderer.render(scene, camera);
-          var now = [v.drive, v.theta, v.spin, v.turn, v.up, v.look, v.tip].map(function (x) { return x.toFixed(4); }).join();
+          var now = [v.drive, v.theta, v.spin, v.turn, v.up].map(function (x) { return x.toFixed(4); }).join();
           idle = now === last ? idle + 1 : 0; last = now;
           if (idle > 10 || !visible) { running = false; renderer.setAnimationLoop(null); }
         }
         function wake() { idle = 0; if (!running && visible) { running = true; clock.getDelta(); renderer.setAnimationLoop(frame); } }
         window.addEventListener("scroll", wake, { passive: true });
         window.addEventListener("resize", size);
-        window.addEventListener("pointermove", function (e) {
-          if (e.pointerType !== "mouse") return;
-          want.look = e.clientX / window.innerWidth * 2 - 1; want.tip = e.clientY / window.innerHeight * 2 - 1; wake();
-        }, { passive: true });
         new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(stage);
         size();
       }
