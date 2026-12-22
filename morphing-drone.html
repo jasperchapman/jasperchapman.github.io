@@ -333,6 +333,128 @@
     .footer-brand { font-weight: 600; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; transition: opacity .16s ease; }
     a.footer-brand:hover, a.footer-brand:focus-visible { opacity: 0.7; }
     .footer-copy { font-size: 0.85rem; color: var(--muted); }
+
+    /* ---------- Full-bleed hero ---------- */
+    .hero-full { position: relative; overflow: hidden; }
+    .hero-full .hero-image {
+      border-radius: 0; aspect-ratio: auto;
+      height: min(82vh, 56vw); min-height: 460px;
+      object-position: 50% 45%;
+    }
+    .hero-full::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to top, var(--navy) 0%, rgba(13,17,22,0.82) 22%, rgba(13,17,22,0) 58%);
+    }
+    .hero-full .hero {
+      position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
+      padding: 0 3.8% 40px; align-items: end;
+    }
+    .hero-full .hero h1 { font-size: clamp(2rem, 4vw, 4.2rem); line-height: 0.98; }
+    .hero-full .hero .lede { margin: 0; color: var(--cream); }
+
+    .hero-full .hero h1 span { white-space: nowrap; }
+
+    /* ---------- 3D viewer ---------- */
+    .viewer {
+      position: relative; margin-top: 70px; color: #141a21;
+      background: radial-gradient(ellipse 60% 70% at 50% 42%, #dfe5e8 0%, #b9c4ca 55%, #98a6ae 100%);
+    }
+    .viewer-stage { position: relative; height: min(86vh, 820px); min-height: 560px; }
+    .viewer-stage canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: block; cursor: grab; outline-offset: -4px;
+    }
+    .viewer-stage canvas:active { cursor: grabbing; }
+    .viewer-stage canvas:focus-visible { outline: 3px solid #17233f; }
+    .viewer-poster { position: absolute; inset: 0; margin: auto; max-width: min(720px, 90%); max-height: 70%; border-radius: 12px; }
+    .viewer.ready .viewer-poster { display: none; }
+    .viewer-head { position: absolute; z-index: 2; left: 3.8%; top: 44px; max-width: 300px; pointer-events: none; }
+    .viewer-head h2 { margin: 0 0 12px; font-weight: 600; font-size: clamp(1.7rem, 2.9vw, 2.7rem); line-height: 1.05; }
+    .viewer-head p { margin: 0; line-height: 1.5; font-size: 1.05rem; }
+    .viewer-specs { position: absolute; z-index: 2; right: 3.8%; top: 44px; width: 230px; margin: 0; pointer-events: none; }
+    .viewer-specs div { padding: 11px 0; border-top: 1px solid rgba(20,26,33,0.32); }
+    .viewer-specs dt { font-size: 0.92rem; color: #33404b; }
+    .viewer-specs dd { margin: 2px 0 0; font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .viewer-bar {
+      position: absolute; z-index: 2; left: 0; right: 0; bottom: 30px;
+      display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none;
+    }
+    .viewer-hint { margin: 0; font-size: 0.95rem; color: #26323c; }
+    .viewer-btns { display: flex; gap: 10px; pointer-events: auto; }
+    .seg { display: flex; border: 1.5px solid #141a21; border-radius: 6px; overflow: hidden; }
+    .seg button, .viewer-explode {
+      font: inherit; font-size: 1rem; font-weight: 600; min-height: 46px; padding: 0 24px;
+      border: 0; background: transparent; color: #141a21; cursor: pointer;
+    }
+    .viewer-explode { border: 1.5px solid #141a21; border-radius: 6px; }
+    .seg button[aria-pressed="true"], .viewer-explode[aria-pressed="true"] { background: #141a21; color: var(--cream); }
+    .viewer button:focus-visible { outline: 3px solid #17233f; outline-offset: 2px; }
+    .seg button:focus-visible { outline-offset: -5px; outline-color: #e2560f; }
+
+    /* ---------- Line drawing (top, front and side view, same scale) ---------- */
+    .drawing { background: #fff; color: #17233f; padding: 90px 3.8% 50px; }
+    .drawing-grid {
+      display: grid; grid-template-columns: 196fr 212fr; gap: 20px 3%;
+      max-width: 1320px; margin: 0 auto; align-items: center;
+    }
+    .view { margin: 0; min-width: 0; }
+    .view-front, .view-side { align-self: end; }
+    .view svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .view figcaption { text-align: center; font-size: 0.95rem; color: #55607a; margin-top: 8px; }
+    .drawing-copy h2 { margin: 0 0 14px; font-weight: 600; font-size: clamp(1.7rem, 2.9vw, 2.7rem); line-height: 1.05; }
+    .drawing-copy p { margin: 0; font-size: 1.1rem; line-height: 1.5; max-width: 50ch; }
+    .fold { display: flex; align-items: center; gap: 16px; margin: 28px 0 8px; max-width: 440px; }
+    .fold button {
+      font: inherit; font-weight: 600; font-size: 1.05rem; color: inherit; min-height: 44px;
+      background: none; border: 0; padding: 0 2px; cursor: pointer;
+    }
+    .fold input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: #e2560f; cursor: ew-resize; }
+    .drawing-copy .fold-note { font-size: 0.95rem; color: #55607a; }
+    .parts { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+    .parts button {
+      width: 100%; min-height: 44px; text-align: left; font: inherit; font-size: 1.05rem; font-weight: 500; color: inherit;
+      background: none; border: 0; border-top: 1px solid #d5d9e3; padding: 8px 0; cursor: pointer;
+    }
+    .parts button.on { color: #c2440a; border-top-color: #c2440a; }
+    .drawing button:focus-visible, .drawing input:focus-visible { outline: 3px solid #17233f; outline-offset: 2px; }
+    .drawing-copy .part-note { min-height: 3.2em; margin-top: 14px; padding-top: 12px; border-top: 1px solid #d5d9e3; font-size: 1rem; }
+
+    .ln-heavy { stroke-width: 4.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .ln-fill { fill: #fff; stroke: none; }
+    .ln-thin { fill: none; stroke-width: 1px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .c-body { stroke: #17233f; }
+    .c-prop { stroke: #e2560f; }
+    .has-active .c-body, .has-active .c-prop { stroke: #b4bccd; }
+    .has-active .hot .ln-thin { stroke: #c2440a; stroke-width: 1.5px; }
+    .has-active .hot .ln-fill { fill: #ffe6d8; }
+    .dim { fill: none; stroke: #17233f; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+    .dim-t { fill: #17233f; font-size: 6.4px; font-weight: 600; text-anchor: middle; font-variant-numeric: tabular-nums; }
+    .drawing + .solution { margin-top: 0; }
+
+    @media (max-width: 1000px) {
+      .viewer-stage { height: auto; min-height: 0; display: flex; flex-direction: column; }
+      .viewer-stage canvas, .viewer-poster { position: relative; inset: auto; order: 1; height: 400px; }
+      .viewer-poster { height: auto; margin: 0 auto; }
+      .viewer-head, .viewer-specs, .viewer-bar { position: static; }
+      .viewer-head { max-width: none; padding: 40px 3.8% 0; }
+      .viewer-bar { order: 2; }
+      .viewer-specs { order: 3; width: auto; padding: 26px 3.8% 34px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+    }
+    @media (max-width: 800px) {
+      .hero-full .hero { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 24px; }
+      .hero-full .hero h1 { font-size: 7vw; }
+      .drawing { padding-top: 56px; }
+      .drawing-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+      .drawing-copy { display: contents; }
+      .view-top { order: 1; margin: 28px 0 0; }
+      .parts { order: 2; }
+      .drawing-copy .part-note { order: 3; max-width: none; }
+      .view-front, .view-side { order: 4; align-self: stretch; margin-top: 32px; }
+    }
+    @media (max-width: 420px) {
+      .seg button, .viewer-explode { padding: 0 18px; }
+      .parts { column-gap: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -347,16 +469,18 @@
       </nav>
     </div>
   </header>
-  <div class="wrap">
-    <section class="hero">
-      <h1>Passively Morphing Aerial-Ground Robot</h1>
+  <section class="hero-full">
+    <img class="hero-image" src="morphable-drone.jpg"
+         alt="Morphable aerial-ground robot on pavement" />
+    <div class="hero">
+      <h1><span>Passively Morphing</span> <span>Aerial-Ground Robot</span></h1>
       <p class="lede">
         A palm-sized robot that flies over obstacles and rolls through tight
         spaces, switching between flight and driving using only its own thrust.
       </p>
-    </section>
-    <img class="hero-image" src="morphable-drone.jpg"
-         alt="Morphable aerial-ground robot on pavement" />
+    </div>
+  </section>
+  <div class="wrap">
     <section class="block">
       <h2 class="block-title">Problem</h2>
       <p class="block-body">
@@ -368,6 +492,65 @@
       </p>
     </section>
   </div>
+
+  <!-- 3D viewer -->
+  <section class="viewer" id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewer-stage" id="viewerStage">
+      <div class="viewer-head">
+        <h2 id="viewerTitle">Pick it up and turn it over</h2>
+        <p>Thrust snaps the arms open before takeoff. The jolt of landing folds them down again.</p>
+      </div>
+      <img class="viewer-poster" src="carousel-cad.jpg" alt="CAD render of the robot with its arms open for flight" />
+      <dl class="viewer-specs" aria-live="polite">
+        <div><dt>Width</dt><dd data-drive="85.8 mm" data-fly="174 mm">85.8 mm</dd></div>
+        <div><dt>Power draw</dt><dd data-drive="8 W" data-fly="about 48 W">8 W</dd></div>
+        <div><dt>Run time, 450 mAh</dt><dd data-drive="about 22 min" data-fly="about 3.5 min">about 22 min</dd></div>
+        <div><dt>Mass</dt><dd>200 g</dd></div>
+        <div><dt>Steepest slope driven</dt><dd>35&deg;</dd></div>
+        <div><dt>Motors used to fold</dt><dd>None</dd></div>
+      </dl>
+      <div class="viewer-bar">
+        <p class="viewer-hint">Drag to orbit</p>
+        <div class="viewer-btns">
+          <div class="seg" role="group" aria-label="Robot mode">
+            <button type="button" id="btnDrive" aria-pressed="true">Drive</button>
+            <button type="button" id="btnFly" aria-pressed="false">Fly</button>
+          </div>
+          <button type="button" class="viewer-explode" id="btnExplode" aria-pressed="false">Explode</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Line drawing -->
+  <section class="drawing" id="drawing" aria-labelledby="drawingTitle">
+    <div class="drawing-grid">
+      <figure class="view view-top">
+        <svg id="viewTop" viewBox="-98 -100 196 218" role="img" aria-label="Top view line drawing of the robot"></svg>
+        <figcaption>Top</figcaption>
+      </figure>
+      <div class="drawing-copy">
+        <h2 id="drawingTitle">Folds to under half its width</h2>
+        <p>A lever and spring on each arm hold it open or shut, so the robot needs no motor to change shape.</p>
+        <div class="fold">
+          <button type="button" id="foldDrive">Drive</button>
+          <input type="range" id="foldRange" min="0" max="90" step="0.5" value="0" aria-label="Arm position, from folded to open" />
+          <button type="button" id="foldFly">Fly</button>
+        </div>
+        <p class="fold-note">Let go partway and the spring pulls the arms shut, unless the lever has passed center.</p>
+        <ul class="parts" id="partList"></ul>
+        <p class="part-note" id="partNote" aria-live="polite">Choose a part to find it in the drawing.</p>
+      </div>
+      <figure class="view view-front">
+        <svg id="viewFront" viewBox="-98 -92 196 96" role="img" aria-label="Front view line drawing of the robot"></svg>
+        <figcaption>Front</figcaption>
+      </figure>
+      <figure class="view view-side">
+        <svg id="viewSide" viewBox="-106 -92 212 96" role="img" aria-label="Side view line drawing of the robot"></svg>
+        <figcaption>Side</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="solution">
     <div class="wrap solution-inner">
@@ -593,6 +776,615 @@
       });
 
       activate(0);
+    })();
+  </script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+  <script>
+    /* =====================================================================
+       To show your real CAD in the 3D viewer, export two .glb files (arms
+       open, arms folded), put them next to this page and set the names here:
+         drive: "robot-drive.glb", fly: "robot-fly.glb"
+       If the model lies on its side, set tiltX to -90.
+       Left as null, the viewer uses the simplified model described below.
+       ===================================================================== */
+    var CAD = { drive: null, fly: null, tiltX: 0 };
+
+    /* Simplified robot geometry in millimetres. Used by the 3D viewer and by
+       the line drawing. x = width, y = up, z = length, ground at y = 0.
+       Every part is a flat outline extruded along one axis. Only the right
+       half is listed; the left half is the same thing turned 180 degrees. */
+    var ROBOT = (function () {
+      var HX = 28.5, HY = 59.5;             // arm hinge
+      var MD = 15.5, MZ = 52;               // motor position on the arm
+      var AD = -7.5, AH = -2, ROD = 12.5;   // lever pin on the arm, lever length
+      var SPRING_X = 5.5;                   // fixed end of the spring
+      var TAU = Math.PI * 2;
+
+      function circle(a, b, r, n) {
+        var p = [], i; n = n || 28;
+        for (i = 0; i < n; i++) p.push([a + r * Math.cos(i / n * TAU), b + r * Math.sin(i / n * TAU)]);
+        return p;
+      }
+      function box(a0, b0, a1, b1) { return [[a0, b0], [a1, b0], [a1, b1], [a0, b1]]; }
+      function gear(a, b, r, n) {
+        var p = [], i, k, q = [[-0.3, 0], [-0.18, 0.8], [0.18, 0.8], [0.3, 0]];
+        for (i = 0; i < n; i++) for (k = 0; k < 4; k++) {
+          var t = (i + q[k][0]) / n * TAU, R = r - 0.8 + q[k][1];
+          p.push([a + R * Math.cos(t), b + R * Math.sin(t)]);
+        }
+        return p;
+      }
+      function slot(a0, b0, a1, b1, r) {
+        var t = Math.atan2(b1 - b0, a1 - a0), p = [], i;
+        for (i = 0; i <= 8; i++) p.push([a1 + r * Math.cos(t - Math.PI / 2 + i / 8 * Math.PI), b1 + r * Math.sin(t - Math.PI / 2 + i / 8 * Math.PI)]);
+        for (i = 0; i <= 8; i++) p.push([a0 + r * Math.cos(t + Math.PI / 2 + i / 8 * Math.PI), b0 + r * Math.sin(t + Math.PI / 2 + i / 8 * Math.PI)]);
+        return p;
+      }
+      function hull(pts) {
+        pts = pts.slice().sort(function (p, q) { return p[0] - q[0] || p[1] - q[1]; });
+        function half(list) {
+          var h = [];
+          list.forEach(function (p) {
+            while (h.length > 1) {
+              var a = h[h.length - 2], b = h[h.length - 1];
+              if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) <= 1e-9) h.pop(); else break;
+            }
+            h.push(p);
+          });
+          h.pop(); return h;
+        }
+        return half(pts).concat(half(pts.slice().reverse()));
+      }
+      function mirrorA(p) { return p.map(function (q) { return [-q[0], q[1]]; }).reverse(); }
+      function mirrorB(p) { return p.map(function (q) { return [q[0], -q[1]]; }).reverse(); }
+
+      var list = [];
+      function add(part, frame, axis, poly, lo, hi, color, opt) {
+        var o = { part: part, frame: frame, axis: axis, poly: poly, lo: lo, hi: hi, color: color, holes: [], out: [0, 0, 0] };
+        for (var k in opt || {}) o[k] = opt[k];
+        list.push(o);
+      }
+      var BLACK = "#1d1f23", RUBBER = "#121316", STEEL = "#b9bec4", BRASS = "#b89a3e",
+          ORANGE = "#f26a1b", GREY = "#9aa0a6", WHITE = "#eceae4";
+
+      /* --- tracks --- */
+      var EZ = 51.5, EY = 11.25, CY = 31;
+      function trio(r) { return hull(circle(-EZ, EY, r, 40).concat(circle(EZ, EY, r, 40), circle(0, CY, r - 1.6, 40))); }
+      add("belt", "body", "x", trio(11.25), 16.5, 25.5, RUBBER, { holes: [trio(9.8)], out: [34, 0, 0] });
+      [-EZ, EZ].forEach(function (z) {
+        add("belt", "body", "x", gear(z, EY, 9.6, 18), 17, 25, "#2a2c31", { holes: [circle(z, EY, 2.6, 16)], out: [50, 0, 0] });
+      });
+      add("belt", "body", "x", gear(0, CY, 8, 16), 17, 25, "#2a2c31", { holes: [circle(0, CY, 2.2, 16)], out: [50, 0, 0] });
+
+      var ul = Math.hypot(EZ, CY - EY), ua = EZ / ul, ub = (EY - CY) / ul;   // along one leg
+      function legPt(t, w) { return [t * ua - w * ub, CY + t * ub + w * ua]; }
+      function mount(twoPosts) {
+        var w = 6.4, r = [], i, t0 = Math.atan2(ub, ua);
+        r.push(legPt(0, -w - 0.6)); r[0][0] = 0;
+        r.push(legPt(ul * 0.3, -w));
+        for (i = 0; i <= 10; i++) {
+          var t = t0 - Math.PI / 2 + i / 10 * Math.PI;
+          r.push([EZ + w * Math.cos(t), EY + w * Math.sin(t)]);
+        }
+        function top(z) { return CY + z / ua * ub + w / ua; }
+        if (twoPosts) {
+          r.push([22, top(22)], [20.5, 41], [20.5, 53], [14.5, 53], [14.5, 43], [11, 38.6], [0, 38.6]);
+        } else {
+          r.push([11, top(11)], [5, 41], [3.6, 45], [3.6, 51], [2.4, 53], [0, 53]);
+        }
+        var l = mirrorA(r); l.shift(); l.pop();
+        return r.concat(l);
+      }
+      function mountHoles(twoPosts) {
+        var s0 = legPt(ul * 0.44, 0), s1 = legPt(ul * 0.72, 0), a = slot(s0[0], s0[1], s1[0], s1[1], 2);
+        var h = [a, mirrorA(a), circle(0, CY, 2.6, 16)], b = legPt(ul * 0.27, 0);
+        h.push(circle(b[0], b[1], 1.5, 12), circle(-b[0], b[1], 1.5, 12));
+        return h;
+      }
+      add("mount", "body", "x", mount(true), 13.4, 15.8, BLACK, { holes: mountHoles(true), out: [16, 0, 0] });
+      add("mount", "body", "x", mount(false), 26.2, 28.6, BLACK, { holes: mountHoles(false), out: [70, 0, 0] });
+      [-EZ, EZ].forEach(function (z) {
+        add("mount", "body", "x", circle(z, EY, 3, 16), 28.6, 30.6, STEEL, { out: [84, 0, 0], holes: [circle(z, EY, 1.3, 6)] });
+      });
+
+      /* --- drive motor (one per side, offset so both fit) --- */
+      add("drive", "body", "x", box(2.5, 25.5, 13.5, 36.5), 4.5, 13, BRASS, { out: [6, -14, 0] });
+      add("drive", "body", "x", box(2.5, 26, 13.5, 36), -11.5, 4.5, STEEL, { out: [6, -14, 0] });
+
+      /* --- battery, deck and electronics (centred, drawn once) --- */
+      add("battery", "body", "x", box(-33, 38.6, 33, 51.4), -11.5, 11.5, GREY, { once: true });
+      var deck = [[14, -38], [21, -31], [21, -19], [26, -15], [26, 15], [21, 19], [21, 31], [14, 38]];
+      add("deck", "body", "y", deck.concat(deck.map(function (p) { return [-p[0], -p[1]]; })), 53, 55.4, BLACK, { once: true });
+      [-17, 17].forEach(function (z) {
+        add("deck", "body", "z", [[26, 53], [31, 55.4], [31.6, 59.5], [30, 62], [27, 62], [25.4, 59.5], [23, 55.4]], z - 1.5, z + 1.5, BLACK);
+      });
+      add("fc", "body", "y", box(-15, -19, 15, 19), 63.5, 69, BLACK, { once: true, out: [0, 18, 0] });
+      [[14, 20], [14, -20]].forEach(function (p) {
+        add("fc", "body", "y", circle(p[0], p[1], 2.2, 16), 55.4, 75.6, STEEL, { out: [0, 18, 0] });
+      });
+      add("fc", "body", "y", [[-17, -21], [-15, -23], [15, -23], [17, -21], [17, 21], [15, 23], [-15, 23], [-17, 21]], 71.4, 73, "#15181c", { once: true, out: [0, 34, 0] });
+      add("fc", "body", "y", box(-4.5, -4.5, 4.5, 4.5), 73, 74.2, "#2b2e34", { once: true, out: [0, 34, 0] });
+      add("fc", "body", "y", box(7, -6, 11, 1), 73, 74, "#2b2e34", { out: [0, 34, 0] });
+      add("fc", "body", "y", box(-11.5, 16.5, -3.5, 22), 73, 78, WHITE, { out: [0, 34, 0] });
+      add("fc", "body", "y", box(3.5, 16.5, 11.5, 22), 73, 78, WHITE, { out: [0, 34, 0] });
+
+      /* --- folding arm: d = away from hinge, h = up, z --- */
+      var g = [], i, a;
+      g.push([0, 0], [0, 17], [9, 42]);
+      for (i = 0; i <= 14; i++) { a = (-70 + i / 14 * 260) * Math.PI / 180; g.push([MD + 7.6 * Math.cos(a), MZ + 7.6 * Math.sin(a)]); }
+      g.push([-8, 22], [-8, 0]);
+      var half = mirrorB(g).slice(1, -1);
+      add("arm", "arm", "y", g.concat(half), -3, 0.6, BLACK, { out: [0, 26, 0], holes: [slot(-4, -13, -4, -5, 1.2), slot(-4, 5, -4, 13, 1.2)] });
+      [1, -1].forEach(function (s) {
+        var fix = s > 0 ? function (p) { return p; } : mirrorB, ring = [], k, t;
+        for (k = 0; k <= 34; k++) { t = (-48 + k / 34 * 163) * Math.PI / 180; ring.push([MD + 43 * Math.cos(t), MZ + 43 * Math.sin(t)]); }
+        for (k = 34; k >= 0; k--) { t = (-48 + k / 34 * 163) * Math.PI / 180; ring.push([MD + 40.4 * Math.cos(t), MZ + 40.4 * Math.sin(t)]); }
+        add("guard", "arm", "y", fix(ring), -3, 1.5, BLACK, { out: [0, 26, 0] });
+        [-44, 33.5, 111].forEach(function (deg) {
+          var c = Math.cos(deg * Math.PI / 180), n = Math.sin(deg * Math.PI / 180);
+          function q(r, w) { return [MD + r * c - w * n, MZ + r * n + w * c]; }
+          add("guard", "arm", "y", fix([q(7, -1.1), q(40.6, -1.1), q(40.6, 1.1), q(7, 1.1)]), -2.8, -0.8, BLACK, { out: [0, 26, 0] });
+        });
+        var z = s * MZ, win = [];
+        for (k = 0; k < 6; k++) win.push(circle(MD + 4.9 * Math.cos(k / 6 * TAU), z + 4.9 * Math.sin(k / 6 * TAU), 1.3, 10));
+        add("motor", "arm", "y", circle(MD, z, 5.8), 0.6, 3, "#2a2c31", { out: [0, 44, 0] });
+        add("motor", "arm", "y", circle(MD, z, 7.2, 32), 3, 10, "#101114", { out: [0, 44, 0], holes: win });
+        add("prop", "arm", "y", circle(MD, z, 2.9, 20), 10, 14.4, ORANGE, { out: [0, 64, 0], spin: [MD, z], holes: [circle(MD, z, 0.9, 10)] });
+        [1, -1].forEach(function (e) {
+          var b = [[2.4, -1.2], [8, -3.6], [14, -4.3], [24, -3.4], [33, -1.7], [38, 0.2], [37.4, 1.3], [30, 1.9], [18, 2.3], [8, 2], [2.4, 1.2]];
+          add("prop", "arm", "y", b.map(function (p) { return [MD + e * p[0], z + e * p[1]]; }), 11.4, 12.6, ORANGE, { out: [0, 64, 0], spin: [MD, z], blade: e });
+        });
+      });
+
+      /* --- lever --- */
+      add("lever", "rod", "z", slot(0, 0, ROD, 0, 2.2), -2.5, 2.5, "#3a3d44", { holes: [circle(0, 0, 0.9, 12), circle(ROD, 0, 0.9, 12)] });
+
+      /* theta = 0 is flight, PI/2 is folded */
+      function link(theta) {
+        var c = Math.cos(theta), s = Math.sin(theta);
+        var ax = HX + AD * c + AH * s, ay = HY - AD * s + AH * c, by = HY + AH;
+        var bx = ax - Math.sqrt(ROD * ROD - (ay - by) * (ay - by));
+        return { ax: ax, ay: ay, bx: bx, by: by, angle: Math.atan2(ay - by, ax - bx) };
+      }
+      /* The angle where the spring is squeezed hardest: the tipping point. */
+      var tip = 0, best = 1e9, t;
+      for (t = 0; t <= 90; t += 0.25) { var L = link(t * Math.PI / 180).bx; if (L < best) { best = L; tip = t * Math.PI / 180; } }
+
+      return { list: list, link: link, tip: tip, HX: HX, HY: HY, SPRING_X: SPRING_X };
+    })();
+  </script>
+
+  <script>
+    /* ---------- Line drawing: projects ROBOT into three views as SVG ---------- */
+    (function () {
+      var R = ROBOT, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var views = {
+        top:   { el: document.getElementById("viewTop"),   u: [1, 0, 0],  v: [0, 0, 1],  w: [0, 1, 0] },
+        front: { el: document.getElementById("viewFront"), u: [1, 0, 0],  v: [0, -1, 0], w: [0, 0, 1] },
+        side:  { el: document.getElementById("viewSide"),  u: [0, 0, -1], v: [0, -1, 0], w: [1, 0, 0] }
+      };
+      var theta = Math.PI / 2, active = null;
+      function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+      function f(n) { return n.toFixed(2); }
+
+      // Turn a local direction or point of a part into robot coordinates.
+      function place(p, q, side, isDir, L) {
+        var x = q[0], y = q[1], z = q[2], c, s, nx, ny;
+        if (p.frame === "arm") {
+          c = Math.cos(theta); s = Math.sin(theta);
+          nx = x * c + y * s; ny = -x * s + y * c;
+          x = nx + (isDir ? 0 : R.HX); y = ny + (isDir ? 0 : R.HY);
+        } else if (p.frame === "rod") {
+          c = Math.cos(L.angle); s = Math.sin(L.angle);
+          nx = x * c - y * s; ny = x * s + y * c;
+          x = nx + (isDir ? 0 : L.bx); y = ny + (isDir ? 0 : L.by);
+        }
+        return side ? [-x, y, -z] : [x, y, z];
+      }
+      function local(axis, a, b, e) { return axis === "x" ? [e, b, a] : axis === "y" ? [a, e, b] : [a, b, e]; }
+      function area(p) { var s = 0, i, j; for (i = 0; i < p.length; i++) { j = (i + 1) % p.length; s += p[i][0] * p[j][1] - p[j][0] * p[i][1]; } return s; }
+      function ring(p, positive) {
+        if ((area(p) > 0) !== positive) p = p.slice().reverse();
+        return "M" + p.map(function (q) { return f(q[0]) + " " + f(q[1]); }).join("L") + "Z";
+      }
+
+      function draw(p, side, V, L) {
+        var poly = area(p.poly) > 0 ? p.poly : p.poly.slice().reverse(), n = poly.length, i;
+        function at(a, b, e) { var q = place(p, local(p.axis, a, b, e), side, false, L); return [dot(q, V.u), dot(q, V.v), dot(q, V.w)]; }
+        var facing = dot(place(p, local(p.axis, 0, 0, 1), side, true, L), V.w);
+        var lo = poly.map(function (q) { return at(q[0], q[1], p.lo); }), hi = poly.map(function (q) { return at(q[0], q[1], p.hi); });
+        var depth = -1e9;
+        lo.concat(hi).forEach(function (q) { if (q[2] > depth) depth = q[2]; });
+        var fill = "", lines = "", vis = [], dir = [];
+        for (i = 0; i < n; i++) {
+          var a = poly[i], b = poly[(i + 1) % n], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+          dir.push([(b[0] - a[0]) / len, (b[1] - a[1]) / len]);
+          vis.push(dot(place(p, local(p.axis, dir[i][1], -dir[i][0], 0), side, true, L), V.w) > 1e-3);
+        }
+        function seg(q, r) { lines += "M" + f(q[0]) + " " + f(q[1]) + "L" + f(r[0]) + " " + f(r[1]); }
+        for (i = 0; i < n; i++) {
+          var j = (i + 1) % n, h = (i + n - 1) % n;
+          if (vis[i]) {
+            fill += ring([lo[i], lo[j], hi[j], hi[i]], true);
+            if (facing < 1e-3) seg(hi[i], hi[j]);
+            if (facing > -1e-3) seg(lo[i], lo[j]);
+          }
+          var sharp = dir[h][0] * dir[i][0] + dir[h][1] * dir[i][1] < 0.88;
+          if (vis[h] !== vis[i] || (vis[i] && sharp)) seg(lo[i], hi[i]);
+        }
+        if (Math.abs(facing) > 1e-3) {
+          var e = facing > 0 ? p.hi : p.lo, cap = facing > 0 ? hi : lo;
+          fill += ring(cap, true); lines += ring(cap, true);
+          p.holes.forEach(function (hole) {
+            var q = hole.map(function (r) { return at(r[0], r[1], e); });
+            if (Math.abs(facing) > 0.97) fill += ring(q, false);
+            lines += ring(q, false);
+          });
+        }
+        return { part: p.part, depth: depth, fill: fill, lines: lines };
+      }
+
+      function spring(side, V, L) {
+        var N = 90, i, d = "", x, t, q;
+        for (i = 0; i <= N; i++) {
+          t = i / N; x = L.bx - 1.6 + (R.SPRING_X - L.bx + 1.6) * t;
+          q = [x, L.by + 2 * Math.cos(t * 6 * 2 * Math.PI), 2 * Math.sin(t * 6 * 2 * Math.PI)];
+          if (side) q = [-q[0], q[1], -q[2]];
+          d += (i ? "L" : "M") + f(dot(q, V.u)) + " " + f(dot(q, V.v));
+        }
+        return { part: "lever", depth: dot([0, L.by + 2, 2], V.w), fill: "", lines: d };
+      }
+
+      function dimH(x0, x1, y, label) {
+        return '<path class="dim" d="M' + f(x0) + " " + (y - 3) + "v6M" + f(x1) + " " + (y - 3) + "v6M" + f(x0) + " " + y + "H" + f(x1) + '"/>' +
+          '<text class="dim-t" x="' + f((x0 + x1) / 2) + '" y="' + (y + 9.5) + '">' + label + "</text>";
+      }
+
+      function render() {
+        var L = R.link(theta), half = 0;
+        R.list.forEach(function (p) {
+          if (p.frame !== "arm") return;
+          p.poly.forEach(function (q) { [p.lo, p.hi].forEach(function (h) { half = Math.max(half, place(p, [q[0], h, q[1]], 0, false, L)[0]); }); });
+        });
+        Object.keys(views).forEach(function (name) {
+          var V = views[name], items = [];
+          R.list.forEach(function (p) {
+            items.push(draw(p, 0, V, L));
+            if (!p.once) items.push(draw(p, 1, V, L));
+          });
+          items.push(spring(0, V, L), spring(1, V, L));
+          items.sort(function (a, b) {
+            if (active) { var d = (a.part === active) - (b.part === active); if (d) return d; }
+            return a.depth - b.depth;
+          });
+          var under = "", over = "";
+          items.forEach(function (it) {
+            var c = it.part === "prop" ? "c-prop" : "c-body";
+            if (it.fill) under += '<path class="ln-heavy ' + c + '" fill="none" d="' + it.fill + '"/>';
+            over += '<g' + (it.part === active ? ' class="hot"' : "") + '><path class="ln-fill" d="' + it.fill + '"/><path class="ln-thin ' + c + '" d="' + it.lines + '"/></g>';
+          });
+          var dim = name === "top" ? dimH(-half, half, 104, (Math.round(half * 20) / 10) + " mm") : "";
+          V.el.classList.toggle("has-active", !!active);
+          V.el.innerHTML = under + over + dim;
+        });
+      }
+
+      /* Fold control. Let go and the spring decides which way it goes. */
+      var range = document.getElementById("foldRange"), raf = 0;
+      function setTheta(t) { theta = t; range.value = 90 - t * 180 / Math.PI; render(); }
+      function goTo(target) {
+        cancelAnimationFrame(raf);
+        if (reduce) { setTheta(target); return; }
+        var from = theta, t0 = null, ms = 140 + 420 * Math.abs(target - from) / (Math.PI / 2);
+        raf = requestAnimationFrame(function step(now) {
+          if (t0 === null) t0 = now;
+          var k = Math.min(1, (now - t0) / ms);
+          setTheta(from + (target - from) * k * k * (3 - 2 * k));
+          if (k < 1) raf = requestAnimationFrame(step);
+        });
+      }
+      function release() { goTo(theta < R.tip ? 0 : Math.PI / 2); }
+      range.addEventListener("input", function () { cancelAnimationFrame(raf); touched = true; theta = (90 - range.value) * Math.PI / 180; render(); });
+      range.addEventListener("change", release);
+      document.getElementById("foldDrive").addEventListener("click", function () { touched = true; goTo(Math.PI / 2); });
+      document.getElementById("foldFly").addEventListener("click", function () { touched = true; goTo(0); });
+
+      /* Part list */
+      var notes = [
+        ["prop", "Propellers", "Four of them. Their thrust lifts the robot and also swings the arms open."],
+        ["motor", "Propeller motors", "Four brushless motors, mounted in pairs on the two arms."],
+        ["arm", "Folding arms", "One per side. Each turns 90 degrees about a fixed hinge."],
+        ["lever", "Lever and spring", "Pushes each arm against its stop in both positions, so staying put takes no power."],
+        ["belt", "Tracks", "A timing belt runs around three pulleys on each side."],
+        ["mount", "Track mounts", "Inner and outer plates that hold the pulleys and carry the body."],
+        ["drive", "Drive motors", "Two geared DC motors, one per track, so it steers like a tank."],
+        ["fc", "Flight controller", "A Crazyflie Bolt handles inertial sensing and runs the four propeller motors."],
+        ["battery", "Battery", "450 mAh. Lasts about 22 minutes driving or about 3.5 minutes flying."],
+        ["guard", "Propeller guards", "Keep the blades off walls in tight spaces."]
+      ];
+      var ul = document.getElementById("partList"), note = document.getElementById("partNote"), idle = note.textContent, pinned = null;
+      function show(id) {
+        if (active === id) return;
+        active = id;
+        note.textContent = idle;
+        notes.forEach(function (n) { if (n[0] === id) note.textContent = n[2]; });
+        Array.prototype.forEach.call(ul.querySelectorAll("button"), function (b) { b.classList.toggle("on", b.dataset.part === id); });
+        render();
+      }
+      notes.forEach(function (n) {
+        var li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button"; b.textContent = n[1]; b.dataset.part = n[0]; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(n[0]); });
+        b.addEventListener("click", function () {
+          pinned = pinned === n[0] ? null : n[0];
+          Array.prototype.forEach.call(ul.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x.dataset.part === pinned)); });
+          show(pinned);
+        });
+        li.appendChild(b); ul.appendChild(li);
+      });
+      ul.addEventListener("pointerleave", function () { show(pinned); });
+
+      /* Open the arms once when the drawing first scrolls into view. */
+      var touched = false;
+      render();
+      if (!reduce && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (en) {
+          if (!en[0].isIntersecting) return;
+          io.disconnect();
+          setTimeout(function () { if (!touched) goTo(0); }, 700);
+        }, { threshold: 0.6 });
+        io.observe(document.getElementById("viewTop"));
+      }
+    })();
+  </script>
+
+  <script>
+    /* ---------- 3D viewer (three.js, loaded when the section is near) ---------- */
+    (function () {
+      var section = document.getElementById("viewer"), stage = document.getElementById("viewerStage");
+      var bDrive = document.getElementById("btnDrive"), bFly = document.getElementById("btnFly"), bExp = document.getElementById("btnExplode");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var state = { fly: false, explode: false };
+
+      function setMode(fly) {
+        state.fly = fly;
+        bDrive.setAttribute("aria-pressed", String(!fly)); bFly.setAttribute("aria-pressed", String(fly));
+        Array.prototype.forEach.call(section.querySelectorAll("dd[data-drive]"), function (d) { d.textContent = d.getAttribute(fly ? "data-fly" : "data-drive"); });
+      }
+      bDrive.addEventListener("click", function () { setMode(false); });
+      bFly.addEventListener("click", function () { setMode(true); });
+      bExp.addEventListener("click", function () { state.explode = !state.explode; bExp.setAttribute("aria-pressed", String(state.explode)); });
+
+      function fail(err) {   // no WebGL or no network: the CAD render stays up
+        console.warn("3D viewer unavailable:", err);
+        section.querySelector(".viewer-hint").hidden = true;
+        section.querySelector(".viewer-btns").hidden = true;
+        section.querySelector(".viewer-btns").style.display = "none";
+      }
+      function boot() {
+        Promise.all([
+          import("three"), import("three/addons/controls/OrbitControls.js"), import("three/addons/environments/RoomEnvironment.js"),
+          CAD.drive && CAD.fly ? import("three/addons/loaders/GLTFLoader.js") : null,
+          import("three/addons/utils/BufferGeometryUtils.js")
+        ]).then(function (m) { return start(m[0], m[1].OrbitControls, m[2].RoomEnvironment, m[3] && m[3].GLTFLoader, m[4].toCreasedNormals); }).catch(fail);
+      }
+      if ("IntersectionObserver" in window) {
+        var near = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { near.disconnect(); boot(); } }, { rootMargin: "600px" });
+        near.observe(section);
+      } else { boot(); }
+
+      function start(THREE, OrbitControls, RoomEnvironment, GLTFLoader, toCreasedNormals) {
+        var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+        var canvas = renderer.domElement;
+        canvas.tabIndex = 0; canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "3D model of the robot. Drag or use the arrow keys to rotate it.");
+
+        var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 10, 4000);
+        scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+        var sun = new THREE.DirectionalLight(0xffffff, 2.6);
+        sun.position.set(130, 300, 160); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+        sun.shadow.camera.left = sun.shadow.camera.bottom = -190; sun.shadow.camera.right = sun.shadow.camera.top = 190;
+        sun.shadow.camera.far = 800; sun.shadow.radius = 5; sun.shadow.normalBias = 0.6;
+        scene.add(sun);
+        var under = new THREE.DirectionalLight(0xdfe8ee, 1.6); under.position.set(-120, -260, 90); scene.add(under);
+
+        var floor = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), new THREE.ShadowMaterial({ opacity: 0.32 }));
+        floor.rotation.x = -Math.PI / 2; floor.position.y = -0.3; floor.receiveShadow = true; scene.add(floor);
+
+        var controls = new OrbitControls(camera, canvas);
+        controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;
+        controls.minPolarAngle = 0.15; controls.maxPolarAngle = 2.7;
+        controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.9;
+        controls.target.set(0, 44, 0);
+        canvas.style.touchAction = "pan-y";   // a vertical swipe still scrolls the page
+        controls.addEventListener("start", function () { controls.autoRotate = false; });
+        canvas.addEventListener("keydown", function (e) {
+          var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+          if (!k) return;
+          e.preventDefault(); controls.autoRotate = false;
+          var s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+          s.theta += k[0] * 0.15; s.phi = Math.max(0.15, Math.min(2.7, s.phi + k[1] * 0.12));
+          camera.position.setFromSpherical(s).add(controls.target);
+        });
+
+        var update, robot = new THREE.Group();
+        scene.add(robot);
+
+        function finish() {
+          var dir = new THREE.Vector3(0.78, 0.5, 1).normalize(), first = true;
+          function size() {
+            var w = canvas.clientWidth || stage.clientWidth, h = canvas.clientHeight || 400, aspect = w / h;
+            renderer.setSize(w, h, false); camera.aspect = aspect; camera.updateProjectionMatrix();
+            var dist = aspect < 1.25 ? 560 / Math.max(aspect, 0.6) * 0.92 : 480;
+            if (first) { camera.position.copy(dir).multiplyScalar(dist).add(controls.target); first = false; }
+            else camera.position.sub(controls.target).setLength(dist).add(controls.target);
+          }
+          stage.insertBefore(canvas, stage.querySelector(".viewer-poster"));
+          section.classList.add("ready");
+          size(); window.addEventListener("resize", size);
+          var clock = new THREE.Clock(), on = true;
+          function frame() {
+            var dt = Math.min(clock.getDelta(), 0.05);
+            update(dt); controls.update(); renderer.render(scene, camera);
+          }
+          renderer.setAnimationLoop(frame);
+          if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
+            var now = e[0].isIntersecting;
+            if (now !== on) { on = now; clock.getDelta(); renderer.setAnimationLoop(on ? frame : null); }
+          }).observe(stage);
+        }
+
+        /* Real CAD, if file names were given at the top. */
+        if (GLTFLoader) {
+          bExp.style.display = "none";
+          var loader = new GLTFLoader();
+          return Promise.all([loader.loadAsync(CAD.drive), loader.loadAsync(CAD.fly)]).then(function (g) {
+            var both = g.map(function (x) {
+              var o = new THREE.Group(); o.add(x.scene); x.scene.rotation.x = CAD.tiltX * Math.PI / 180;
+              var s = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
+              if (Math.max(s.x, s.y, s.z) < 5) o.scale.setScalar(1000);   // metres to millimetres
+              var b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3());
+              o.position.set(-c.x, -b.min.y, -c.z);
+              o.traverse(function (n) { if (n.isMesh) { n.castShadow = n.receiveShadow = true; } });
+              robot.add(o); return o;
+            });
+            var lift = 0;
+            update = function (dt) {
+              lift += ((state.fly ? 30 : 0) - lift) * (reduce ? 1 : 1 - Math.exp(-5 * dt));
+              both[0].visible = !state.fly && lift < 2; both[1].visible = !both[0].visible; robot.position.y = lift;
+            };
+            finish();
+          });
+        }
+
+        /* Simplified model built from ROBOT. */
+        var mats = {}, moving = [], arms = [], rods = [], springs = [], spinners = [], discs = [];
+        function material(c) {
+          if (!mats[c]) {
+            var metal = c === "#b9bec4" || c === "#b89a3e", orange = c === "#f26a1b";
+            mats[c] = new THREE.MeshStandardMaterial({ color: c, metalness: metal ? 0.85 : 0, roughness: metal ? 0.35 : orange ? 0.28 : 0.55 });
+            if (orange) { mats[c].transparent = true; mats[c].opacity = 0.9; mats[c].side = THREE.DoubleSide; }
+          }
+          return mats[c];
+        }
+        function solid(p) {
+          var toShape = function (q, S) { return new S(q.map(function (r) { return new THREE.Vector2(r[0], r[1]); })); };
+          var sh = toShape(p.poly, THREE.Shape), depth = p.hi - p.lo, bevel = p.axis === "y" && p.part === "arm" ? 0.5 : 0.25;
+          p.holes.forEach(function (h) { sh.holes.push(toShape(h, THREE.Path)); });
+          var g = new THREE.ExtrudeGeometry(sh, { depth: depth - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 1 });
+          g.translate(0, 0, p.lo + bevel);
+          if (p.axis !== "z") {   // swapping two axes mirrors the mesh, so flip each triangle back
+            g.applyMatrix4(p.axis === "x"
+              ? new THREE.Matrix4().set(0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1)
+              : new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1));
+            ["position", "normal", "uv"].forEach(function (k) {
+              var a = g.attributes[k], n = a.itemSize, i, j, t;
+              for (i = 0; i < a.count; i += 3) for (j = 0; j < n; j++) {
+                t = a.array[(i + 1) * n + j]; a.array[(i + 1) * n + j] = a.array[(i + 2) * n + j]; a.array[(i + 2) * n + j] = t;
+              }
+            });
+          }
+          return toCreasedNormals(g, 0.6);
+        }
+        function blade(e) {      // twisted, tapered propeller blade
+          var N = 22, M = 6, pos = [], idx = [], i, j;
+          for (i = 0; i <= N; i++) {
+            var s = i / N, r = 2 + 36 * s, tw = (34 - 24 * s) * Math.PI / 180;
+            var ch = (2.6 + 6.2 * Math.sin(Math.PI * Math.min(1, 0.12 + s * 0.98)) + 1.2 * (1 - s)) * (s > 0.93 ? 0.72 : 1);
+            for (j = 0; j <= M; j++) {
+              var q = (j / M - 0.42) * ch, camber = 0.5 * Math.sin(Math.PI * j / M);
+              pos.push(e * r, q * Math.sin(tw) + camber, e * q * Math.cos(tw));
+            }
+          }
+          for (i = 0; i < N; i++) for (j = 0; j < M; j++) { var a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+          var g = new THREE.BufferGeometry();
+          g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+          return g;
+        }
+        function helix() {
+          var pts = [], i, n = 160;
+          for (i = 0; i <= n; i++) pts.push(new THREE.Vector3(i / n, 2 * Math.cos(i / n * 12 * Math.PI), 2 * Math.sin(i / n * 12 * Math.PI)));
+          return pts;
+        }
+        var geoCache = ROBOT.list.map(function (p) { return p.blade ? blade(p.blade) : solid(p); });
+
+        [0, 1].forEach(function (side) {
+          var half = new THREE.Group(); half.rotation.y = side * Math.PI; robot.add(half);
+          var arm = new THREE.Group(); arm.position.set(ROBOT.HX, ROBOT.HY, 0); half.add(arm); arms.push(arm);
+          var rod = new THREE.Group(); half.add(rod); rods.push(rod);
+          var spinBy = {};
+          ROBOT.list.forEach(function (p, i) {
+            if (p.once && side) return;
+            var mesh = new THREE.Mesh(geoCache[i], material(p.color)); mesh.castShadow = mesh.receiveShadow = true;
+            var holder = p.frame === "arm" ? arm : p.frame === "rod" ? rod : half;
+            if (p.spin) {
+              var key = p.spin[1], s = spinBy[key];
+              if (!s) {
+                s = spinBy[key] = new THREE.Group(); s.position.set(p.spin[0], 0, p.spin[1]); arm.add(s);
+                moving.push({ o: s, base: s.position.clone(), out: p.out }); spinners.push(s);
+                var disc = new THREE.Mesh(new THREE.CircleGeometry(38, 48), new THREE.MeshBasicMaterial({ color: "#f26a1b", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+                disc.rotation.x = -Math.PI / 2; disc.position.y = 12; s.add(disc); discs.push(disc);
+              }
+              if (p.blade) mesh.position.y = 12; else mesh.position.set(-p.spin[0], 0, -p.spin[1]);
+              s.add(mesh);
+            } else {
+              holder.add(mesh);
+              if (p.out[0] || p.out[1] || p.out[2]) moving.push({ o: mesh, base: mesh.position.clone(), out: p.out });
+            }
+          });
+          var sp = new THREE.Mesh(new THREE.BufferGeometry(), material("#b9bec4")); half.add(sp); springs.push(sp);
+          // battery and motor leads
+          [["#c3261f", 3], ["#141518", -1], ["#141518", 7]].forEach(function (w) {
+            var c = new THREE.CatmullRomCurve3([[w[1], 75, 21], [w[1] + 1, 76, 30], [w[1] + 2, 66, 39], [w[1], 52, 40], [w[1] - 1, 46, 32]].map(function (q) { return new THREE.Vector3(q[0], q[1], q[2]); }));
+            var m = new THREE.Mesh(new THREE.TubeGeometry(c, 30, 1.1, 8), material(w[0])); m.castShadow = true; half.add(m); wires.push(m);
+          });
+        });
+        var hel = helix(), lastTheta = -1, v = { theta: Math.PI / 2, lift: 0, spin: 0, boom: 0, turn: 0 };
+
+        function pose() {
+          var L = ROBOT.link(v.theta);
+          arms.forEach(function (a) { a.rotation.z = -v.theta; });
+          rods.forEach(function (r) { r.position.set(L.bx, L.by, 0); r.rotation.z = L.angle; });
+          if (Math.abs(v.theta - lastTheta) > 0.002) {
+            lastTheta = v.theta;
+            var len = ROBOT.SPRING_X - L.bx;
+            var g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hel.map(function (q) { return new THREE.Vector3(L.bx + q.x * len, L.by + q.y, q.z); })), 160, 0.32, 6);
+            springs.forEach(function (s) { s.geometry.dispose(); s.geometry = g; });
+          }
+          moving.forEach(function (m) { m.o.position.set(m.base.x + m.out[0] * v.boom, m.base.y + m.out[1] * v.boom, m.base.z + m.out[2] * v.boom); });
+          wires.forEach(function (w) { w.visible = v.boom < 0.03; });
+          robot.position.y = v.lift + v.boom * 14;
+        }
+        function ease(a, b, rate, dt) { return reduce ? b : a + (b - a) * (1 - Math.exp(-rate * dt)); }
+
+        update = function (dt) {
+          var fly = state.fly, flying = fly && !state.explode;
+          // takeoff: spin up, arms snap open, lift. landing: touch down, arms fold, spin down.
+          v.spin = ease(v.spin, flying ? 1 : 0, flying ? 3 : 2.4, dt);
+          if (fly) { if (v.spin > 0.45 || state.explode || reduce) v.theta = ease(v.theta, 0, 11, dt); }
+          else if (v.lift < 1.5) v.theta = ease(v.theta, Math.PI / 2, 12, dt);
+          v.lift = ease(v.lift, flying && v.theta < 0.06 ? 34 : 0, flying ? 2.4 : 5, dt);
+          v.boom = ease(v.boom, state.explode ? 1 : 0, 4.5, dt);
+          if (!reduce) {
+            v.turn += v.spin * 34 * dt;
+            if (v.spin < 0.12 && !flying) { var rest = Math.round(v.turn / Math.PI) * Math.PI; v.turn += (rest - v.turn) * (1 - Math.exp(-7 * dt)); }
+          }
+          spinners.forEach(function (s, i) { s.rotation.y = (i % 2 ? -1 : 1) * v.turn; });
+          discs.forEach(function (d) { d.material.opacity = reduce ? 0 : 0.2 * Math.max(0, v.spin - 0.3); });
+          controls.target.y = 44 + v.lift * 0.6 + v.boom * 16;
+          pose();
+        };
+        finish();
+      }
+      var wires = [];
     })();
   </script>
 </body>
