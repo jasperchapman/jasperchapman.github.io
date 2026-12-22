@@ -77,8 +77,15 @@
     .pause.off .i-play { display: block; }
     .drone-wrap { position: relative; }
 
-    .p-trust { background: #fff; color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4%; padding: 50px var(--pad); }
-    .p-trust svg { display: block; width: 100%; height: min(78vh, 620px); }
+    .p-trust { height: min(86vh, 54vw); min-height: 520px; background: #ff8a47; color: var(--ink); }
+    .p-trust img, .p-trust canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .p-trust img { object-fit: cover; }
+    .p-trust.live img { visibility: hidden; }
+    .p-trust canvas { opacity: 0; }
+    .p-trust.live canvas { opacity: 1; }
+    .p-trust .copy { position: absolute; z-index: 1; left: var(--pad); top: 50%; transform: translateY(-50%); width: 31%; }
+    .p-trust h2 { font-size: clamp(1.9rem, 3.4vw, 3.6rem); }
+    .p-trust .go { border-color: currentColor; }
 
     /* ---------- Other work ---------- */
     .more { padding: 100px var(--pad) 40px; }
@@ -108,8 +115,10 @@
       .p-drone video { position: relative; inset: auto; height: auto; aspect-ratio: 5 / 4; object-position: 6% 50%; display: block; }   /* crops the empty right side so the robot is centered */
       .p-drone::after { display: none; }
       .p-drone .copy { position: static; transform: none; width: auto; padding: 28px var(--pad) 44px; }
-      .p-trust { grid-template-columns: minmax(0, 1fr); padding: 44px var(--pad) 24px; }
-      .p-trust svg { height: 400px; }
+      .p-trust { height: auto; min-height: 0; }
+      .p-trust img, .p-trust canvas { height: 112vw; max-height: 560px; }
+      .p-trust img { object-position: 78% 50%; }
+      .p-trust .copy { position: static; transform: none; width: auto; padding: calc(min(112vw, 560px) + 26px) var(--pad) 44px; }
       .more { padding-top: 64px; }
       .more li { grid-template-columns: minmax(0, 1fr); }
       .more time { text-align: left; }
@@ -156,18 +165,13 @@
       </div>
 
       <a class="project p-trust" href="robot-trust.html" id="trust">
-        <div>
+        <img src="misty-crowd.jpg" alt="A crowd of small white Misty robots, all looking at the one that turned away" loading="lazy" />
+        <canvas id="crowd" aria-hidden="true"></canvas>
+        <div class="copy">
           <h2>DeMistyfying Robot Trust</h2>
           <p>Would you still trust a robot after it messes up? 30 people worked with a Misty robot that made minor, moderate or severe mistakes.</p>
           <span class="go">See what happened</span>
         </div>
-        <svg viewBox="440 60 530 640" role="img" aria-label="Misty II, a small white robot whose eyes follow your cursor">
-          <image href="RobotTrustPreview.jpg" width="1400" height="740" />
-          <g id="eyes">
-            <g transform="translate(622.7 224)"><circle r="18.5" fill="#050507"/><g class="iris"><circle r="10.6" fill="#120d2b" stroke="#6a56c4" stroke-width="4.6"/><circle cx="-4.2" cy="-3" r="2.8" fill="#fff"/></g></g>
-            <g transform="translate(692.3 212.4)"><circle r="18.5" fill="#050507"/><g class="iris"><circle r="10.6" fill="#120d2b" stroke="#6a56c4" stroke-width="4.6"/><circle cx="-4.2" cy="-3" r="2.8" fill="#fff"/></g></g>
-          </g>
-        </svg>
       </a>
     </section>
 
@@ -220,15 +224,175 @@
       sync();
     })();
 
-    /* ---------- Misty's eyes follow the cursor ---------- */
+    /* ---------- A crowd of Mistys: they all watch the cursor until one messes up, then they all watch that one ---------- */
     (function () {
-      var svg = document.querySelector("#trust svg"), iris = svg.querySelectorAll(".iris");
-      window.addEventListener("pointermove", function (e) {
-        var r = svg.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
-        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.25), d = Math.hypot(dx, dy) || 1, k = 4 * Math.min(1, d / 220);
-        Array.prototype.forEach.call(iris, function (g) { g.setAttribute("transform", "translate(" + (dx / d * k).toFixed(2) + " " + (dy / d * k).toFixed(2) + ")"); });
-      }, { passive: true });
+      var card = document.getElementById("trust"), canvas = document.getElementById("crowd"), copy = card.querySelector(".copy");
+      if (calm) return;                                   // the still image stays
+      new IntersectionObserver(function (e, o) {
+        if (!e[0].isIntersecting) return; o.disconnect();
+        Promise.all([import("three"), import("three/addons/environments/RoomEnvironment.js"), import("three/addons/geometries/RoundedBoxGeometry.js"), import("three/addons/utils/BufferGeometryUtils.js")])
+          .then(function (m) { start(m[0], m[1].RoomEnvironment, m[2].RoundedBoxGeometry, m[3].mergeGeometries); }).catch(function (err) { console.warn("3D crowd unavailable:", err); });
+      }, { rootMargin: "500px" }).observe(card);
+
+      function start(THREE, RoomEnvironment, RoundedBox, merge) {
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+        renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+        var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(24, 1, 20, 3000);
+        scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+        var sun = new THREE.DirectionalLight(0xffffff, 2.1); sun.position.set(-190, 270, 120); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4; sun.shadow.normalBias = 0.4; sun.shadow.bias = -0.0004;
+        sun.shadow.camera.left = sun.shadow.camera.bottom = -330; sun.shadow.camera.right = sun.shadow.camera.top = 330; sun.shadow.camera.far = 1100; scene.add(sun, sun.target);
+        var floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ color: "#7a2a00", opacity: 0.42 })); floor.receiveShadow = true; scene.add(floor);
+
+        function mat(c, r, o) { var m = new THREE.MeshPhysicalMaterial({ color: c, roughness: r }); for (var k in o || {}) m[k] = o[k]; return m; }
+        var WHITE = mat("#eef0f2", 0.34, { clearcoat: 0.5, clearcoatRoughness: 0.3, side: THREE.DoubleSide }), GREY = mat("#59606b", 0.5), BLACK = mat("#08090b", 0.18, { clearcoat: 1 }), RUBBER = mat("#c9ccd1", 0.7), i;
+        function add(parent, geo, m, x, y, z) { var o = new THREE.Mesh(geo, m); o.position.set(x || 0, y || 0, z || 0); parent.add(o); return o; }
+
+        /* ----- one Misty, faces +z, about 37 tall ----- */
+        var misty = new THREE.Group();
+        function slug(r0, z0, r1, z1, w, bevel) {   // side profile around two circles, extruded sideways
+          var s = new THREE.Shape(), d = z1 - z0, y0 = r0, y1 = r1, L = Math.hypot(d, y1 - y0), base = Math.atan2(y1 - y0, d), off = Math.acos((r0 - r1) / L), k, N = 10, p = [];
+          for (k = 0; k <= N; k++) { var t = base + off + (2 * Math.PI - 2 * off) * k / N; p.push([z0 + r0 * Math.cos(t), y0 + r0 * Math.sin(t)]); }
+          for (k = 0; k <= N; k++) { var u = base - off + 2 * off * k / N; p.push([z1 + r1 * Math.cos(u), y1 + r1 * Math.sin(u)]); }
+          s.setFromPoints(p.map(function (q) { return new THREE.Vector2(q[0], q[1]); }));
+          var g = new THREE.ExtrudeGeometry(s, { depth: w - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 3 });
+          g.translate(0, 0, -(w - 2 * bevel) / 2); g.rotateY(-Math.PI / 2); g.computeVertexNormals(); return g;
+        }
+        [-1, 1].forEach(function (s) {
+          add(misty, slug(5.2, -6.6, 3.3, 9, 6.4, 1.9), WHITE, s * 8.6, 0, 0);
+          add(misty, slug(4.2, -6.6, 2.3, 9, 6.9, 0.3), RUBBER, s * 8.6, 0.25, 0);
+        });
+        add(misty, slug(5.1, -4.6, 2.6, 8.6, 11.4, 1), WHITE, 0, 1.1, 0);
+        add(misty, slug(5.15, -4.6, 2.65, 8.7, 5, 0.6), GREY, 0, 1.25, 0);
+        for (i = 0; i < 3; i++) { var slot = add(misty, new RoundedBox(3.2, 0.5, 0.9, 2, 0.2), BLACK, 0, 10.35 - i * 1.55, 1.2 + i * 2.7); slot.rotation.x = 0.36; }
+        var torso = new THREE.Group(); torso.position.y = 9.6; misty.add(torso);
+        var prof = [[0, 0], [6.6, 0], [7.5, 1.4], [7.6, 3.4], [7, 6], [5.9, 8.2], [4.4, 9.8], [2.6, 10.4], [0, 10.5]].map(function (q) { return new THREE.Vector2(q[0], q[1]); });
+        var lathe = new THREE.LatheGeometry(new THREE.SplineCurve(prof).getPoints(16).map(function (q) { return new THREE.Vector2(Math.max(0, q.x), q.y); }), 28);
+        add(torso, lathe, WHITE).scale.set(1, 1, 0.86);
+        for (i = 0; i < 4; i++) { var v = add(torso, new RoundedBox(2.7, 0.42, 0.5, 2, 0.18), BLACK, 3.5 - i * 0.12, 6.4 - i * 1, 4.75 + i * 0.26); v.rotation.set(-0.35, 0.6, -0.1); v.castShadow = false; }
+        add(torso, new THREE.CylinderGeometry(2.7, 3.1, 4.6, 32), GREY, 0, 11.4, 0);
+        var arms = [-1, 1].map(function (s) {
+          var g = new THREE.Group(); g.position.set(s * 6.9, 6, 0); torso.add(g); var m = add(g, new THREE.SphereGeometry(1, 16, 10), WHITE, s * 2.6, -1.5, 0.6); m.scale.set(4.3, 1.9, 2.2); m.rotation.z = -s * 0.5; return g;
+        });
+        var head = new THREE.Group(); head.position.y = 22.6; misty.add(head);
+        var HX = 8.9, HY = 6.7, HZ = 7.3, C = 5.4;
+        function onHead(az, el, k) { return [HX * k * Math.sin(az) * Math.cos(el), C + HY * k * Math.sin(el), HZ * k * Math.cos(az) * Math.cos(el)]; }
+        function patch(azr, elr, elc, k, square) {   // piece of the head surface, slightly raised
+          var N = 28, M = 7, pos = [], uv = [], idx = [], a, b;
+          for (b = 0; b <= M; b++) for (a = 0; a <= N; a++) {
+            var t = a / N * 2 * Math.PI, r = b / M, c = Math.cos(t), s = Math.sin(t), e = square || 1;
+            var x = Math.sign(c) * Math.pow(Math.abs(c), e) * r, y = Math.sign(s) * Math.pow(Math.abs(s), e) * r;
+            pos.push.apply(pos, onHead(x * azr, elc + y * elr, k * (1 - 0.012 * Math.pow(r, 10)))); uv.push(0.5 + x / 2, 0.5 + y / 2);
+          }
+          for (b = 0; b < M; b++) for (a = 0; a < N; a++) { var p = b * (N + 1) + a, q = p + N + 1; idx.push(p, q, p + 1, q, q + 1, p + 1); }
+          var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+        }
+        var skull = add(head, new THREE.SphereGeometry(1, 30, 22), WHITE, 0, C, 0); skull.scale.set(HX, HY, HZ);
+        var cap = add(head, new THREE.SphereGeometry(1, 30, 9, 0, Math.PI * 2, 0, 1.02), WHITE, 0, C + 0.25, 0.25); cap.scale.set(HX * 1.07, HY * 1.07, HZ * 1.09);
+        var band = add(head, patch(0.86, 0.13, 0.76, 1.1, 0.45), BLACK, 0, 0.25, 0.25); band.castShadow = false;
+        [-1, 1].forEach(function (s) { var e = add(head, new THREE.CylinderGeometry(2.9, 3.2, 1.8, 32), WHITE, s * 8.9, C + 0.2, 0); e.rotation.z = s * Math.PI / 2; var d = add(head, new THREE.CylinderGeometry(1.4, 1.4, 0.4, 24), GREY, s * 9.9, C + 0.2, 0); d.rotation.z = Math.PI / 2; });
+
+        function eyes(startled) {
+          var c = document.createElement("canvas"); c.width = 512; c.height = 272; var g = c.getContext("2d"); g.scale(0.8, 0.8); g.fillStyle = "#050507"; g.fillRect(0, 0, 640, 340); g.lineCap = "round";
+          [-1, 1].forEach(function (s) {
+            var x = 320 + s * 98, y = 182, r = startled ? 24 : 38;
+            g.strokeStyle = "#fff"; g.lineWidth = 11; g.beginPath(); g.arc(x, y, startled ? 72 : 62, 0, 7); g.stroke();
+            g.fillStyle = startled ? "#ff5a1f" : "#7a65dc"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = "#120d2b"; g.beginPath(); g.arc(x, y, r * 0.58, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(x - r * 0.3, y - r * 0.3, r * 0.26, 0, 7); g.fill();
+            g.lineWidth = 9; g.beginPath(); g.arc(x, y + (startled ? -16 : 4), 92, -Math.PI * 0.68, -Math.PI * 0.32); g.stroke();
+          });
+          var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+          return new THREE.MeshPhysicalMaterial({ color: "#000", emissive: "#fff", emissiveMap: t, emissiveIntensity: 1.1, roughness: 0.16, clearcoat: 1 });
+        }
+        var faceGeo = patch(0.95, 0.5, -0.07, 1.016);
+
+        /* ----- merge it into a few pieces, then draw each piece once for the whole crowd ----- */
+        var MAX = 90, pieces = [];
+        misty.updateMatrixWorld(true);
+        function piece(geo, m, isHead, shadow) { var o = new THREE.InstancedMesh(geo, m, MAX); o.frustumCulled = false; o.castShadow = shadow; o.receiveShadow = true; scene.add(o); pieces.push([o, isHead]); return o; }
+        [WHITE, GREY, BLACK, RUBBER].forEach(function (m) {
+          [false, true].forEach(function (isHead) {
+            var list = [];
+            misty.traverse(function (o) {
+              if (!o.isMesh || o.material !== m) return;
+              var p = o, inHead = false; while (p) { if (p === head) inHead = true; p = p.parent; }
+              if (inHead !== isHead) return;
+              var g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()); g.applyMatrix4(isHead ? new THREE.Matrix4().copy(head.matrixWorld).invert().multiply(o.matrixWorld) : o.matrixWorld);
+              list.push(g);
+            });
+            if (list.length) piece(merge(list), m, isHead, m !== BLACK);
+          });
+        });
+        var shells = pieces.filter(function (p) { return p[0].material === WHITE || p[0].material === RUBBER; }).map(function (p) { return p[0]; }), LIGHT = new THREE.Color(1, 1, 1), DARK = new THREE.Color("#1b2f5c"), T = new THREE.Color();
+        var calmFace = piece(faceGeo, eyes(false), true, false), oops = piece(faceGeo, eyes(true), true, false);
+
+        /* ----- stand them in staggered rows, leaving room for the words ----- */
+        var bots = [], v = new THREE.Vector3(), narrow = false, W = 1, H = 1;
+        function layout() {
+          W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return; narrow = W / H < 1.3;
+          renderer.setSize(W, H, false); camera.aspect = W / H;
+          camera.position.set(0, narrow ? 200 : 168, narrow ? 370 : 372); camera.lookAt(0, narrow ? 0 : 6, narrow ? -10 : 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+          var edge = narrow ? -9 : (copy.getBoundingClientRect().right - canvas.getBoundingClientRect().left) / W * 2 - 1, list = [];
+          for (var row = -9; row < 7; row++) for (var col = -12; col < 13; col++) {
+            var x = (col + (row & 1 ? 0.5 : 0)) * 60, z = row * 52; v.set(x, 18, z).project(camera);
+            var half = 17 / (camera.position.distanceTo(new THREE.Vector3(x, 18, z)) * Math.tan(12 * Math.PI / 180) * camera.aspect);
+            if (v.x - half < edge + 0.05 || v.x - half > 1.04 || v.x + half < -1.04 || v.y > 1.12 || v.y < -1.02) continue;
+            list.push({ x: x, z: z, sx: v.x, sy: v.y, yaw: 0, hy: 0, hp: 0, shake: 0, dark: 0, seed: (col * 7.3 + row * 3.1) % 6.28 });
+          }
+          bots = list.slice(0, MAX); pieces.forEach(function (p) { p[0].count = bots.length; }); bad = null; since = 0; wake();
+        }
+
+        /* ----- behaviour ----- */
+        var bad = null, badT = 0, since = 0, lastBad = null, mouse = null, gaze = new THREE.Vector3(0, 20, 300), want = new THREE.Vector3(0, 20, 300), ray = new THREE.Vector3();
+        function damp(a, b, r, dt) { return a + (b - a) * (1 - Math.exp(-r * dt)); }
+        function wrap(a) { return Math.atan2(Math.sin(a), Math.cos(a)); }
+        function messUp(b) { bad = lastBad = b; badT = 0; since = 0; }
+        window.addEventListener("pointermove", function (e) {
+          if (e.pointerType !== "mouse") return; var r = canvas.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+          mouse = [(e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2];
+        }, { passive: true });
+        card.addEventListener("pointermove", function () {      // point at one and it messes up
+          if (bad || since < 0.9 || !mouse) return; var best = null, d = 0.09;
+          bots.forEach(function (b) { var k = Math.hypot((b.sx - mouse[0]) * W / H / 2, (b.sy - mouse[1]) / 2); if (k < d) { d = k; best = b; } });
+          if (best && best !== lastBad) messUp(best);
+        }, { passive: true });
+
+        var M = new THREE.Matrix4(), HM = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(0, 0, 0, "YXZ"), P = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+        function update(dt, t) {
+          if (mouse) { ray.set(mouse[0], mouse[1], 0.5).unproject(camera).sub(camera.position).normalize(); want.copy(camera.position).addScaledVector(ray, 130); }   // a point floating in front of the crowd
+          else want.set(Math.sin(t * 0.5) * 170, 60 + Math.sin(t * 0.8) * 40, 220);
+          gaze.lerp(want, 1 - Math.exp(-7 * dt)); since += dt;
+          if (bad) { badT += dt; if (badT > 3.4) { bad = null; since = 0; } }
+          else if (since > 2.6 && bots.length) {
+            var pool = bots.filter(function (b) { return b !== lastBad && Math.abs(b.sy + 0.15) < 0.4 && b.sx < 0.8 && b.sx > (narrow ? -0.7 : -1); }); if (pool.length) messUp(pool[Math.floor(Math.random() * pool.length)]);
+          }
+          bots.forEach(function (b, n) {
+            var tx = gaze.x, ty = gaze.y, tz = gaze.z, isBad = b === bad, speed = 6, body = 0;
+            if (isBad) { b.shake = badT < 1.5 ? 1 : damp(b.shake, 0, 6, dt); body = 2.6 + 2 * Math.PI; b.dark = damp(b.dark, badT < 2.7 ? 1 : 0, 9, dt); }
+            else {
+              b.shake = damp(b.shake, 0, 8, dt); b.dark = damp(b.dark, 0, 9, dt); b.yaw = wrap(b.yaw);
+              if (bad) { var far = Math.hypot(b.x - bad.x, b.z - bad.z); if (badT > 0.35 + far / 420) { tx = bad.x; ty = 16; tz = bad.z; speed = 9; } }
+            }
+            var a = Math.atan2(tx - b.x, tz - b.z); if (!isBad) body = Math.max(-2.2, Math.min(2.2, a)) * (tx === gaze.x ? 0.22 : 0.45);
+            b.yaw = damp(b.yaw, body, isBad ? 2.6 : 4, dt);
+            b.hy = damp(b.hy, isBad ? Math.sin(badT * 9) * 0.5 * (badT < 1.5 ? 1 : 0) : Math.max(-1.7, Math.min(1.7, wrap(a - b.yaw))), speed, dt);
+            b.hp = damp(b.hp, isBad ? 0.3 : Math.max(-0.5, Math.min(0.3, -Math.atan2(ty - 28, Math.hypot(tx - b.x, tz - b.z)))), speed, dt);
+            var j = b.shake;
+            P.set(b.x + Math.sin(t * 61) * 0.8 * j, Math.abs(Math.sin(t * 23)) * 2.2 * j, b.z + Math.cos(t * 53) * 0.8 * j); E.set(0, b.yaw, Math.sin(t * 31) * 0.05 * j); M.compose(P, Q.setFromEuler(E), ONE);
+            E.set(b.hp, b.hy, Math.sin(t * 0.9 + b.seed) * 0.05 + Math.sin(t * 40) * 0.09 * j); HM.compose(P.set(0, 22.6, 0), Q.setFromEuler(E), ONE).premultiply(M);
+            T.lerpColors(LIGHT, DARK, b.dark); shells.forEach(function (o) { o.setColorAt(n, T); });
+            pieces.forEach(function (p) { var o = p[0]; o.setMatrixAt(n, o === calmFace && isBad || o === oops && !isBad ? ZERO : p[1] ? HM : M); });
+          });
+          pieces.forEach(function (p) { p[0].instanceMatrix.needsUpdate = true; }); shells.forEach(function (o) { o.instanceColor.needsUpdate = true; });
+        }
+
+        var clock = new THREE.Clock(), total = 0, visible = false, running = false;
+        function frame() { var dt = Math.min(clock.getDelta(), 0.05); total += dt; update(dt, total); renderer.render(scene, camera); if (!visible) { running = false; renderer.setAnimationLoop(null); } }
+        function wake() { if (visible && !running) { running = true; clock.getDelta(); renderer.setAnimationLoop(frame); } }
+        layout(); update(0.001, 0); renderer.render(scene, camera); card.classList.add("live");
+        new ResizeObserver(layout).observe(canvas);
+        new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(card);
+      }
     })();
 
     /* ---------- Hero robot: same model as the project page ---------- */

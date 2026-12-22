@@ -112,7 +112,16 @@
     .pub p { margin: 0 0 8px; color: var(--muted); line-height: 1.45; }
     .pub p strong { color: var(--cream); font-weight: 600; }
     .pub a { display: inline-block; margin-top: 8px; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; padding: 6px 0; }
-    .top-link { display: block; width: max-content; margin: 30px auto 0; padding: 10px 4px; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--line); }
+    .to-top-wrap { text-align: center; padding: clamp(20px,3vw,32px) 3.8% 0; }
+    .to-top {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: none; border: 1px solid var(--line); color: var(--cream);
+      font: inherit; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 11px 22px; border-radius: 999px; cursor: pointer; text-decoration: none;
+      transition: background .16s ease, transform .16s ease;
+    }
+    .to-top:hover, .to-top:focus-visible { background: #141a21; transform: translateY(-2px); }
+    .to-top svg { width: 16px; height: 16px; }
     footer { margin-top: 40px; border-top: 1px solid var(--line); padding: 28px var(--pad); display: flex; justify-content: space-between; color: var(--muted); }
     a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
@@ -252,7 +261,12 @@
         <a href="Robot_Trust_Paper.pdf" target="_blank" rel="noopener">Paper</a>
       </div>
     </article>
-    <a class="top-link" href="#top">Back to top</a>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+        Back to top
+      </a>
+    </div>
   </section>
 
   <footer><a href="index.html">Jasper Chapman</a><span>&copy; <span id="year"></span></span></footer>
