@@ -120,7 +120,6 @@
       object-fit: contain;
       border-radius: 8px;
     }
-    .exploded-media video { cursor: pointer; }
     .exploded-caption {
       font-weight: 500;
       line-height: 1.25;
@@ -357,19 +356,11 @@
     .tail p { margin: 0; font-size: 1.08rem; line-height: 1.5; color: var(--muted); max-width: 46ch; }
     .clip { position: relative; margin: 0; background: var(--surface); border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; }
     .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-    .clip-toggle {
-      position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px;
-      background: rgba(13, 17, 22, 0.72); color: var(--cream); cursor: pointer; display: grid; place-items: center;
-    }
-    .clip-toggle svg { width: 18px; height: 18px; fill: currentColor; }
-    .clip-toggle .i-play, .clip-toggle.paused .i-pause { display: none; }
-    .clip-toggle.paused .i-play { display: block; }
     .tail button:focus-visible { outline: 3px solid #ff8a47; outline-offset: 2px; }
 
     .slopes-head { display: flex; justify-content: space-between; align-items: end; gap: 20px 5%; flex-wrap: wrap; margin-bottom: 24px; }
     .slopes-head, .slopes .clip { width: min(100%, max(600px, (100vh - 200px) * 1.85)); margin-left: auto; margin-right: auto; }
     .slopes .clip { aspect-ratio: 1.85; }
-    .slopes .clip-toggle { top: 12px; bottom: auto; }
     .slopes video { object-position: 50% 100%; }
     .slopes video { opacity: 0; }
     .slopes video.on { opacity: 1; }
@@ -561,7 +552,6 @@
       <video data-deg="30" src="slope-30.mp4" muted playsinline preload="none" aria-label="Robot climbing a 30 degree ramp"></video>
       <video data-deg="35" src="slope-35.mp4" muted playsinline preload="none" aria-label="Robot climbing a 35 degree ramp"></video>
       <svg class="angle-draw" id="angleDraw" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-      <button type="button" class="clip-toggle" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
     </div>
   </section>
 
@@ -574,8 +564,7 @@
     <div class="proof">
       <div>
         <div class="clip">
-          <video id="ledgeVideo" class="loop" src="ledge-flight.mp4" poster="ledge-flight.jpg" muted loop playsinline preload="metadata" aria-label="Robot driving on concrete, opening its arms and flying over a ledge"></video>
-          <button type="button" class="clip-toggle" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
+          <video id="ledgeVideo" class="loop" autoplay disablepictureinpicture src="ledge-flight.mp4" poster="ledge-flight.jpg" muted loop playsinline preload="auto" aria-label="Robot driving on concrete, opening its arms and flying over a ledge"></video>
         </div>
         <ol class="steps" id="steps">
           <li data-from="0" data-to="5.6">Drives to the ledge</li>
@@ -585,8 +574,7 @@
       </div>
       <div class="clip-small">
         <div class="clip">
-          <video class="loop" src="pipe-exit.mp4" poster="pipe-exit.jpg" muted loop playsinline preload="metadata" aria-label="Robot driving out of a pipe, hopping, and landing with its arms folded"></video>
-          <button type="button" class="clip-toggle" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
+          <video class="loop" autoplay disablepictureinpicture src="pipe-exit.mp4" poster="pipe-exit.jpg" muted loop playsinline preload="auto" aria-label="Robot driving out of a pipe, hopping, and landing with its arms folded"></video>
         </div>
         <p class="cap">Folded, it fits through a pipe. Here it drives out, hops, and the landing folds the arms back down.</p>
       </div>
@@ -690,48 +678,24 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Exploded-view video: autoplay inline when scrolled to, tap to toggle.
-    (function () {
-      var video = document.getElementById("explodedVideo");
-      if (!video) return;
-      var tryPlay = function () { video.play().catch(function () {}); };
-      if ("IntersectionObserver" in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) { tryPlay(); observer.unobserve(video); }
-          });
-        }, { threshold: 0.25 });
-        observer.observe(video);
-      } else {
-        tryPlay();
-      }
-      video.addEventListener("click", function () {
-        if (video.paused) { video.play().catch(function () {}); } else { video.pause(); }
-      });
-    })();
+    /* Keeps a silent looping video playing: starts it as soon as it can, and starts it again if the browser stops it. */
+    function keepPlaying(v, when) {
+      function go() { if (v.paused && !v.ended && !document.hidden && (!when || when())) { var p = v.play(); if (p) p.catch(function () {}); } }
+      v.muted = v.defaultMuted = true; v.playsInline = true;
+      ["loadeddata", "canplay", "canplaythrough"].forEach(function (e) { v.addEventListener(e, go); });
+      v.addEventListener("pause", function () { setTimeout(go, 120); });
+      ["pageshow", "focus", "scroll", "touchstart", "touchend", "pointerdown", "keydown"].forEach(function (e) { window.addEventListener(e, go, { passive: true }); });
+      document.addEventListener("visibilitychange", go);
+      if ("IntersectionObserver" in window) new IntersectionObserver(go, { rootMargin: "300px" }).observe(v);
+      go(); return go;
+    }
+    keepPlaying(document.getElementById("explodedVideo"));
 
-    // Video clips: play while on screen, with a pause button on each.
+    // Video clips.
     (function () {
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function setup(clip, current) {
-        var btn = clip.querySelector(".clip-toggle"), c = { paused: reduce, seen: false };
-        c.sync = function () {
-          var v = current();
-          if (c.seen && !c.paused) { v.play().catch(function () {}); } else { v.pause(); }
-          btn.classList.toggle("paused", c.paused);
-          btn.setAttribute("aria-label", c.paused ? "Play video" : "Pause video");
-        };
-        btn.addEventListener("click", function () { c.paused = !c.paused; c.sync(); });
-        if ("IntersectionObserver" in window) {
-          new IntersectionObserver(function (e) { c.seen = e[0].isIntersecting; c.sync(); }, { threshold: 0.35 }).observe(clip);
-        } else { c.seen = true; }
-        c.sync();
-        return c;
-      }
-      Array.prototype.forEach.call(document.querySelectorAll("video.loop"), function (v) {
-        setup(v.parentNode, function () { return v; });
-      });
+      Array.prototype.forEach.call(document.querySelectorAll("video.loop"), function (v) { keepPlaying(v); });
 
       // Steps under the ledge video follow its playback.
       var ledge = document.getElementById("ledgeVideo"), steps = Array.prototype.slice.call(document.getElementById("steps").children);
@@ -771,10 +735,11 @@
           if (t < 1.1) raf = requestAnimationFrame(step);
         })(t0);
       }
-      var player = setup(clip, function () { return videos[at]; });
+      var seen = false, starts = videos.map(function (v, i) { return keepPlaying(v, function () { return seen && i === at; }); });
+      new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) starts[at](); else videos[at].pause(); }, { rootMargin: "60px" }).observe(clip);
       var buttons = videos.map(function (v, i) {
         var b = document.createElement("button"); b.type = "button"; b.textContent = v.dataset.deg + "\u00b0";
-        b.addEventListener("click", function () { picked = true; player.paused = false; show(i); });
+        b.addEventListener("click", function () { picked = true; show(i); });
         row.appendChild(b);
         v.addEventListener("ended", function () {
           wait = setTimeout(function () { if (i === at) show(picked ? i : (i + 1) % videos.length); }, 900);
@@ -787,7 +752,7 @@
         buttons.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
         try { videos[i].currentTime = 0; } catch (e) {}
         videos[(i + 1) % videos.length].preload = "auto";
-        draw(+videos[i].dataset.deg); player.sync();
+        draw(+videos[i].dataset.deg); starts[i]();
       }
       show(0);
       if ("IntersectionObserver" in window) {   // replay the first run and its drawing when it scrolls into view

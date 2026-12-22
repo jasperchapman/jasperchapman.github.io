@@ -105,8 +105,6 @@
     .team-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 5%; align-items: center; }
     .clip { position: relative; margin: 0; } .clip video { display: block; width: 100%; border-radius: 8px; }
     .clip figcaption { color: var(--muted); text-align: left; }
-    .pause { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: rgba(13,17,22,0.72); color: var(--cream); cursor: pointer; display: grid; place-items: center; }
-    .pause svg { width: 18px; height: 18px; fill: currentColor; } .pause .i-play, .pause.off .i-pause { display: none; } .pause.off .i-play { display: block; }
     .team p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; font-size: 1.1rem; max-width: 46ch; }
     .team .logo { display: block; width: min(330px, 80%); margin-bottom: 28px; }
     .visit { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 1.15rem; border-bottom: 2px solid var(--aqua); padding-bottom: 4px; }
@@ -121,7 +119,7 @@
     .to-top:hover, .to-top:focus-visible { background: #141a21; transform: translateY(-2px); }
     .to-top svg { width: 16px; height: 16px; }
     footer { margin-top: 40px; border-top: 1px solid var(--line); padding: 28px var(--pad); display: flex; justify-content: space-between; color: var(--muted); }
-    a:focus-visible, .pause:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
     @media (max-width: 1000px) {
       .stage { height: auto; min-height: 0; display: flex; flex-direction: column; }
@@ -243,8 +241,7 @@
   <section class="team">
     <div class="team-grid">
       <figure class="clip">
-        <video id="tank" src="tank-torpedo.mp4" poster="tank-torpedo.jpg" muted loop playsinline preload="none" aria-label="A TartanAUV submarine fires a small torpedo in a test tank"></video>
-        <button type="button" class="pause" id="pause" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
+        <video id="tank" src="tank-torpedo.mp4" poster="tank-torpedo.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="A TartanAUV submarine fires a small torpedo in a test tank"></video>
         <figcaption>One of the team&rsquo;s subs fires a torpedo in the test tank</figcaption>
       </figure>
       <div>
@@ -275,6 +272,18 @@
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function press(list, on) { Array.prototype.forEach.call(list, function (b) { b.setAttribute("aria-pressed", String(b === on)); }); }
 
+    /* Keeps a silent looping video playing: starts it as soon as it can, and starts it again if the browser stops it. */
+    function keepPlaying(v, when) {
+      function go() { if (v.paused && !v.ended && !document.hidden && (!when || when())) { var p = v.play(); if (p) p.catch(function () {}); } }
+      v.muted = v.defaultMuted = true; v.playsInline = true;
+      ["loadeddata", "canplay", "canplaythrough"].forEach(function (e) { v.addEventListener(e, go); });
+      v.addEventListener("pause", function () { setTimeout(go, 120); });
+      ["pageshow", "focus", "scroll", "touchstart", "touchend", "pointerdown", "keydown"].forEach(function (e) { window.addEventListener(e, go, { passive: true }); });
+      document.addEventListener("visibilitychange", go);
+      if ("IntersectionObserver" in window) new IntersectionObserver(go, { rootMargin: "300px" }).observe(v);
+      go(); return go;
+    }
+
     /* ---------- Versions ---------- */
     (function () {
       var v = [
@@ -292,13 +301,13 @@
       var list = document.getElementById("verList"), pic = document.getElementById("verPic"), why = document.getElementById("verWhy"), els = [];
       v.forEach(function (a, i) {
         var film = /mp4$/.test(a[2]), e = document.createElement(film ? "video" : "img");
-        if (film) { e.muted = true; e.loop = !calm; e.playsInline = true; e.preload = "none"; e.poster = a[2].replace("mp4", "jpg"); e.controls = calm; } else { e.loading = "lazy"; e.alt = a[1] + ", CAD render"; }
-        e.src = a[2]; pic.appendChild(e); els.push(e);
+        if (film) { e.loop = true; e.preload = "auto"; e.poster = a[2].replace("mp4", "jpg"); } else { e.loading = "lazy"; e.alt = a[1] + ", CAD render"; }
+        e.src = a[2]; pic.appendChild(e); els.push(e); if (film) keepPlaying(e, function () { return e.classList.contains("on"); });
         var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.innerHTML = "<span>" + a[0] + "</span>" + a[1]; b.addEventListener("click", function () { pick(i); }); li.appendChild(b); list.appendChild(li);
       });
       function pick(i) {
         press(list.querySelectorAll("button"), list.querySelectorAll("button")[i]); why.textContent = v[i][3];
-        els.forEach(function (e, k) { e.classList.toggle("on", k === i); if (e.pause) { if (k === i && !calm) { e.currentTime = 0; e.play().catch(function () {}); } else e.pause(); } });
+        els.forEach(function (e, k) { e.classList.toggle("on", k === i); if (e.pause) { if (k === i) { e.currentTime = 0; e.play().catch(function () {}); } else e.pause(); } });
       }
       pick(v.length - 1);
     })();
@@ -335,11 +344,7 @@
     })();
 
     /* ---------- Tank clip ---------- */
-    (function () {
-      var v = document.getElementById("tank"), b = document.getElementById("pause"), off = calm, seen = false;
-      function sync() { if (seen && !off) v.play().catch(function () {}); else v.pause(); b.classList.toggle("off", off); b.setAttribute("aria-label", off ? "Play video" : "Pause video"); }
-      b.addEventListener("click", function () { off = !off; sync(); }); new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(v); sync();
-    })();
+    keepPlaying(document.getElementById("tank"));
 
     /* ---------- 3D viewer ---------- */
     (function () {

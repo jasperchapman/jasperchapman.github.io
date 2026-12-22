@@ -56,7 +56,7 @@
     .cue { position: absolute; z-index: 3; right: var(--pad); bottom: 34px; margin: 0; font-size: 1.05rem; font-weight: 500; transition: opacity .3s ease; }
 
     /* ---------- Projects ---------- */
-    #projects { display: grid; gap: clamp(16px, 2.2vw, 32px); padding: clamp(16px, 2.6vw, 40px) var(--pad); }
+    #projects { display: grid; gap: clamp(8px, 0.8vw, 14px); padding: clamp(8px, 0.8vw, 14px); }
     .project { position: relative; display: block; overflow: hidden; border-radius: clamp(20px, 2.2vw, 32px); isolation: isolate; }
     .project::before { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(244,239,229,0.2); pointer-events: none; }
     .project h2 { margin: 0 0 14px; font-weight: 700; font-size: clamp(2rem, 4.3vw, 4.2rem); line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
@@ -64,28 +64,22 @@
     .project .go { display: inline-block; margin-top: 24px; font-weight: 600; font-size: 1.1rem; border-bottom: 2px solid var(--orange); padding-bottom: 4px; }
     .project:focus-visible { outline-offset: -6px; }
 
-    .p-drone { height: min(86vh, 54vw); min-height: 520px; background: #020305; }
+    .p-drone { height: min(88vh, 54vw); min-height: 520px; background: #020305; }
     .p-drone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
-    .p-drone:not(.p-sub) video { left: -5%; width: 105%; }
+    .p-drone:not(.p-sub) video { left: -3.5%; width: 103.5%; object-position: 0 50%; }
+    .p-drone:not(.p-sub) .copy { width: 26.5%; }
     .p-drone::after { content: ""; position: absolute; inset: 0; background: none; }
     .p-drone .copy { position: absolute; z-index: 1; right: var(--pad); top: 50%; transform: translateY(-50%); width: 28.5%; }
-    .p-drone h2 { font-size: clamp(1.7rem, 2.6vw, 2.9rem); }
+    .p-drone h2 { font-size: clamp(1.5rem, 2.4vw, 2.8rem); }
     .awards { list-style: none; margin: 16px 0 0; padding: 0; font-size: 1.02rem; line-height: 1.6; color: var(--muted); }
-    .pause {
-      position: absolute; z-index: 2; right: var(--pad); top: 24px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px;
-      background: rgba(13,17,22,0.72); color: var(--cream); cursor: pointer; display: grid; place-items: center;
-    }
-    .pause svg { width: 18px; height: 18px; fill: currentColor; }
-    .pause .i-play, .pause.off .i-pause { display: none; }
-    .pause.off .i-play { display: block; }
     .drone-wrap { position: relative; }
 
     .p-sub { background: #04384a; }
-    .p-sub video { left: -4%; width: 104%; object-position: 50% 50%; }
-    .p-sub .copy { width: 27%; }
+    .p-sub video { left: -1%; width: 101%; object-position: 0 50%; }
+    .p-sub .copy { width: 25.5%; }
     .p-sub .go { border-color: #35c3dc; }
 
-    .p-trust { height: min(86vh, 54vw); min-height: 520px; background: #ff8a47; color: var(--ink); }
+    .p-trust { height: min(88vh, 54vw); min-height: 520px; background: #ff8a47; color: var(--ink); }
     .p-trust img, .p-trust canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .p-trust img { object-fit: cover; }
     .p-trust.live img { visibility: hidden; }
@@ -123,9 +117,11 @@
       .p-drone video { position: relative; inset: auto; height: auto; aspect-ratio: 5 / 4; object-position: 6% 50%; display: block; }   /* crops the empty right side so the robot is centered */
       .p-drone::after { display: none; }
       .p-drone .copy { position: static; transform: none; width: auto; padding: 28px var(--pad) 44px; }
-      .p-drone:not(.p-sub) video { left: auto; width: 100%; }
+      .p-drone:not(.p-sub) video { left: auto; width: 100%; object-position: 6% 50%; }
+      .p-drone:not(.p-sub) .copy { width: auto; }
+      .p-drone h2 { font-size: 1.7rem; }
       .p-drone .copy, .p-sub .copy { padding: 26px 22px 34px; }
-      .p-sub video { left: auto; width: 100%; object-position: 11% 50%; }
+      .p-sub video { left: auto; width: 100%; object-position: 3% 50%; }
       .p-sub .copy { width: auto; }
       .p-trust { height: auto; min-height: 0; }
       .p-trust img, .p-trust canvas { height: 112vw; max-height: 560px; }
@@ -158,7 +154,7 @@
     <section id="projects" aria-label="Projects">
       <div class="drone-wrap">
         <a class="project p-drone" href="morphing-drone.html">
-          <video id="reel" src="drone-preview.mp4" poster="drone-preview.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <video id="reel" src="drone-preview.mp4" poster="drone-preview.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto" tabindex="-1" aria-hidden="true"></video>
           <div class="copy">
             <h2>Passively Morphing Aerial-Ground Robot</h2>
             <p>Palm-sized. Drives on tracks, then opens its own arms with thrust and flies. No motor does the folding.</p>
@@ -170,25 +166,17 @@
             <span class="go">See how it works</span>
           </div>
         </a>
-        <button type="button" class="pause" id="pause" aria-label="Pause video">
-          <svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>
-          <svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg>
-        </button>
       </div>
 
       <div class="drone-wrap">
         <a class="project p-drone p-sub" href="submarine.html">
-          <video id="subReel" src="submarine-preview.mp4" poster="submarine-preview.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <video id="subReel" src="submarine-preview.mp4" poster="submarine-preview.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto" tabindex="-1" aria-hidden="true"></video>
           <div class="copy">
             <h2>Osprey 2.0 Submarine</h2>
             <p>A second autonomous sub for TartanAUV, Carnegie Mellon&rsquo;s RoboSub team. Designed to take orders from the first one by sound.</p>
             <span class="go">Take it apart</span>
           </div>
         </a>
-        <button type="button" class="pause" id="subPause" aria-label="Pause video">
-          <svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>
-          <svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg>
-        </button>
       </div>
 
       <a class="project p-trust" href="robot-trust.html" id="trust">
@@ -239,17 +227,18 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* ---------- Project videos: play on screen, with a pause button ---------- */
-    [["reel", "pause"], ["subReel", "subPause"]].forEach(function (ids) {
-      var v = document.getElementById(ids[0]), b = document.getElementById(ids[1]), off = calm, seen = false;
-      function sync() {
-        if (seen && !off) { v.play().catch(function () {}); } else { v.pause(); }
-        b.classList.toggle("off", off); b.setAttribute("aria-label", off ? "Play video" : "Pause video");
-      }
-      b.addEventListener("click", function () { off = !off; sync(); });
-      new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(v);
-      sync();
-    });
+    /* Keeps a silent looping video playing: starts it as soon as it can, and starts it again if the browser stops it. */
+    function keepPlaying(v, when) {
+      function go() { if (v.paused && !v.ended && !document.hidden && (!when || when())) { var p = v.play(); if (p) p.catch(function () {}); } }
+      v.muted = v.defaultMuted = true; v.playsInline = true;
+      ["loadeddata", "canplay", "canplaythrough"].forEach(function (e) { v.addEventListener(e, go); });
+      v.addEventListener("pause", function () { setTimeout(go, 120); });
+      ["pageshow", "focus", "scroll", "touchstart", "touchend", "pointerdown", "keydown"].forEach(function (e) { window.addEventListener(e, go, { passive: true }); });
+      document.addEventListener("visibilitychange", go);
+      if ("IntersectionObserver" in window) new IntersectionObserver(go, { rootMargin: "300px" }).observe(v);
+      go(); return go;
+    }
+    keepPlaying(document.getElementById("reel")); keepPlaying(document.getElementById("subReel"));
 
     /* ---------- A crowd of Mistys: they all watch the cursor until one messes up, then they all watch that one ---------- */
     (function () {
