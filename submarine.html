@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osprey 2.0 Submarine | Jasper Chapman</title>
+  <meta name="description" content="A second autonomous submarine for TartanAUV, Carnegie Mellon's RoboSub team. Designed by Jasper Chapman." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0d1116; --cream: #f4efe5; --muted: #d8d3c8; --ink: #17233f; --orange: #ff8a47; --aqua: #35c3dc; --line: rgba(244,239,229,0.25); --pad: 3.8%; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    html { background: var(--navy); }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { background: var(--navy); color: var(--cream); font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    h2 { margin: 0 0 12px; font-weight: 600; font-size: clamp(1.7rem, 2.9vw, 2.7rem); line-height: 1.05; text-wrap: balance; }
+    .topbar { border-bottom: 1px solid var(--line); padding: 28px var(--pad) 22px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 600; font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .menu a { font-size: 1.1rem; margin-left: 40px; }
+    .menu a.active { text-decoration: underline; text-underline-offset: 6px; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; }
+    .hero img { width: 100%; display: block; object-fit: cover; object-position: 72% 42%; height: min(90vh, 56vw); min-height: 460px; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--navy) 0%, rgba(13,17,22,0.8) 22%, rgba(13,17,22,0) 50%); }
+    .hero-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 var(--pad) 40px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: end; }
+    h1 { margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(2rem, 4vw, 4.2rem); line-height: 0.98; letter-spacing: -0.01em; }
+    h1 span { white-space: nowrap; }
+    .lede { margin: 0; font-size: clamp(1rem, 1.3vw, 1.25rem); line-height: 1.5; max-width: 42ch; }
+
+    .problem { text-align: center; padding: 90px var(--pad); }
+    .problem p { margin: 0 auto; max-width: 48ch; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.6; color: var(--muted); }
+
+    /* ---------- 3D viewer ---------- */
+    .viewer { position: relative; color: #141a21; background: linear-gradient(#ececeb, #f7f7f6 60%, #fff); }
+    .stage { position: relative; height: min(92vh, 860px); min-height: 640px; overflow: hidden; }
+    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; outline-offset: -4px; }
+    .stage canvas:active { cursor: grabbing; }
+    .still { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(720px, 60%); mix-blend-mode: multiply; }
+    .viewer.ready .still { display: none; }
+    .v-head { position: absolute; z-index: 2; left: var(--pad); top: 44px; max-width: 290px; pointer-events: none; }
+    .v-head p { margin: 0; line-height: 1.5; font-size: 1.05rem; }
+    .v-specs { position: absolute; z-index: 2; right: var(--pad); top: 44px; width: 225px; margin: 0; pointer-events: none; }
+    .v-specs div { padding: 11px 0; border-top: 1px solid rgba(20,26,33,0.32); }
+    .v-specs dt { font-size: 0.92rem; color: #33404b; }
+    .v-specs dd { margin: 2px 0 0; font-size: 1.12rem; line-height: 1.3; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .v-bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 26px; display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none; }
+    .now { margin: 0; min-height: 1.4em; font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 600; text-align: center; padding: 0 var(--pad); }
+    .seg { display: flex; border: 1.5px solid #141a21; border-radius: 6px; overflow: hidden; pointer-events: auto; background: rgba(255,255,255,0.7); }
+    .seg button { font-size: 1rem; font-weight: 600; min-height: 46px; padding: 0 20px; border: 0; background: transparent; color: #141a21; cursor: pointer; white-space: nowrap; }
+    .seg button[aria-pressed="true"] { background: #141a21; color: var(--cream); }
+    .move button { font-weight: 500; }
+    .move button[aria-pressed="true"] { background: #0b7f9b; color: #fff; }
+    .viewer button:focus-visible, .viewer canvas:focus-visible, .versions button:focus-visible { outline: 3px solid #e2560f; outline-offset: -5px; }
+    .tags { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+    .tags.on { opacity: 1; }
+    .tags span { position: absolute; left: 0; top: 0; font-size: 0.95rem; font-weight: 600; white-space: nowrap; padding: 3px 9px; border-radius: 4px; background: rgba(255,255,255,0.9); color: #141a21; }
+    .tags svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tags line { stroke: #141a21; stroke-width: 1.2; } .tags circle { fill: #e2560f; }
+
+    /* ---------- Versions ---------- */
+    .versions { background: #fff; color: var(--ink); padding: 64px var(--pad) 90px; }
+    .in { max-width: 1240px; margin: 0 auto; }
+    .ver { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 5%; align-items: center; }
+    .ver-pic { position: relative; aspect-ratio: 1060 / 740; }
+    .ver-pic img, .ver-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .35s ease; }
+    .ver-pic video { clip-path: inset(1.2%); }
+    .ver-pic .on { opacity: 1; }
+    .ver-list { list-style: none; margin: 22px 0 0; padding: 0; }
+    .ver-list button { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); width: 100%; min-height: 48px; align-items: center; text-align: left; font-size: 1.1rem; font-weight: 500; color: inherit; background: none; border: 0; border-top: 1px solid #d5d9e3; padding: 8px 0; cursor: pointer; }
+    .ver-list button span { color: #5a6680; font-size: 0.98rem; }
+    .ver-list button[aria-pressed="true"], .ver-list button[aria-pressed="true"] span { color: #c2440a; }
+    .ver-list button[aria-pressed="true"] { border-top-color: #c2440a; }
+    .ver-why { margin: 0; min-height: 6.4em; padding-top: 14px; border-top: 1px solid #d5d9e3; line-height: 1.5; font-size: 1.05rem; max-width: 46ch; }
+
+    .plate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr) minmax(0, 1.12fr); gap: 5%; align-items: center; margin-top: 110px; }
+    .plate p { margin: 0 0 12px; line-height: 1.55; font-size: 1.08rem; max-width: 44ch; }
+    .plate figure { margin: 0; } .plate img { display: block; width: 100%; height: min(54vh, 470px); object-fit: contain; }
+    figcaption { margin-top: 12px; font-size: 1rem; color: #44506b; text-align: center; }
+
+    /* ---------- Two subs ---------- */
+    .talk { position: relative; overflow: hidden; background: linear-gradient(#0e6d86, #07394b 80%); color: #fff; padding: 76px var(--pad) 70px; }
+    .talk-head { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 5%; align-items: end; }
+    .talk-head h2 { margin: 0; } .talk-head p { margin: 0; line-height: 1.55; font-size: 1.08rem; max-width: 52ch; }
+    .pool { position: relative; height: clamp(300px, 34vw, 470px); margin: 10px 0 24px; }
+    .pool figure { position: absolute; top: 50%; margin: 0; width: clamp(130px, 21vw, 290px); }
+    .pool figure img { display: block; width: 100%; filter: drop-shadow(0 24px 22px rgba(0,20,30,0.45)); }
+    #big { left: 14%; transform: translate(-50%, -50%); } #small { left: 80%; transform: translate(-50%, -50%); }
+    #small div { position: relative; z-index: 1; }
+    .pool svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .pool figcaption { position: absolute; left: 0; right: 0; top: 100%; margin-top: 14px; color: #fff; font-weight: 600; }
+      .talk .now, .talk .seg { position: relative; z-index: 1; }
+    .talk .now { margin: 18px 0 16px; }
+    .talk .seg { width: max-content; max-width: 100%; margin: 0 auto; border-color: #fff; background: rgba(255,255,255,0.08); }
+    .talk .seg button { color: #fff; } .talk .seg button:hover { background: rgba(255,255,255,0.16); }
+    .talk .seg button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+
+    /* ---------- Team ---------- */
+    .team { padding: 96px var(--pad) 40px; }
+    .team-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 5%; align-items: center; }
+    .clip { position: relative; margin: 0; } .clip video { display: block; width: 100%; border-radius: 8px; }
+    .clip figcaption { color: var(--muted); text-align: left; }
+    .pause { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: rgba(13,17,22,0.72); color: var(--cream); cursor: pointer; display: grid; place-items: center; }
+    .pause svg { width: 18px; height: 18px; fill: currentColor; } .pause .i-play, .pause.off .i-pause { display: none; } .pause.off .i-play { display: block; }
+    .team p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; font-size: 1.1rem; max-width: 46ch; }
+    .team .logo { display: block; width: min(330px, 80%); margin-bottom: 28px; }
+    .visit { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 1.15rem; border-bottom: 2px solid var(--aqua); padding-bottom: 4px; }
+    .to-top-wrap { text-align: center; padding: clamp(20px,3vw,32px) 3.8% 0; }
+    .to-top {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: none; border: 1px solid var(--line); color: var(--cream);
+      font: inherit; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 11px 22px; border-radius: 999px; cursor: pointer; text-decoration: none;
+      transition: background .16s ease, transform .16s ease;
+    }
+    .to-top:hover, .to-top:focus-visible { background: #141a21; transform: translateY(-2px); }
+    .to-top svg { width: 16px; height: 16px; }
+    footer { margin-top: 40px; border-top: 1px solid var(--line); padding: 28px var(--pad); display: flex; justify-content: space-between; color: var(--muted); }
+    a:focus-visible, .pause:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+    @media (max-width: 1000px) {
+      .stage { height: auto; min-height: 0; display: flex; flex-direction: column; }
+      .stage canvas { position: relative; inset: auto; order: 1; height: 400px; }
+      .still { position: relative; left: auto; top: auto; transform: none; order: 1; width: 88%; margin: 30px auto; }
+      .v-head, .v-specs, .v-bar { position: static; }
+      .v-head { max-width: none; padding: 40px var(--pad) 0; }
+      .v-bar { order: 2; }
+      .now { min-height: 2.6em; display: grid; place-items: center; }
+      .v-specs { order: 3; width: auto; padding: 26px var(--pad) 34px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+      .tags { display: none; }
+      .move { flex-wrap: wrap; justify-content: center; }
+    }
+    @media (max-width: 800px) {
+      .brand { font-size: 1.1rem; } .menu a { margin-left: 22px; }
+      .hero-copy { grid-template-columns: minmax(0,1fr); position: static; gap: 14px; padding: 24px var(--pad) 0; }
+      .hero::after { display: none; }
+      .hero img { height: auto; min-height: 0; aspect-ratio: 5 / 4; object-position: 82% 40%; }
+      h1 { font-size: 11vw; }
+      .problem { padding: 60px var(--pad); }
+      .ver, .plate, .talk-head, .team-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+      .ver-pic { order: -1; } .plate { margin-top: 64px; }
+      .seg button { padding: 0 13px; } .move { max-width: 92%; } .move button { flex: 1 0 30%; }
+      .team { padding-top: 64px; }
+      .pool { height: 74vw; } .pool figure { width: 32vw; } #big { left: 19%; } #small { left: 80%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <a href="index.html" class="brand">Jasper Chapman</a>
+    <nav class="menu"><a href="index.html#projects" class="active">Projects</a><a href="index.html#about">About</a></nav>
+  </header>
+
+  <section class="hero">
+    <img src="submarine-hero.jpg" alt="Render of the Osprey 2.0 submarine underwater, with sunlight coming down from the surface" />
+    <div class="hero-copy">
+      <h1><span>Osprey 2.0</span></h1>
+      <p class="lede">A second submarine for TartanAUV, designed to work alongside the first with nobody driving either one.</p>
+    </div>
+  </section>
+
+  <section class="problem">
+    <h2>Why build another one?</h2>
+    <p>Carnegie Mellon already has a competition sub, Osprey. But RoboSub also gives points for two vehicles that talk to each other underwater, and that takes a second sub. It also gives new members something to learn on without risking the main one.</p>
+  </section>
+
+  <section class="viewer" id="viewer" aria-labelledby="vTitle">
+    <div class="stage" id="stage">
+      <div class="v-head">
+        <h2 id="vTitle">See what&rsquo;s inside</h2>
+        <p>This is the real CAD. Open it up, or pick a direction and watch which thrusters fire.</p>
+      </div>
+      <img class="still" src="sub-v6.jpg" alt="CAD render of the submarine" />
+      <dl class="v-specs">
+        <div><dt>Size</dt><dd>658 &times; 568 &times; 327 mm</dd></div>
+        <div><dt>Thrusters</dt><dd>8, to move and turn on every axis</dd></div>
+        <div><dt>Pressure hull</dt><dd>8 in aluminum tube, 500 mm long</dd></div>
+        <div><dt>Computer</dt><dd>NVIDIA Jetson AGX Orin</dd></div>
+      </dl>
+      <div class="tags" id="tags" aria-hidden="true"><svg></svg></div>
+      <div class="v-bar">
+        <p class="now" id="now" aria-live="polite">Drag to look around</p>
+        <div class="seg move" role="group" aria-label="Move the submarine">
+          <button type="button" data-move="forward" aria-pressed="false">Forward</button><button type="button" data-move="side" aria-pressed="false">Sideways</button><button type="button" data-move="up" aria-pressed="false">Up</button><button type="button" data-move="yaw" aria-pressed="false">Turn</button><button type="button" data-move="pitch" aria-pressed="false">Tilt</button><button type="button" data-move="roll" aria-pressed="false">Roll</button>
+        </div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="whole" aria-pressed="true">Whole sub</button><button type="button" data-view="inside" aria-pressed="false">Look inside</button><button type="button" data-view="apart" aria-pressed="false">Take it apart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="versions" aria-labelledby="verTitle">
+    <div class="in">
+      <div class="ver">
+        <div>
+          <h2 id="verTitle">It took a few tries</h2>
+          <ol class="ver-list" id="verList"></ol>
+          <p class="ver-why" id="verWhy" aria-live="polite"></p>
+        </div>
+        <div class="ver-pic" id="verPic"></div>
+      </div>
+
+      <div class="plate">
+        <div>
+          <h2>Letting the loads draw the part</h2>
+          <p>I ran a shape optimization on the bottom plate to see which metal was carrying load. Red is working hard. Gray is dead weight.</p>
+          <p>It kept 44% of the material, and the plate was redrawn to follow that shape.</p>
+        </div>
+        <figure><img src="plate-sim.jpg" alt="Simulation of the bottom plate. The loaded material forms an H shape." loading="lazy" /><figcaption>What the simulation kept</figcaption></figure>
+        <figure><img src="plate-after.jpg" alt="Bottom view of the November version of the sub, with an H-shaped plate" loading="lazy" /><figcaption>The plate on the sub, November 2026</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="talk" aria-labelledby="talkTitle">
+    <div class="in">
+      <div class="talk-head">
+        <h2 id="talkTitle">Two subs, no cable between them</h2>
+        <p>Radio barely travels through water, so the subs will talk with sound. The electronics team is building the acoustic module. Give an order to see the plan.</p>
+      </div>
+      <div class="pool" id="pool">
+        <svg aria-hidden="true"></svg>
+        <figure id="big"><img src="osprey-top.webp" alt="Osprey from above" /><figcaption>Osprey</figcaption></figure>
+        <figure id="small"><div><img src="sub-top.webp" alt="Osprey 2.0 from above" /></div><figcaption>Osprey 2.0</figcaption></figure>
+      </div>
+      <p class="now" id="said" aria-live="polite">Both subs from above, at the same scale</p>
+      <div class="seg" role="group" aria-label="Send an order">
+        <button type="button" data-order="near">Come closer</button><button type="button" data-order="spin">Turn around</button><button type="button" data-order="home">Go back</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="team">
+    <div class="team-grid">
+      <figure class="clip">
+        <video id="tank" src="tank-torpedo.mp4" poster="tank-torpedo.jpg" muted loop playsinline preload="none" aria-label="A TartanAUV submarine fires a small torpedo in a test tank"></video>
+        <button type="button" class="pause" id="pause" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
+        <figcaption>One of the team&rsquo;s subs fires a torpedo in the test tank</figcaption>
+      </figure>
+      <div>
+        <img class="logo" src="tartanauv-logo.svg" alt="TartanAUV" />
+        <p>TartanAUV is Carnegie Mellon&rsquo;s RoboSub team. In 2025, Osprey placed second in the competition&rsquo;s design assessment.</p>
+        <p>I lead design and manufacturing for Osprey 2.0, from the hull and frame to fabrication and leak testing. It&rsquo;s in design now. The build and the pool tests come next.</p>
+        <a class="visit" href="https://tartanauv.pages.dev/" target="_blank" rel="noopener">Visit the TartanAUV website</a>
+      </div>
+    </div>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+        Back to top
+      </a>
+    </div>
+  </section>
+
+  <footer><a href="index.html">Jasper Chapman</a><span>&copy; <span id="year"></span></span></footer>
+
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function press(list, on) { Array.prototype.forEach.call(list, function (b) { b.setAttribute("aria-pressed", String(b === on)); }); }
+
+    /* ---------- Versions ---------- */
+    (function () {
+      var v = [
+        ["Early", "Rod frame", "sub-v1.jpg", "Rods hold a tube well and nothing else. There was nowhere good to mount parts, and the electronics were hard to reach."],
+        ["Oct 24", "Flat sheet frame", "sub-v2.jpg", "Parts bolt straight to a hole pattern in the sheet, and the tube slides out for bench work. But every cable ran through one machined block that weighed over 4 kg."],
+        ["Nov 7", "Shorter and wider", "sub-v3.jpg", "The block is gone. A wider 8 inch tube has room for the cables to go straight through the rear cap."],
+        ["Nov 17", "Foam on a hinge", "sub-foam-lid.mp4", "The sub has to float if it loses power, so it carries foam. This lid swung it out of the way to reach the tube. It didn\u2019t make the cut."],
+        ["Nov 20", "Longer tube", "sub-v5.jpg", "The 500 mm tube fits all the electronics on one long tray."],
+        ["Now", "Cut and bent aluminum", "sub-v6.jpg", "The camera looks out through a clear front cap, so it doesn\u2019t need its own waterproof box. The side panels now have built-in lifting handles."]
+      ];
+      var list = document.getElementById("verList"), pic = document.getElementById("verPic"), why = document.getElementById("verWhy"), els = [];
+      v.forEach(function (a, i) {
+        var film = /mp4$/.test(a[2]), e = document.createElement(film ? "video" : "img");
+        if (film) { e.muted = true; e.loop = !calm; e.playsInline = true; e.preload = "none"; e.poster = a[2].replace("mp4", "jpg"); e.controls = calm; } else { e.loading = "lazy"; e.alt = a[1] + ", CAD render"; }
+        e.src = a[2]; pic.appendChild(e); els.push(e);
+        var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.innerHTML = "<span>" + a[0] + "</span>" + a[1]; b.addEventListener("click", function () { pick(i); }); li.appendChild(b); list.appendChild(li);
+      });
+      function pick(i) {
+        press(list.querySelectorAll("button"), list.querySelectorAll("button")[i]); why.textContent = v[i][3];
+        els.forEach(function (e, k) { e.classList.toggle("on", k === i); if (e.pause) { if (k === i && !calm) { e.currentTime = 0; e.play().catch(function () {}); } else e.pause(); } });
+      }
+      pick(v.length - 1);
+    })();
+
+    /* ---------- Orders between the two subs ---------- */
+    (function () {
+      var pool = document.getElementById("pool"), svg = pool.querySelector("svg"), big = document.getElementById("big"), small = document.getElementById("small"), body = small.firstElementChild, cap = small.querySelector("figcaption"), said = document.getElementById("said"), busy = false, x = 0, turn = 0;
+      function at(el) { var p = pool.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - p.left + r.width / 2, r.top - p.top + r.height / 2]; }
+      function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+      function ping(from, to, color) {     // rings spread out from one sub until they reach the other
+        var a = at(from), b = at(to), far = Math.hypot(a[0] - b[0], a[1] - b[1]) + 40, T = calm ? 1 : 1100;
+        [0, 1, 2].forEach(function (k) {
+          var c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("cx", a[0]); c.setAttribute("cy", a[1]); c.setAttribute("r", 10); c.setAttribute("fill", "none"); c.setAttribute("stroke", color); c.setAttribute("stroke-width", 3); svg.appendChild(c);
+          var t0 = performance.now() + k * 170;
+          (function step(now) { var q = Math.max(0, (now - t0) / T); c.setAttribute("r", 10 + q * far); c.setAttribute("opacity", q <= 0 ? 0 : Math.max(0, 0.95 - q * 0.8)); if (q < 1) requestAnimationFrame(step); else c.remove(); })(performance.now());
+        });
+        return wait(T);
+      }
+      function move() { var a = body.animate([{ transform: body.style.transform || "translateX(0px) rotate(0deg)" }, { transform: "translateX(" + x + "px) rotate(" + turn + "deg)" }], { duration: calm ? 1 : 1500, easing: "cubic-bezier(.45,0,.2,1)" }); body.style.transform = "translateX(" + x + "px) rotate(" + turn + "deg)"; cap.animate([{ transform: cap.style.transform || "none" }, { transform: "translateX(" + x + "px)" }], { duration: calm ? 1 : 1500, easing: "cubic-bezier(.45,0,.2,1)" }); cap.style.transform = "translateX(" + x + "px)"; return a.finished; }
+      var orders = { near: ["\u201cCome closer.\u201d", "\u201cMoving in.\u201d"], spin: ["\u201cTurn around.\u201d", "\u201cTurning.\u201d"], home: ["\u201cGo back.\u201d", "\u201cHeading back.\u201d"] };
+      Array.prototype.forEach.call(document.querySelectorAll("[data-order]"), function (b) {
+        b.addEventListener("click", function () {
+          if (busy) return; busy = true; var o = b.dataset.order;
+          said.textContent = "Osprey: " + orders[o][0];
+          ping(big, body, "#fff").then(function () {
+            said.textContent = "Osprey 2.0: " + orders[o][1]; ping(body, big, "#ff8a47");
+            if (o === "near") x = -pool.clientWidth * 0.33; if (o === "home") { x = 0; turn = 0; } if (o === "spin") turn += 180;
+            return move();
+          }).then(function () { busy = false; });
+        });
+      });
+      window.addEventListener("resize", function () { if (x) { x = -pool.clientWidth * 0.33; body.style.transform = "translateX(" + x + "px) rotate(" + turn + "deg)"; cap.style.transform = "translateX(" + x + "px)"; } });
+    })();
+
+    /* ---------- Tank clip ---------- */
+    (function () {
+      var v = document.getElementById("tank"), b = document.getElementById("pause"), off = calm, seen = false;
+      function sync() { if (seen && !off) v.play().catch(function () {}); else v.pause(); b.classList.toggle("off", off); b.setAttribute("aria-label", off ? "Play video" : "Pause video"); }
+      b.addEventListener("click", function () { off = !off; sync(); }); new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(v); sync();
+    })();
+
+    /* ---------- 3D viewer ---------- */
+    (function () {
+      var section = document.getElementById("viewer"), stage = document.getElementById("stage"), now = document.getElementById("now"), tags = document.getElementById("tags");
+      var views = section.querySelectorAll("[data-view]"), moves = section.querySelectorAll("[data-move]"), view = "whole", move = null, wake = function () {};
+      var says = { whole: "Drag to look around", inside: "The tray that slides out of the hull", apart: "Every part comes off with hand tools",
+        forward: "Forward: the four corner thrusters push together", side: "Sideways: the corner thrusters push it over without turning", up: "Up: the four vertical thrusters lift", yaw: "Turn: the corner thrusters work against each other", pitch: "Tilt: the front lifts while the back pushes down", roll: "Roll: one side lifts while the other pushes down" };
+      says.apart = "Hull, frame, foam, thrusters and electronics";
+      function setMove(m) { move = m; press(moves, m && section.querySelector('[data-move="' + m + '"]')); now.textContent = says[m || view]; wake(); }
+      function setView(v) { view = v; press(views, section.querySelector('[data-view="' + v + '"]')); setMove(null); }
+      Array.prototype.forEach.call(views, function (b) { b.addEventListener("click", function () { setView(b.dataset.view); }); });
+      Array.prototype.forEach.call(moves, function (b) { b.addEventListener("click", function () { if (view === "apart") setView("whole"); setMove(move === b.dataset.move ? null : b.dataset.move); }); });
+
+      new IntersectionObserver(function (e, o) {
+        if (!e[0].isIntersecting) return; o.disconnect();
+        Promise.all([import("three"), import("three/addons/controls/OrbitControls.js"), import("three/addons/environments/RoomEnvironment.js"), import("three/addons/loaders/GLTFLoader.js"), import("three/addons/libs/meshopt_decoder.module.js")]).then(function (m) {
+          var loader = new m[3].GLTFLoader(); loader.setMeshoptDecoder(m[4].MeshoptDecoder);
+          return loader.loadAsync("submarine.glb").then(function (g) { start(m[0], m[1].OrbitControls, m[2].RoomEnvironment, g.scene); });
+        }).catch(function (err) { console.warn("3D viewer unavailable:", err); stage.querySelector(".v-bar").style.display = "none"; });
+      }, { rootMargin: "700px" }).observe(section);
+
+      /* Where each thruster sits (mm) and the way it pushes. Front of the sub is -y, up is +z. */
+      var T = [[[-221.9, -536.3, -33.6], [0.707, -0.707, 0]], [[221.9, -536.3, -33.6], [-0.707, -0.707, 0]], [[-176.1, -396.3, -38.9], [0, 0, 1]], [[176.1, -396.3, -38.9], [0, 0, 1]], [[-176.1, -148.4, -38.9], [0, 0, 1]], [[176.1, -148.4, -38.9], [0, 0, 1]], [[-221.9, -10, -33.6], [0.707, 0.707, 0]], [[221.9, -10, -33.6], [-0.707, 0.707, 0]]];
+      var MID = [0, -273, -36];
+      /* How far each piece moves when it comes apart (mm) */
+      var OUT = { mountF: [0, -330, 0], capF: [0, -240, 0], flangeF: [0, -150, 0], hull: [0, 0, 330], flangeR: [0, 120, 0], capR: [0, 200, 0], plugs: [0, 200, 0], mountR: [0, 330, 0], sideL: [170, 0, 0], sideR: [-170, 0, 0], wingL: [330, 0, 0], wingR: [-330, 0, 0], foamL: [330, 0, 150], foamR: [-330, 0, 150], base: [0, 0, -150], dvl: [0, 0, -270] };
+      var SHELL = { hull: 1, flangeF: 1, flangeR: 1, capF: 1, sideL: 1, sideR: 1, mountF: 1 };
+      var NAMES = { jetson: ["Jetson computer", 1], battery: ["Battery", 1], camera: ["Stereo camera", 1], gyro: ["Fiber-optic gyro", 1], imu: ["Motion sensor", 1], hull: ["Pressure hull", 0], dvl: ["Velocity sonar", 2], foamL: ["Foam", 0], plugs: ["Cable ports", 0], base: ["Bottom plate", 0], capF: ["Clear front cap", 0], thruster5: ["Thrusters", 0] };
+
+      function start(THREE, OrbitControls, RoomEnvironment, model) {
+        var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+        var canvas = renderer.domElement; canvas.tabIndex = 0; canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "3D model of the submarine. Drag or use the arrow keys to turn it.");
+        var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 50, 9000);
+        scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+        var sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.normalBias = 1.5; sun.shadow.bias = -0.0005; sun.shadow.camera.left = sun.shadow.camera.bottom = -900; sun.shadow.camera.right = sun.shadow.camera.top = 900; sun.shadow.camera.far = 4000; scene.add(sun, sun.target);
+        var floor = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.17 })); floor.position.y = -420; floor.receiveShadow = true; scene.add(floor);
+
+        function mat(c, metal, rough, o) { var m = new THREE.MeshPhysicalMaterial({ color: c, metalness: metal, roughness: rough }); for (var k in o || {}) m[k] = o[k]; return m; }
+        var ALU = mat("#dfe3e6", 0.45, 0.4), DARK = mat("#23262b", 0.35, 0.42), HULL = mat("#34383f", 0.5, 0.36), PLASTIC = mat("#17191d", 0.05, 0.42), BLUE = mat("#2f86c4", 0, 0.35), FOAM = mat("#e9b93a", 0, 0.75), GLASS = mat("#cfe6ee", 0, 0.05, { transparent: true, opacity: 0.2, depthWrite: false });
+        var body = new THREE.Group(), cad = new THREE.Group(); scene.add(body); body.add(cad); cad.rotation.x = -Math.PI / 2; model.position.set(-MID[0], -MID[1], -MID[2]); cad.add(model);
+        var parts = {}, shells = [];
+        model.children.slice().forEach(function (n) { parts[n.name] = n; n.userData.home = n.position.clone(); });
+        Object.keys(parts).forEach(function (k) {
+          parts[k].traverse(function (o) {
+            if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; var c = o.material.color, light = c.r + c.g + c.b > 1;
+            if (k === "hull" || /^flange/.test(k)) o.material = HULL; else if (/^(side|base|mount)/.test(k)) o.material = light ? ALU : PLASTIC; else if (/^wing/.test(k)) o.material = light ? ALU : PLASTIC; else if (/^foam/.test(k)) o.material = FOAM;
+            else if (k === "capF") { o.material = GLASS; o.castShadow = false; } else if (k === "capR" || k === "plugs" || k === "dvl") o.material = light && k !== "dvl" ? o.material : DARK;
+            else if (/^thruster/.test(k)) { var p = o; while (p && !/^(prop|body)/.test(p.name)) p = p.parent; o.material = p && /^prop/.test(p.name) ? BLUE : PLASTIC; }
+            else if (k === "tray") o.material = ALU; else { o.material.roughness = 0.5; }
+            if (SHELL[k]) { o.material = o.material.clone(); o.material.userData.full = o.material.opacity; shells.push(o); }
+          });
+        });
+        T.forEach(function (t, i) { OUT["thruster" + i] = OUT[t[0][0] > 0 ? "wingL" : "wingR"].slice(); if (t[1][2]) OUT["thruster" + i][2] = -130; else OUT["thruster" + i][1] = t[0][1] < -273 ? -110 : 110; });
+
+        /* propellers spin about their own shaft; a jet of water leaves the opposite way to the push */
+        var JET = new THREE.ConeGeometry(44, 210, 28, 1, true).translate(0, 105, 0), jets = [];
+        var props = T.map(function (t, i) {
+          var th = parts["thruster" + i], node = null; th.traverse(function (o) { if (/^prop/.test(o.name) && !node) node = o; }); node.updateMatrix(); node.matrixAutoUpdate = false;
+          var axis = new THREE.Vector3().fromArray(t[1]), jet = new THREE.Mesh(JET, new THREE.MeshBasicMaterial({ color: "#19a5c9", transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+          th.add(jet); jet.userData = { axis: axis, pos: new THREE.Vector3().fromArray(t[0]) }; jets.push(jet);
+          return { node: node, rest: node.matrix.clone(), axis: axis, pos: new THREE.Vector3().fromArray(t[0]), angle: 0, speed: 0 };
+        });
+        /* which thrusters do what: how much each one helps with the wanted push or twist */
+        function mix(m) {
+          var F = { forward: [0, -1, 0], side: [1, 0, 0], up: [0, 0, 1] }[m], Q = { yaw: [0, 0, 1], pitch: [-1, 0, 0], roll: [0, 1, 0] }[m], f = F && new THREE.Vector3().fromArray(F), q = Q && new THREE.Vector3().fromArray(Q), mid = new THREE.Vector3().fromArray(MID);
+          var u = props.map(function (p) { return f ? p.axis.dot(f) : q ? p.pos.clone().sub(mid).cross(p.axis).dot(q) : 0; });
+          if (q) u = u.map(function (x, i) { return (m === "yaw") === !T[i][1][2] ? x : 0; });
+          var top = Math.max.apply(null, u.map(Math.abs)) || 1; return u.map(function (x) { return Math.abs(x / top) < 0.05 ? 0 : x / top; });
+        }
+
+        var controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.maxPolarAngle = 2.2; canvas.style.touchAction = "pan-y"; controls.addEventListener("start", function () { idle = false; }); var idle = !calm;
+        canvas.addEventListener("keydown", function (e) { var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return; e.preventDefault(); idle = false; var s = new THREE.Spherical().setFromVector3(camera.position); s.theta += k[0] * 0.15; s.phi = Math.max(0.2, Math.min(2.2, s.phi + k[1] * 0.1)); camera.position.setFromSpherical(s); wake(); });
+        var specs = stage.querySelector(".v-specs"), W, H, narrow, dist = 2100, svg = tags.querySelector("svg");
+        function size() { W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return; narrow = W / H < 1.3; renderer.setSize(W, H, false); camera.aspect = W / H; if (narrow) camera.clearViewOffset(); else camera.setViewOffset(W, H, 0, 58, W, H); camera.updateProjectionMatrix(); wake(); }
+        var st = { apart: 0, inside: 0, dist: 2100, mv: new THREE.Vector3(), rt: new THREE.Vector3(), u: [0, 0, 0, 0, 0, 0, 0, 0] };
+        scene.updateMatrixWorld(true);
+        var tagEls = Object.keys(NAMES).map(function (k) {
+          var s = document.createElement("span"); s.textContent = NAMES[k][0]; tags.appendChild(s); var l = document.createElementNS("http://www.w3.org/2000/svg", "line"), c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("r", 3.5); svg.appendChild(l); svg.appendChild(c);
+          var b = new THREE.Box3().setFromObject(parts[k]), mid = b.getCenter(new THREE.Vector3()); return { k: k, el: s, l: l, c: c, p: parts[k].worldToLocal(mid.clone()), w: 0 };
+        });
+        function damp(a, b, r, dt) { return calm ? b : a + (b - a) * (1 - Math.exp(-r * dt)); }
+        var v = new THREE.Vector3(), M = new THREE.Matrix4(), R = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0);
+        function placeTags() {
+          var on = view !== "whole" && !narrow && !move; tags.classList.toggle("on", on); if (!on) return; var left = [], right = [];
+          tagEls.forEach(function (t) {
+            var kind = NAMES[t.k][1], show = view === "inside" ? kind > 0 : kind !== 1 || t.k === "jetson" || t.k === "battery"; t.el.style.display = t.l.style.display = t.c.style.display = show ? "" : "none"; if (!show) return;
+            v.copy(t.p); parts[t.k].localToWorld(v); v.project(camera); t.x = (v.x + 1) / 2 * W; t.y = (1 - v.y) / 2 * H; if (!t.w) t.w = t.el.offsetWidth; (t.x < W / 2 ? left : right).push(t);
+          });
+          [left, right].forEach(function (a, side) {
+            a.sort(function (p, q) { return p.y - q.y; }); var y = side ? specs.offsetTop + specs.offsetHeight + 34 : 250, step = 38;
+            a.forEach(function (t) { t.ty = Math.max(y, t.y - 10); y = t.ty + step; }); var over = Math.max(0, y - (H - 150)); a.forEach(function (t) { t.ty -= over; });
+            a.forEach(function (t) { var tx = side ? W * 0.83 : W * 0.17 - t.w; t.el.style.transform = "translate(" + tx.toFixed(1) + "px," + (t.ty - 14).toFixed(1) + "px)"; t.l.setAttribute("x1", side ? tx : tx + t.w); t.l.setAttribute("y1", t.ty); t.l.setAttribute("x2", t.x); t.l.setAttribute("y2", t.y); t.c.setAttribute("cx", t.x); t.c.setAttribute("cy", t.y); });
+          });
+        }
+        function update(dt, time) {
+          st.apart = damp(st.apart, view === "apart" ? 1 : 0, 4, dt); st.inside = damp(st.inside, view === "inside" ? 1 : 0, 5, dt);
+          Object.keys(parts).forEach(function (k) { var o = OUT[k]; if (o) parts[k].position.copy(parts[k].userData.home).add(v.fromArray(o).multiplyScalar(st.apart)); });
+          shells.forEach(function (o) { var f = 1 - 0.93 * st.inside, m = o.material; m.opacity = m.userData.full * f; var see = m.userData.full < 1 || f < 0.99; if (m.transparent !== see) { m.transparent = see; m.needsUpdate = true; } m.depthWrite = !see; o.castShadow = f > 0.5 && m.userData.full === 1; });
+          var goal = move ? mix(move) : null;
+          props.forEach(function (p, i) {
+            st.u[i] = damp(st.u[i], goal ? goal[i] : 0, 6, dt); p.angle += st.u[i] * dt * 26; if (calm) p.angle = 0;
+            M.makeTranslation(p.pos.x, p.pos.y, p.pos.z).multiply(R.makeRotationAxis(p.axis, p.angle)).multiply(R.makeTranslation(-p.pos.x, -p.pos.y, -p.pos.z)).multiply(p.rest); p.node.matrix.copy(M); p.node.matrixWorldNeedsUpdate = true;
+            var j = jets[i], a = Math.abs(st.u[i]), s = st.u[i] > 0 ? -1 : 1; j.visible = a > 0.02; v.copy(p.axis).multiplyScalar(s); j.quaternion.setFromUnitVectors(UP, v); j.position.copy(p.pos).addScaledVector(v, 22); j.scale.set(0.75, a * (0.9 + (calm ? 0 : 0.12 * Math.sin(time * 23 + i))), 0.75); j.material.opacity = 0.5 * a;
+          });
+          var m = move, swing = calm ? 1 : Math.sin(time * 1.1) * 0.5 + 0.5;
+          var tx = m === "side" ? 130 * swing : 0, ty = m === "up" ? 130 * swing : calm ? 0 : Math.sin(time * 0.9) * 6, tz = m === "forward" ? 190 * swing : 0;
+          st.mv.set(damp(st.mv.x, tx, 3, dt), damp(st.mv.y, ty, 3, dt), damp(st.mv.z, tz, 3, dt)); body.position.copy(st.mv);
+          st.rt.set(damp(st.rt.x, m === "pitch" ? -0.42 * swing : 0, 3, dt), damp(st.rt.y, m === "yaw" ? 0.9 * swing : 0, 3, dt), damp(st.rt.z, m === "roll" ? -0.5 * swing : 0, 3, dt)); body.rotation.set(st.rt.x, st.rt.y, st.rt.z);
+          var base = narrow ? 2050 / Math.min(1, camera.aspect) : 2120; st.dist = damp(st.dist, base * (view === "apart" ? 1.72 : view === "inside" ? 0.86 : move ? 1.08 : 1), 4, dt); camera.position.setLength(st.dist);
+          floor.position.y = -360 - 260 * st.apart;
+          var az = Math.atan2(camera.position.x, camera.position.z); sun.position.set(1300 * Math.sin(az - 0.7), 1700, 1300 * Math.cos(az - 0.7));
+          controls.autoRotate = idle && view === "whole" && !move; controls.autoRotateSpeed = 0.7;
+        }
+        var clock = new THREE.Clock(), total = 0, visible = false, running = false, rest = 0;
+        function frame() { var dt = Math.min(clock.getDelta(), 0.05); total += dt; rest += dt; update(dt, total); controls.update(); renderer.render(scene, camera); placeTags(); if (!visible || (calm && rest > 1)) { running = false; renderer.setAnimationLoop(null); } }
+        wake = function () { rest = 0; if (visible && !running) { running = true; clock.getDelta(); renderer.setAnimationLoop(frame); } };
+        controls.addEventListener("change", function () { rest = 0; if (calm) wake(); });
+        camera.position.set(-0.78, 0.5, 1).setLength(2100); controls.target.set(0, 0, 0);
+        stage.insertBefore(canvas, tags); section.classList.add("ready"); size(); window.addEventListener("resize", size);
+        new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(stage);
+      }
+    })();
+  </script>
+</body>
+</html>

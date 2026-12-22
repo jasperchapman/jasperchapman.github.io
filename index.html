@@ -77,6 +77,11 @@
     .pause.off .i-play { display: block; }
     .drone-wrap { position: relative; }
 
+    .p-sub { background: #04384a; }
+    .p-sub video { left: -4%; width: 104%; object-position: 50% 50%; }
+    .p-sub .copy { width: 27%; }
+    .p-sub .go { border-color: #35c3dc; }
+
     .p-trust { height: min(86vh, 54vw); min-height: 520px; background: #ff8a47; color: var(--ink); }
     .p-trust img, .p-trust canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .p-trust img { object-fit: cover; }
@@ -115,6 +120,8 @@
       .p-drone video { position: relative; inset: auto; height: auto; aspect-ratio: 5 / 4; object-position: 6% 50%; display: block; }   /* crops the empty right side so the robot is centered */
       .p-drone::after { display: none; }
       .p-drone .copy { position: static; transform: none; width: auto; padding: 28px var(--pad) 44px; }
+      .p-sub video { left: auto; width: 100%; object-position: 11% 50%; }
+      .p-sub .copy { width: auto; }
       .p-trust { height: auto; min-height: 0; }
       .p-trust img, .p-trust canvas { height: 112vw; max-height: 560px; }
       .p-trust img { object-position: 78% 50%; }
@@ -173,6 +180,21 @@
           <span class="go">See what happened</span>
         </div>
       </a>
+
+      <div class="drone-wrap">
+        <a class="project p-drone p-sub" href="submarine.html">
+          <video id="subReel" src="submarine-preview.mp4" poster="submarine-preview.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <div class="copy">
+            <h2>Osprey 2.0 Submarine</h2>
+            <p>A second autonomous sub for TartanAUV, Carnegie Mellon&rsquo;s RoboSub team. Designed to take orders from the first one by sound.</p>
+            <span class="go">Take it apart</span>
+          </div>
+        </a>
+        <button type="button" class="pause" id="subPause" aria-label="Pause video">
+          <svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>
+          <svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg>
+        </button>
+      </div>
     </section>
 
     <section class="more" aria-labelledby="moreTitle">
@@ -212,9 +234,9 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* ---------- Drone video: plays on screen, with a pause button ---------- */
-    (function () {
-      var v = document.getElementById("reel"), b = document.getElementById("pause"), off = calm, seen = false;
+    /* ---------- Project videos: play on screen, with a pause button ---------- */
+    [["reel", "pause"], ["subReel", "subPause"]].forEach(function (ids) {
+      var v = document.getElementById(ids[0]), b = document.getElementById(ids[1]), off = calm, seen = false;
       function sync() {
         if (seen && !off) { v.play().catch(function () {}); } else { v.pause(); }
         b.classList.toggle("off", off); b.setAttribute("aria-label", off ? "Play video" : "Pause video");
@@ -222,7 +244,7 @@
       b.addEventListener("click", function () { off = !off; sync(); });
       new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(v);
       sync();
-    })();
+    });
 
     /* ---------- A crowd of Mistys: they all watch the cursor until one messes up, then they all watch that one ---------- */
     (function () {
