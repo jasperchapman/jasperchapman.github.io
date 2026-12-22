@@ -30,9 +30,9 @@
     a { color: inherit; text-decoration: none; }
     :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
-    /* ---------- Hero: the name changes width with the robot ---------- */
-    .hero { height: 170vh; background: #f1f1ef; color: var(--ink); position: relative; }
-    .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+    /* ---------- Hero ---------- */
+    .hero { background: #f1f1ef; color: var(--ink); position: relative; }
+    .stage { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
     .stage nav {
       position: absolute; z-index: 3; top: 0; left: 0; right: 0; padding: 26px var(--pad);
       display: flex; justify-content: flex-end; gap: 34px; font-size: 1.1rem; font-weight: 500;
@@ -40,20 +40,15 @@
     .stage nav a, .links a { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .15s ease; }
     .stage nav a:hover, .links a:hover { text-decoration-color: currentColor; }
     .name {
-      position: absolute; left: 0; right: 0; top: calc(50% - 14vh); transform: translateY(-50%); margin: 0; text-align: center;
-      font-weight: 900; text-transform: uppercase; color: var(--ink);
-      font-size: min(10.4vw, 26vh); line-height: 0.84; letter-spacing: -0.01em; white-space: nowrap;
-      font-stretch: 75%; font-variation-settings: "wdth" var(--w, 75);
+      position: absolute; left: 0; right: 0; top: clamp(84px, 13vh, 130px); margin: 0; text-align: center;
+      font-weight: 900; text-transform: uppercase; color: var(--ink); white-space: nowrap;
+      font-size: min(12.1vw, 40vh); line-height: 0.8; letter-spacing: -0.012em; font-stretch: 75%; font-variation-settings: "wdth" 75;
     }
-    .name span { display: block; }
+    .name span + span { margin-left: 0.2em; }
     #robot { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
     .robot-still { position: absolute; z-index: 2; left: 50%; bottom: 9vh; width: min(56vh, 74vw); transform: translateX(-50%); display: none; }
-    .hero.still { height: auto; }
-    .hero.still .stage { position: relative; }
     .hero.still .robot-still { display: block; }
-    .hero.still .cue { display: none; }
-    .intro { position: absolute; z-index: 3; left: var(--pad); bottom: 34px; margin: 0; max-width: 25ch; font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.35; font-weight: 500; }
-    .cue { position: absolute; z-index: 3; right: var(--pad); bottom: 34px; margin: 0; font-size: 1.05rem; font-weight: 500; transition: opacity .3s ease; }
+    .intro { position: absolute; z-index: 3; left: var(--pad); bottom: 34px; margin: 0; max-width: 36ch; font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.35; font-weight: 500; }
 
     /* ---------- Projects ---------- */
     #projects { display: grid; gap: clamp(8px, 0.8vw, 14px); padding: clamp(8px, 0.8vw, 14px); }
@@ -117,6 +112,14 @@
     .tile p { margin: 0; color: var(--muted); line-height: 1.5; font-size: 1.02rem; }
     .tile time { margin-top: auto; padding-top: 22px; font-size: 0.98rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+    @media (max-aspect-ratio: 9/10) {                /* tall screens: name on two lines */
+      .name { font-size: min(21.6vw, 17vh); top: clamp(84px, 12vh, 130px); line-height: 0.84; }
+      .name span { display: block; }
+      .name span + span { margin-left: 0; }
+    }
+
+    @media (max-width: 1300px) and (min-aspect-ratio: 9/10) { .stage .intro { max-width: 20ch; } }   /* keeps the text clear of the robot */
+
     /* ---------- About ---------- */
     .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(8px, 0.8vw, 14px); padding: clamp(8px, 0.8vw, 14px); }
     .about > * { border-radius: clamp(20px, 2.2vw, 32px); overflow: hidden; height: clamp(360px, 31vw, 480px); }
@@ -135,9 +138,7 @@
     @media (max-width: 1100px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile { min-height: 200px; } }
     @media (max-width: 800px) {
       .stage nav { gap: 24px; padding-top: 20px; font-size: 1.05rem; }
-      .name { font-size: 12.4vw; top: 30%; line-height: 0.84; }
-      .intro { bottom: 64px; font-size: 1.12rem; max-width: 30ch; }
-      .cue { right: auto; left: var(--pad); bottom: 26px; }
+      .intro { bottom: 34px; font-size: 1.12rem; max-width: 30ch; }
       .p-drone { height: auto; min-height: 0; }
       .p-drone video { position: relative; inset: auto; height: auto; aspect-ratio: 5 / 4; object-position: 6% 50%; display: block; }   /* crops the empty right side so the robot is centered */
       .p-drone::after { display: none; }
@@ -173,7 +174,6 @@
       <canvas id="robot" aria-hidden="true"></canvas>
       <img class="robot-still" src="robot-still.webp" alt="A palm-sized robot with tank tracks and four folding propellers" />
       <p class="intro">I build robots that change shape. Mechanical engineering and robotics at Carnegie Mellon.</p>
-      <p class="cue">Scroll to take off</p>
     </div>
   </header>
 
@@ -438,11 +438,10 @@
       }
     })();
 
-    /* ---------- Hero robot: same model as the project page ---------- */
+    /* ---------- Hero robot: drives in, turns to face you, waves, then stays parked ---------- */
     (function () {
-      var hero = document.getElementById("hero"), stage = document.getElementById("stage"), name = document.getElementById("name"), canvas = document.getElementById("robot"), cue = hero.querySelector(".cue");
-      function still(err) { if (err) console.warn("3D hero unavailable:", err); hero.classList.add("still"); canvas.style.display = "none"; name.style.setProperty("--w", 100); }
-      if (calm) { still(); return; }
+      var hero = document.getElementById("hero"), stage = document.getElementById("stage"), canvas = document.getElementById("robot");
+      function still(err) { console.warn("3D hero unavailable:", err); hero.classList.add("still"); canvas.style.display = "none"; }
 
       Promise.all([
         import("three"), import("three/addons/loaders/GLTFLoader.js"),
@@ -459,76 +458,61 @@
         renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
         var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 10, 4000);
         scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-        var sun = new THREE.DirectionalLight(0xffffff, 2.8); sun.position.set(-150, 320, 190); sun.castShadow = true;
+        var sun = new THREE.DirectionalLight(0xffffff, 2.8); sun.castShadow = true;
         sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 4; sun.shadow.normalBias = 0.5; sun.shadow.camera.far = 1200;
-        sun.shadow.camera.left = sun.shadow.camera.bottom = -230; sun.shadow.camera.right = sun.shadow.camera.top = 230;
-        var floor = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShadowMaterial({ opacity: 0.3 }));
+        sun.shadow.camera.left = sun.shadow.camera.bottom = -190; sun.shadow.camera.right = sun.shadow.camera.top = 190;
+        var floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.3 }));
         floor.rotation.x = -Math.PI / 2; floor.position.y = -0.3; floor.receiveShadow = true;
-        var body = new THREE.Group(); body.rotation.order = "YXZ"; body.add(robot); scene.add(sun, sun.target, floor, body);
+        var body = new THREE.Group(), tilt = new THREE.Group(); tilt.add(robot); body.add(tilt); scene.add(sun, sun.target, floor, body);
 
         function part(n) { return robot.getObjectByName(n); }
         var back = new THREE.Group(); back.rotation.y = Math.PI; robot.add(back); back.add(part("bolts_R").clone());
-        var pivots = [part("pivot_L"), part("pivot_R")], props = [1, 2, 3, 4].map(function (n) { return part("prop_" + n); });
-        var A = [-20.5, 56.5], B = [-2.5, 56.5], ROD = 18, levers = [];
-        [robot, back].forEach(function (parent, i) {
-          var g = new THREE.Group(), l = i ? levers[0].children[0].clone() : part("lever_L");
-          if (!i) { l.position.x -= A[0]; l.position.y -= A[1]; }
-          g.add(l); parent.add(g); levers.push(g);
-        });
-        var springBox = new THREE.Group(), spring = part("spring_L"); springBox.position.x = 4.64; spring.position.x -= 4.64; springBox.add(spring); robot.add(springBox);
-        var disc = new THREE.MeshBasicMaterial({ color: "#f26a1b", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
-        props.forEach(function (p) { var d = new THREE.Mesh(new THREE.CircleGeometry(38, 40), disc); d.rotation.x = -Math.PI / 2; d.position.y = 10.5; p.add(d); });
-        robot.traverse(function (o) { if (o.isMesh && o.material !== disc) o.castShadow = o.receiveShadow = true; });
+        var pivots = [part("pivot_L"), part("pivot_R")], FOLD = Math.PI / 2;
 
-        var HEADING = 1.02;   // which way it drives, seen from the camera
-        var v = { drive: -1, theta: Math.PI / 2, spin: 0, turn: 0, up: 0 }, narrow = false;
-        function damp(a, b, rate, dt) { return Math.abs(b - a) < 1e-4 ? b : a + (b - a) * (1 - Math.exp(-rate * dt)); }
-        function progress() { return Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - stage.offsetHeight))); }
+        /* each arm carries two motors and swings as one piece; a lever and spring hold it */
+        var A = [-20.5, 56.5], B = [-2.5, 56.5], ROD = 18, lever = part("lever_L"), spring = part("spring_L"), levers = [];
+        lever.position.x -= A[0]; lever.position.y -= A[1];
+        [robot, back].forEach(function (parent, i) { var g = new THREE.Group(); g.add(i ? lever.clone() : lever); parent.add(g); levers.push(g); });
+        var springBox = new THREE.Group(); springBox.position.x = 4.64; spring.position.x -= 4.64; springBox.add(spring); robot.add(springBox);
+        var hx = pivots[0].position.x, hy = pivots[0].position.y, dx = A[0] - hx, dy = A[1] - hy;
+        function setArm(i, a) {                                                    // 0 is open for flight, 90 degrees is folded for driving
+          pivots[i].rotation.z = i ? -a : a;
+          var c = Math.cos(a), n = Math.sin(a), ax = hx + dx * c - dy * n, ay = hy + dx * n + dy * c, bx = ax + Math.sqrt(ROD * ROD - (ay - B[1]) * (ay - B[1]));
+          levers[i].position.set(ax, ay, 0); levers[i].rotation.z = Math.atan2(B[1] - ay, bx - ax);
+          if (!i) springBox.scale.x = Math.min(1, (0.84 - bx) / 16.5);
+        }
+        setArm(1, FOLD);
+        robot.traverse(function (o) { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+
+        var HEADING = 1.02, FACING = 0.42, END = 7.4, narrow = false, reach = 700;
+        function ramp(t, a, b) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
+        function ring(t, at, freq, decay) { t -= at; return t < 0 ? 0 : Math.exp(-decay * t) * Math.sin(freq * t); }   // springy settle
 
         function size() {
           var w = stage.clientWidth, h = stage.clientHeight; narrow = w / h < 0.9;
           renderer.setSize(w, h, false); camera.aspect = w / h;
-          var d = narrow ? 480 / Math.max(w / h, 0.42) * 0.93 : 690;
-          camera.position.set(0, d * 0.25, d); camera.lookAt(0, narrow ? 92 : 96, 0); camera.updateProjectionMatrix(); wake();
+          var d = narrow ? Math.max(660, 385 / Math.max(w / h, 0.4)) : w / h > 1.6 ? 465 : 515;
+          camera.position.set(0, d * 0.24, d); camera.lookAt(0, narrow ? d * 0.092 : 80, 0); camera.updateProjectionMatrix();
+          reach = narrow ? 290 : 290 * w / h + 90;                                 // how far back it starts, to be out of frame
+          pose(time); renderer.render(scene, camera);
         }
 
-        function update(dt) {
-          var p = progress();
-          v.drive = Math.min(1, v.drive + dt / 1.5);                             // -1 off screen, then rolls to a stop at 1
-          var s = Math.max(0, (v.drive + 1) / 2), roll = 1 - Math.pow(1 - s, 3);
-          var open = p > 0.2;
-          v.spin = damp(v.spin, p > 0.08 ? 1 : 0, 4, dt);
-          v.theta = damp(v.theta, open ? 0 : Math.PI / 2, 9, dt);
-          v.up = damp(v.up, open ? Math.pow(Math.max(0, (p - 0.34) / 0.66), 1.7) : 0, 9, dt);
-          v.turn += v.spin * 34 * dt;
-          if (v.spin < 0.12) v.turn = damp(v.turn, Math.round(v.turn / Math.PI) * Math.PI, 7, dt);
+        function pose(t) {
+          var along = -reach * Math.pow(1 - Math.min(1, t / 1.7), 2.4);
+          body.rotation.y = HEADING + (FACING - HEADING) * ramp(t, 2.0, 2.8);       // stops, then turns on the spot like any tracked robot
+          body.position.set(along * Math.sin(HEADING), 0, along * Math.cos(HEADING));
 
-          var f = 1 - v.theta / (Math.PI / 2);                                   // 0 folded, 1 open
-          name.style.setProperty("--w", (75 + 37 * f).toFixed(1));               // the letters open with the arms
-
-          var yaw = HEADING * (1 - 0.55 * f), far = (narrow ? 330 : 640) * (1 - roll);
-          body.rotation.set(0.32 * v.up, yaw, -0.1 * v.up);
-          body.position.set(-far * Math.sin(HEADING), v.up * (narrow ? 520 : 310) + (v.theta < 0.3 ? 7 * Math.min(1, v.spin) : 0), -far * Math.cos(HEADING) + v.up * 130);
-          pivots[0].rotation.z = v.theta; pivots[1].rotation.z = -v.theta;
-          props.forEach(function (q, i) { q.rotation.y = (i % 2 ? -1 : 1) * v.turn; });
-          floor.material.opacity = 0.3 * Math.max(0, 1 - 1.7 * v.up);           // shadow fades with height
-          cue.style.opacity = open ? 0 : 1;
-          disc.opacity = 0.22 * Math.max(0, v.spin - 0.3);
-          var hx = pivots[0].position.x, hy = pivots[0].position.y, dx = A[0] - hx, dy = A[1] - hy, c = Math.cos(v.theta), n = Math.sin(v.theta);
-          var ax = hx + dx * c - dy * n, ay = hy + dx * n + dy * c, bx = ax + Math.sqrt(ROD * ROD - (ay - B[1]) * (ay - B[1]));
-          levers.forEach(function (l) { l.position.set(ax, ay, 0); l.rotation.z = Math.atan2(B[1] - ay, bx - ax); });
-          springBox.scale.x = Math.min(1, (0.84 - bx) / 16.5);
+          var up = ramp(t, 2.95, 3.4) - Math.pow(ramp(t, 6.05, 6.4), 1.5), go = ramp(t, 3.35, 3.65) - ramp(t, 5.75, 6.1), swing = Math.sin((t - 3.4) * 8.6) * go;
+          setArm(0, Math.max(0, Math.min(FOLD, FOLD - 1.17 * up + 0.38 * swing - 0.1 * Math.abs(ring(t, 6.4, 14, 7)))));   // drops shut with a small bounce
+          tilt.rotation.x = 0.075 * ring(t, 1.45, 11, 4.5);                         // nose dips as it brakes
+          tilt.rotation.z = -0.05 * up - 0.018 * swing + 0.02 * ring(t, 6.4, 14, 6);  // leans as the arm swings
+          tilt.position.y = Math.abs(tilt.rotation.x) * 38 + Math.abs(tilt.rotation.z) * 30;
+          sun.target.position.copy(body.position); sun.position.set(body.position.x - 150, 320, body.position.z + 190);
         }
 
-        var clock = new THREE.Clock(), running = false, visible = true, idle = 0, last = "";
-        function frame() {
-          update(Math.min(clock.getDelta(), 0.05)); renderer.render(scene, camera);
-          var now = [v.drive, v.theta, v.spin, v.turn, v.up].map(function (x) { return x.toFixed(4); }).join();
-          idle = now === last ? idle + 1 : 0; last = now;
-          if (idle > 10 || !visible) { running = false; renderer.setAnimationLoop(null); }
-        }
-        function wake() { idle = 0; if (!running && visible) { running = true; clock.getDelta(); renderer.setAnimationLoop(frame); } }
-        window.addEventListener("scroll", wake, { passive: true });
+        var clock = new THREE.Clock(), time = calm ? END : 0, running = false, visible = true;
+        function frame() { time = Math.min(END, time + Math.min(clock.getDelta(), 0.05)); pose(time); renderer.render(scene, camera); if (!visible || time >= END) { running = false; renderer.setAnimationLoop(null); } }
+        function wake() { if (visible && !running && time < END) { running = true; clock.getDelta(); renderer.setAnimationLoop(frame); } }
         window.addEventListener("resize", size);
         new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(stage);
         size();
