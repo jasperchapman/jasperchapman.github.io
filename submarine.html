@@ -10,7 +10,7 @@
   <meta property="og:title" content="Osprey 2.0 Submarine | Jasper Chapman" />
   <meta property="og:description" content="A second autonomous submarine for TartanAUV, Carnegie Mellon's RoboSub team. Designed by Jasper Chapman." />
   <meta property="og:url" content="https://jasperchapman.github.io/submarine.html" />
-  <meta property="og:image" content="https://jasperchapman.github.io/preview-submarine.jpg" />
+  <meta property="og:image" content="https://jasperchapman.github.io/assets/submarine/preview-submarine.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="CAD render of the Osprey 2.0 submarine underwater" />
@@ -167,7 +167,7 @@
   </header>
 
   <section class="hero">
-    <img src="submarine-hero-2.jpg" alt="Render of the Osprey 2.0 submarine underwater, with sunlight coming down from the surface" />
+    <img src="assets/submarine/submarine-hero-2.jpg" alt="Render of the Osprey 2.0 submarine underwater, with sunlight coming down from the surface" />
     <div class="hero-copy">
       <h1><span>Osprey 2.0</span></h1>
       <p class="lede">A second submarine for TartanAUV, designed to work alongside the first with nobody driving either one.</p>
@@ -185,7 +185,7 @@
         <h2 id="vTitle">See what&rsquo;s inside</h2>
         <p>This is the real CAD. Open it up, or pick a direction and watch which thrusters fire.</p>
       </div>
-      <img class="still" src="sub-v6.jpg" alt="CAD render of the submarine" />
+      <img class="still" src="assets/submarine/sub-v6.jpg" alt="CAD render of the submarine" />
       <dl class="v-specs">
         <div><dt>Size</dt><dd>658 &times; 568 &times; 327 mm</dd></div>
         <div><dt>Thrusters</dt><dd>8, to move and turn on every axis</dd></div>
@@ -224,8 +224,8 @@
           <p>I ran a shape optimization on the bottom plate to see which metal was carrying load. Red is working hard. Gray is dead weight.</p>
           <p>It kept 44% of the material, and the plate was redrawn to follow that shape.</p>
         </div>
-        <figure><img src="plate-sim.jpg" alt="Simulation of the bottom plate. The loaded material forms an H shape." loading="lazy" /><figcaption>What the simulation kept</figcaption></figure>
-        <figure><img src="plate-after.jpg" alt="Bottom view of the November version of the sub, with an H-shaped plate" loading="lazy" /><figcaption>The plate on the sub, November 2026</figcaption></figure>
+        <figure><img src="assets/submarine/plate-sim.jpg" alt="Simulation of the bottom plate. The loaded material forms an H shape." loading="lazy" /><figcaption>What the simulation kept</figcaption></figure>
+        <figure><img src="assets/submarine/plate-after.jpg" alt="Bottom view of the November version of the sub, with an H-shaped plate" loading="lazy" /><figcaption>The plate on the sub, November 2026</figcaption></figure>
       </div>
     </div>
   </section>
@@ -238,8 +238,8 @@
       </div>
       <div class="pool" id="pool">
         <svg aria-hidden="true"></svg>
-        <figure id="big"><img src="osprey-top-2.webp" alt="Osprey from above" /><figcaption>Osprey</figcaption></figure>
-        <figure id="small"><div><img src="sub-top-2.webp" alt="Osprey 2.0 from above" /></div><figcaption>Osprey 2.0</figcaption></figure>
+        <figure id="big"><img src="assets/submarine/osprey-top-2.webp" alt="Osprey from above" /><figcaption>Osprey</figcaption></figure>
+        <figure id="small"><div><img src="assets/submarine/sub-top-2.webp" alt="Osprey 2.0 from above" /></div><figcaption>Osprey 2.0</figcaption></figure>
       </div>
       <p class="now" id="said" aria-live="polite">Both subs from above, at the same scale</p>
       <div class="seg" role="group" aria-label="Send an order">
@@ -251,11 +251,11 @@
   <section class="team">
     <div class="team-grid">
       <figure class="clip">
-        <video id="tank" src="tank-torpedo.mp4" poster="tank-torpedo.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="A TartanAUV submarine fires a small torpedo in a test tank"></video>
+        <video id="tank" src="assets/submarine/tank-torpedo.mp4" poster="assets/submarine/tank-torpedo.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="A TartanAUV submarine fires a small torpedo in a test tank"></video>
         <figcaption>One of the team&rsquo;s subs fires a torpedo in the test tank</figcaption>
       </figure>
       <div>
-        <img class="logo" src="tartanauv-logo.svg" alt="TartanAUV" />
+        <img class="logo" src="assets/submarine/tartanauv-logo.svg" alt="TartanAUV" />
         <p>TartanAUV is Carnegie Mellon&rsquo;s RoboSub team. In 2025, Osprey placed second in the competition&rsquo;s design assessment.</p>
         <p>I lead design and manufacturing for Osprey 2.0, from the hull and frame to fabrication and leak testing. It&rsquo;s in design now. The build and the pool tests come next.</p>
         <a class="visit" href="https://tartanauv.pages.dev/" target="_blank" rel="noopener">Visit the TartanAUV website</a>
@@ -297,16 +297,16 @@
     /* ---------- Versions ---------- */
     (function () {
       var v = [
-        ["Sep 21", "Rod frame", "sub-sep21.jpg", "Rods hold a tube well and nothing else. There was nowhere good to mount parts, and the electronics were hard to reach."],
-        ["Oct 24", "Flat sheet frame", "sub-v2.jpg", "Parts bolt straight to a hole pattern in the sheet, and the tube slides out for bench work. But the cables ran through a machined block that weighed over 4 kg."],
-        ["Nov 3", "Shorter and wider", "sub-nov3.jpg", "The block is gone. A wider 8 inch tube has room for the cables to go straight through the rear cap."],
-        ["Nov 4", "Winged plates", "sub-nov4.jpg", "The thrusters move into wide plates on each side, held up by triangle brackets."],
-        ["Nov 7", "Legs and open rails", "sub-v3.jpg", "The solid plates open up into rails and struts. It also gets legs, so it can sit on the ground without resting on its sensors."],
-        ["Nov 17", "Foam on the sides", "sub-nov17.jpg", "The sub has to float if it loses power, so it carries foam. First try: big blocks outside the thrusters."],
-        ["Nov 17", "Foam on a hinge", "sub-foam-lid.mp4", "Later that night: foam on a lid that swings out of the way to reach the tube."],
-        ["Nov 19", "Yellow foam housings", "sub-nov19.jpg", "The foam moves inboard, into shaped yellow housings that curve around the thrusters."],
-        ["Nov 20", "Longer tube", "sub-v5.jpg", "A 500 mm tube fits all the electronics on one long tray. The camera moves inside too, so it no longer needs its own waterproof box."],
-        ["Now", "Cut and bent aluminum", "sub-v6.jpg", "The frame is cut and bent from aluminum sheet, with taller side panels and handles for lifting it out of the water. The foam tucks into the gaps between the thrusters."]
+        ["Sep 21", "Rod frame", "assets/submarine/sub-sep21.jpg", "Rods hold a tube well and nothing else. There was nowhere good to mount parts, and the electronics were hard to reach."],
+        ["Oct 24", "Flat sheet frame", "assets/submarine/sub-v2.jpg", "Parts bolt straight to a hole pattern in the sheet, and the tube slides out for bench work. But the cables ran through a machined block that weighed over 4 kg."],
+        ["Nov 3", "Shorter and wider", "assets/submarine/sub-nov3.jpg", "The block is gone. A wider 8 inch tube has room for the cables to go straight through the rear cap."],
+        ["Nov 4", "Winged plates", "assets/submarine/sub-nov4.jpg", "The thrusters move into wide plates on each side, held up by triangle brackets."],
+        ["Nov 7", "Legs and open rails", "assets/submarine/sub-v3.jpg", "The solid plates open up into rails and struts. It also gets legs, so it can sit on the ground without resting on its sensors."],
+        ["Nov 17", "Foam on the sides", "assets/submarine/sub-nov17.jpg", "The sub has to float if it loses power, so it carries foam. First try: big blocks outside the thrusters."],
+        ["Nov 17", "Foam on a hinge", "assets/submarine/sub-foam-lid.mp4", "Later that night: foam on a lid that swings out of the way to reach the tube."],
+        ["Nov 19", "Yellow foam housings", "assets/submarine/sub-nov19.jpg", "The foam moves inboard, into shaped yellow housings that curve around the thrusters."],
+        ["Nov 20", "Longer tube", "assets/submarine/sub-v5.jpg", "A 500 mm tube fits all the electronics on one long tray. The camera moves inside too, so it no longer needs its own waterproof box."],
+        ["Now", "Cut and bent aluminum", "assets/submarine/sub-v6.jpg", "The frame is cut and bent from aluminum sheet, with taller side panels and handles for lifting it out of the water. The foam tucks into the gaps between the thrusters."]
       ];
       var list = document.getElementById("verList"), pic = document.getElementById("verPic"), why = document.getElementById("verWhy"), els = [];
       v.forEach(function (a, i) {
@@ -373,7 +373,7 @@
         if (!e[0].isIntersecting) return; o.disconnect();
         Promise.all([import("three"), import("three/addons/controls/OrbitControls.js"), import("three/addons/environments/RoomEnvironment.js"), import("three/addons/loaders/GLTFLoader.js"), import("three/addons/libs/meshopt_decoder.module.js")]).then(function (m) {
           var loader = new m[3].GLTFLoader(); loader.setMeshoptDecoder(m[4].MeshoptDecoder);
-          return loader.loadAsync("submarine.glb").then(function (g) { start(m[0], m[1].OrbitControls, m[2].RoomEnvironment, g.scene); });
+          return loader.loadAsync("assets/submarine/submarine.glb").then(function (g) { start(m[0], m[1].OrbitControls, m[2].RoomEnvironment, g.scene); });
         }).catch(function (err) { console.warn("3D viewer unavailable:", err); stage.querySelector(".v-bar").style.display = "none"; });
       }, { rootMargin: "700px" }).observe(section);
 
