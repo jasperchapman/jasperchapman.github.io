@@ -25,7 +25,7 @@
 
     /* ---------- Hero ---------- */
     .hero { position: relative; overflow: hidden; }
-    .hero img { width: 100%; display: block; object-fit: cover; object-position: 72% 42%; height: min(90vh, 56vw); min-height: 460px; }
+    .hero img { width: 100%; display: block; object-fit: cover; object-position: 50% 30%; height: min(90vh, 56vw); min-height: 460px; }
     .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--navy) 0%, rgba(13,17,22,0.8) 22%, rgba(13,17,22,0) 50%); }
     .hero-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 var(--pad) 40px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: end; }
     h1 { margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(2rem, 4vw, 4.2rem); line-height: 0.98; letter-spacing: -0.01em; }
@@ -139,7 +139,7 @@
       .brand { font-size: 1.1rem; } .menu a { margin-left: 22px; }
       .hero-copy { grid-template-columns: minmax(0,1fr); position: static; gap: 14px; padding: 24px var(--pad) 0; }
       .hero::after { display: none; }
-      .hero img { height: auto; min-height: 0; aspect-ratio: 5 / 4; object-position: 82% 40%; }
+      .hero img { height: auto; min-height: 0; aspect-ratio: 5 / 4; object-position: 50% 40%; }
       h1 { font-size: 11vw; }
       .problem { padding: 60px var(--pad); }
       .ver, .plate, .talk-head, .team-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
@@ -158,7 +158,7 @@
   </header>
 
   <section class="hero">
-    <img src="submarine-hero.jpg" alt="Render of the Osprey 2.0 submarine underwater, with sunlight coming down from the surface" />
+    <img src="submarine-hero-2.jpg" alt="Render of the Osprey 2.0 submarine underwater, with sunlight coming down from the surface" />
     <div class="hero-copy">
       <h1><span>Osprey 2.0</span></h1>
       <p class="lede">A second submarine for TartanAUV, designed to work alongside the first with nobody driving either one.</p>
@@ -286,8 +286,7 @@
         ["Nov 17", "Foam on a hinge", "sub-foam-lid.mp4", "Later that night: foam on a lid that swings out of the way to reach the tube."],
         ["Nov 19", "Yellow foam housings", "sub-nov19.jpg", "The foam moves inboard, into shaped yellow housings that curve around the thrusters."],
         ["Nov 20", "Longer tube", "sub-v5.jpg", "A 500 mm tube fits all the electronics on one long tray. The camera moves inside too, so it no longer needs its own waterproof box."],
-        ["Nov 24", "Taller side panels", "sub-nov24.jpg", "The side panels get taller and pick up handles, and the wings switch to aluminum."],
-        ["Now", "Cut and bent aluminum", "sub-v6.jpg", "The lifting eyes are gone, and the frame is cut and bent from aluminum sheet. The foam now tucks into the gaps between the thrusters."]
+        ["Now", "Cut and bent aluminum", "sub-v6.jpg", "The frame is cut and bent from aluminum sheet, with taller side panels and handles for lifting it out of the water. The foam tucks into the gaps between the thrusters."]
       ];
       var list = document.getElementById("verList"), pic = document.getElementById("verPic"), why = document.getElementById("verWhy"), els = [];
       v.forEach(function (a, i) {
